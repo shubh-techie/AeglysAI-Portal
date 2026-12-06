@@ -46,19 +46,23 @@ test('TIME001A public HTML and SEO distinguish confirmed dates from specifically
  }
  for(const p of ['dist/hackathons/index.html','dist/hackathons/events/index.html']){
   const html=read(p),text=visible(html);
-  for(const label of [scheduleCopy.registrationShort,scheduleCopy.finaleShort,scheduleCopy.judging,scheduleCopy.submissionDeadline])assert.ok(text.includes(label),`${p}: ${label}`);
+  for(const label of [scheduleCopy.registrationShort,scheduleCopy.finaleShort,p.endsWith("events/index.html")
+    ? `Scheduled virtual project review and finalist selection: ${scheduleCopy.submission}.`
+    : `Virtual project review and finalist selection: ${scheduleCopy.submission}.`,
+    p.endsWith("events/index.html") ? `Historical ${scheduleCopy.submissionDeadlineLine.replace("Submission", "submission")}` : scheduleCopy.submissionDeadline])assert.ok(text.includes(label),`${p}: ${label}`);
   for(const name of ['name="description"','property="og:description"','name="twitter:description"']){
    const meta=[...html.matchAll(/<meta[^>]*>/g)].map(m=>m[0]).find(m=>m.includes(name));assert.ok(meta,name);
-   assert.ok(meta.includes('Oct 1 – Nov 6, 2026'));assert.ok(meta.includes('Nov 28, 2026'));assert.ok(meta.includes('Nov 15 – Nov 22, 2026'));
+   if(p.endsWith('events/index.html')){assert.ok(meta.includes('Oct 1 – Nov 6, 2026'));assert.ok(meta.includes('Nov 28, 2026'));assert.ok(meta.includes('Nov 15 – Nov 22, 2026'));}
+   else assert.ok(meta.includes('concluded with its Grand Finale on November 28, 2026'));
   }
   assert.doesNotMatch(html,/application\/ld\+json/); // No invented event time/venue structured data.
  }
 });
 test('TIME001A certificate/FAQ/venue messages preserve sample, eligibility and award boundaries',()=>{
  const html=read('dist/hackathons/index.html'),text=visible(html);
- for(const label of [scheduleCopy.certificates,scheduleCopy.venue,'Sample — Not Valid for Verification','Registration alone does not earn a certificate','No issued certificates or approved results are represented here.','PROPOSED AWARD — SUBJECT TO CONFIRMATION','funding is unconfirmed','No duplicate active membership'])assert.ok(text.includes(label),label);
+ for(const label of [scheduleCopy.certificates,'Sample — Not Valid for Verification','Registration alone does not earn a certificate','No issued certificates or approved results are represented here.','PROPOSED AWARD — SUBJECT TO CONFIRMATION','subject to funding and confirmation','No duplicate active membership'])assert.ok(text.includes(label),label);
  assert.match(html,/<details><summary>When are registration, qualification and the grand finale\?/);
- assert.match(html,/On-site venue details will be announced separately/);
+ assert.match(html,/Hybrid — Online &amp; On-site \(scheduled format\)/);
  assert.doesNotMatch(text,/Verification channel and issuance dates remain to be announced/);
  const manifest=JSON.parse(read('scripts/community/time001a-preservation.json'));
  for(const p of Object.keys(manifest.files)){const value=read(p);assert.doesNotThrow(()=>beforeTime001A(p,value));assert.throws(()=>beforeTime001A(p,value+'UNREVIEWED'));}

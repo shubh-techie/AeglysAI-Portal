@@ -9,7 +9,7 @@ test('BRAND001 active event names, metadata and labels use AEGYTHON 2026;2027 st
  for(const page of ['dist/index.html','dist/hackathons/index.html','dist/hackathons/events/index.html','dist/hackathons/community/index.html']){
   const html=read(page);assert.doesNotMatch(html,legacy,page);assert.match(html,/AEGYTHON 2026/);
  }
- const event=read('dist/hackathons/index.html');assert.match(event,/<title>AEGYTHON 2026/);assert.match(event,/property="og:title" content="AEGYTHON 2026/);assert.match(event,/name="twitter:title" content="AEGYTHON 2026/);assert.match(read("dist/hackathons/events/index.html"),/aria-label="AEGYTHON 2026 navigation"/);assert.match(event,/Submit Your Project/);
+ const event=read('dist/hackathons/index.html');assert.match(event,/<title>AEGYTHON 2026/);assert.match(event,/property="og:title" content="AEGYTHON 2026/);assert.match(event,/name="twitter:title" content="AEGYTHON 2026/);assert.match(read("dist/hackathons/events/index.html"),/aria-label="AEGYTHON 2026 navigation"/);assert.match(event,/Watch Grand Finale/);
  const future=read('dist/hackathons/2027/index.html');assert.match(future,/Hackathon 2027/);assert.match(future,/Coming Soon/);
  const walk=p=>readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(`${p}/${e.name}`):[`${p}/${e.name}`]);
  for(const p of walk('src').filter(p=>/\.(astro|ts|js)$/.test(p)))assert.doesNotMatch(read(p),legacy,p);

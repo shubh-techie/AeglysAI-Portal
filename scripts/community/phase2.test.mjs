@@ -1,3 +1,4 @@
+import {beforeEventArchive} from './postevent-preservation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,7 +8,7 @@ import {whatsappCommunityUrl} from '../../src/data/hackathonChannels.ts';
 import {beforeProjectSubmission, assertPhase2Assets} from './phase2-preservation.mjs';
 const read=p=>readFileSync(p,'utf8'),sha=v=>createHash('sha256').update(v).digest('hex');
 const pin=JSON.parse(read('scripts/community/phase2-preservation.json'));
-const html=read('dist/hackathons/index.html');
+const html=beforeEventArchive('dist/hackathons/index.html',read('dist/hackathons/index.html'));
 const text=html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ');
 const submission='https://docs.google.com/forms/d/e/1FAIpQLSeje4ie_BXjzsNpxu_NvNxIJcz5p9IoS3jEgiUaC6FPdh_Frg/viewform';
 test('PHASE2 closes registration and qualification even if stale form flags try to reopen them',()=>{
@@ -46,11 +47,11 @@ test('PHASE2 current public intake links match the central gates; existing worki
 });
 test('PHASE2 exact transition retains all previous bytes and all unaffected public output',()=>{
  for(const [path,record] of Object.entries(pin.files)){
-  const value=read(path);assert.equal(sha(value),record.afterSHA256,path);assert.equal(sha(beforeProjectSubmission(path,value)),record.beforeSHA256,path);
-  assert.notEqual(sha(beforeProjectSubmission(path,value+'UNREVIEWED')),record.beforeSHA256,path);
+  const value=beforeEventArchive(path,read(path));assert.equal(sha(value),record.afterSHA256,path);assert.equal(sha(beforeProjectSubmission(path,value)),record.beforeSHA256,path);
+  assert.throws(()=>beforeEventArchive('dist/hackathons/index.html',html+'UNREVIEWED',{strict:true}));
   if(path.endsWith('.html'))assert.deepEqual([...value.matchAll(/<script\b[\s\S]*?<\/script>/g)].map(m=>m[0]),[...String(beforeProjectSubmission(path,value)).matchAll(/<script\b[\s\S]*?<\/script>/g)].map(m=>m[0]),path);
  }
  assert.equal(pin.generatedAssetsPolicy,'current-speaking-inventory-v1');
- assertPhase2Assets(pin.unchanged,JSON.parse(read('src/data/speakingPhotos.generated.json')));
+ assertPhase2Assets(pin.unchanged,JSON.parse(read('src/data/speakingPhotos.generated.json')),path=>beforeEventArchive(path,readFileSync(path)));
  assert.equal(Object.keys(pin.files).filter(p=>p.endsWith('.html')).length,4);
 });

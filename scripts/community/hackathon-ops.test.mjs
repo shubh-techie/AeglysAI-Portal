@@ -37,6 +37,6 @@ test('OPS-001 original certificate sample gate, distinct eligibility and safe pl
  assert.ok(!html.includes('Certificate design preview pending'));assert.ok(html.includes('Sample Recipient'));
  assert.ok(html.includes('Sample — Not Valid for Verification'));
  const {hackathonForms}=await load('src/data/hackathonForms.ts');
- for(const [kind,form] of Object.entries(hackathonForms)) assert.equal(html.includes(`href="${form.url}"`),!["participant","qualification"].includes(kind));
+ for(const form of Object.values(hackathonForms)) assert.ok(!html.includes(`href="${form.url}"`));
  assert.doesNotMatch(html,/Keynote Speaker · PLANNED|formResponse|edit_requested/);
 });

@@ -1,0 +1,111 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { aegython2026, approvedExternalUrl, eventPhotoAsset } from "../../../data/aegython2026";
+import HackathonPersonCard from "../../HackathonPersonCard.astro";
+import { approvedEventShowcase } from "../../../data/eventRegistryInput";
+import { publicShowcase } from "../../../data/eventShowcase";
+import VideoCard from "../../speaking/showcase/VideoCard.astro";
+import PhotoGallery from "../../speaking/showcase/PhotoGallery.astro";
+import videoScript from "../../speaking/showcase/video.js?raw";
+import galleryScript from "../../speaking/showcase/gallery.js?raw";
+import mediaStyles from "../../../styles/speaking-showcase.css?raw";
+
+const { results, photos, recordings, articles, linkedinHighlights, verifiedEventRoles } = aegython2026;
+const eventId = "aegython-2026";
+const buildTime = new Date();
+const roles = new Map(verifiedEventRoles.map(item => [item.recordId, item.role]));
+const people = publicShowcase(approvedEventShowcase, eventId, buildTime)
+  .filter(item => roles.get(item.id) === item.category)
+  .map(item => ({ role: item.category, entry: {
+    id: item.id, label: item.category, person: {
+      name: item.name, title: item.designation ?? item.category, organization: item.organization ?? null,
+      photo: item.image ? { path: item.image.path.slice(1), alt: item.image.alt } : null,
+      bio: item.biography ?? item.copy, linkedinUrl: item.linkedin ?? null,
+      status: "CONFIRMED" as const, publicDisplayApproved: true,
+    },
+  } }));
+const sources = import.meta.glob<{ default: ImageMetadata }>("/src/assets/hackathons/aegython-2026/*.{png,jpg,jpeg,webp,avif}");
+async function approvedImage(photoInput?: (typeof photos)[number]) {
+  const photo = photoInput?.publicationApproved ? photoInput : null;
+  const loader = photo && sources[`/src/assets/${eventPhotoAsset(photo.filename)}`];
+  if (photo && !loader) throw new Error("Approved AEGYTHON photo is missing");
+  return { photo, image: loader ? (await loader()).default : null };
+}
+const resultCards = await Promise.all(results.map(async result => ({
+  ...result, projectUrl: approvedExternalUrl(result.projectUrl), ...await approvedImage(result.photo),
+})));
+const coverage = await Promise.all([...articles, ...linkedinHighlights]
+  .toSorted((a, b) => b.publishedOn.localeCompare(a.publishedOn)).map(async item => {
+    const date = new Date(`${item.publishedOn}T00:00:00Z`);
+    if (!Number.isFinite(+date) || date.toISOString().slice(0, 10) !== item.publishedOn || date > buildTime) {
+      throw new Error("Expected the publication date of already-published AEGYTHON coverage");
+    }
+    return {
+      ...item, url: approvedExternalUrl(item.url), ...await approvedImage(item.image),
+      dateLabel: new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(date),
+    };
+  }));
+const gallery = photos.map(photo => ({ id: photo.filename, assetPath: eventPhotoAsset(photo.filename), alt: photo.alt, caption: photo.caption, credit: photo.credit, publicationApproved: true as const }));
+---
+<div class="sp-showcase hx-highlights" data-speaking-showcase>
+  {resultCards.length > 0 && <section id="results" class="hx-highlight-section" aria-labelledby="results-heading">
+    <h2 id="results-heading">Winners and finalists</h2>
+    <ul class="hx-result-list">{resultCards.map(result => <li>
+      <p class="hx-eyebrow">{result.placement} · {result.challenge}</p>
+      <h3><a href={result.projectUrl}>{result.project}</a></h3>
+      <p>{result.team}</p><p>{result.summary}</p>
+      {result.photo && result.image && <figure>
+        <Image src={result.image} width={Math.min(640, result.image.width)} format="webp" alt={result.photo.alt} loading="lazy"/>
+        <figcaption>{result.photo.caption} · {result.photo.credit}</figcaption>
+      </figure>}
+    </li>)}</ul>
+  </section>}
+  {gallery.length > 0 && <section id="event-photos" class="hx-highlight-section" aria-labelledby="event-photos-heading" data-event-content data-viewer-name="AEGYTHON 2026 photo viewer">
+    <h2 id="event-photos-heading">Event photos</h2>
+    <div data-event-media><PhotoGallery photos={gallery} eventName="AEGYTHON 2026"/></div>
+  </section>}
+  {recordings.length > 0 && <section id="recordings" class="hx-highlight-section" aria-labelledby="recordings-heading">
+    <h2 id="recordings-heading">Recordings</h2>
+    <div class="sp-recording-grid">{recordings.map(recording => <VideoCard recording={recording}/>)}</div>
+    <p class="hx-fine">Playing a recording loads YouTube’s privacy-enhanced player. You can also watch directly on YouTube.</p>
+  </section>}
+  {coverage.length > 0 && <section id="event-coverage" class="hx-highlight-section" aria-labelledby="event-coverage-heading">
+    <h2 id="event-coverage-heading">Media and community</h2>
+    <ul class="hx-result-list">{coverage.map(item => <li>
+      <p class="hx-eyebrow">{item.publisher} · <time datetime={item.publishedOn}>{item.dateLabel}</time></p>
+      <h3><a href={item.url}>{item.title} <span aria-hidden="true">↗</span></a></h3>
+      <p>{item.description}</p>
+      {item.photo && item.image && <figure>
+        <Image src={item.image} width={Math.min(480, item.image.width)} format="webp" alt={item.photo.alt} loading="lazy"/>
+        <figcaption>{item.photo.caption} · {item.photo.credit}</figcaption>
+      </figure>}
+    </li>)}</ul>
+  </section>}
+  {people.length > 0 && <section id="event-people" class="hx-highlight-section" aria-labelledby="event-people-heading">
+    <h2 id="event-people-heading">Judges and event contributors</h2>
+    <p class="hx-fine">Affiliations identify individuals and do not imply employer sponsorship.</p>
+    <div class="hx-grid">{people.map(item => <HackathonPersonCard entry={item.entry} eventRole={item.role}/>)}</div>
+  </section>}
+  {gallery.length > 0 && <dialog id="aegython-photo-viewer" class="sp-lightbox" data-speaking-lightbox aria-labelledby="aegython-photo-heading" aria-describedby="aegython-photo-description">
+    <header class="sp-lightbox-toolbar"><h2 id="aegython-photo-heading" data-viewer-name>AEGYTHON 2026 photo viewer</h2><button type="button" data-photo-close aria-label="Close photo viewer">Close ×</button></header>
+    <div class="sp-viewer-body">
+      <figure class="sp-viewer-stage" data-viewer-stage><img data-viewer-image alt="" draggable="false"/><p data-photo-error role="status" hidden>Photo unavailable.</p></figure>
+      <p id="aegython-photo-description" data-photo-description aria-live="polite"></p>
+      <div hidden><p data-viewer-dates></p><p data-viewer-status></p><a data-viewer-website>Event website</a><details data-viewer-more><summary>Event details</summary><div data-viewer-extra></div></details></div>
+    </div>
+    <div class="sp-lightbox-controls"><button type="button" data-photo-prev>← Previous</button><p data-photo-counter aria-live="polite"></p><button type="button" data-photo-next>Next →</button></div>
+  </dialog>}
+</div>
+<style is:inline set:html={mediaStyles}/>
+<style is:inline>
+  .hx-highlight-section { padding-block: 2rem; border-bottom: 1px solid var(--line); }
+  .hx-highlight-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  .hx-highlights .sp-recording-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 29rem)); }
+  .hx-highlights .sp-detail-gallery .sp-gallery-stage { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 15rem),1fr)); gap: 1rem; }
+  .hx-result-list { list-style: none; padding: 0; }
+  .hx-result-list li + li { border-top: 1px solid var(--line); padding-block: 1rem; }
+  .hx-result-list img { max-width: 100%; height: auto; }
+</style>
+{recordings.length > 0 && <script is:inline data-event-video-init set:html={videoScript}/>}
+{gallery.length > 0 && <script is:inline data-event-gallery-init set:html={galleryScript}/>}

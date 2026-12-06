@@ -1,10 +1,10 @@
 ---
-import { whatsappCommunityUrl } from "../../data/hackathonChannels";
+import { aegython2026 } from "../../data/aegython2026";
 import { scheduleCopy } from "../../data/hackathons";
 import Layout from "../../layouts/Layout.astro";
-import { hackathonSeo } from "../../data/hackathonSeo";
 import RegistrationChannels from "../../components/hackathons/RegistrationChannels.astro";
 import CommunitySupport from "../../components/hackathons/CommunitySupport.astro";
+import ArchiveHighlights from "../../components/hackathons/landing/ArchiveHighlights.astro";
 import EventNav from "../../components/hackathons/landing/EventNav.astro";
 import CompetitionTimeline from "../../components/hackathons/landing/CompetitionTimeline.astro";
 import SeriesHero from "../../components/hackathons/landing/EventHero.astro";
@@ -13,7 +13,6 @@ import HackathonRules from "../../components/hackathons/landing/CompetitionRules
 import CertificateShowcase from "../../components/hackathons/CertificateShowcase.astro";
 import ParticipantJourney from "../../components/hackathons/landing/QualificationJourney.astro";
 import PeopleSection from "../../components/hackathons/PeopleSection.astro";
-import FormCta from "../../components/hackathons/FormCta.astro";
 import TechnicalIcon from "../../components/hackathons/TechnicalIcon.astro";
 import { events, participants, program, challenges, engineeringProblems } from "../../data/hackathons";
 import { tracks, engagement, qualification, faq } from "../../data/hackathonExperience";
@@ -42,39 +41,39 @@ const resources = [
   { title: "Code of Conduct", note: "Expectations and pending reporting arrangements", url: "#code-of-conduct" },
 ];
 ---
-<Layout title={hackathonSeo.program.title} description={hackathonSeo.program.description} socialImage={hackathonSocialPreview.image}>
+<Layout title={program.title} description={aegython2026.completion.description} socialImage={hackathonSocialPreview.image}>
   <div class="hackathon-experience hx-global-event">
     <SeriesHero/>
     <section class="hx-submission-announcement" id="project-submissions" aria-labelledby="project-submissions-heading">
       <div class="container">
         <div class="hx-submission-layout">
           <div>
-            <p class="hx-eyebrow">PROJECT SUBMISSIONS OPEN · AEGYTHON 2026</p>
-            <h2 id="project-submissions-heading">Your project deserves to be seen.</h2>
-            <p class="hx-submission-description">Registration has closed. Qualified teams can now submit their working AI/ML projects for finalist consideration.</p>
+            <p class="hx-eyebrow">{aegython2026.completion.status}</p>
+            <h2 id="project-submissions-heading">{aegython2026.completion.headline}</h2>
+            <p class="hx-submission-description">{aegython2026.completion.description}</p>
           </div>
-          <div class="hx-submission-actions">
-            <div class="hx-actions"><FormCta kind="project" label="Submit Your Project" id="submission-announcement-note" primary/><a class="hx-button" href="#challenges">Explore Challenges <span aria-hidden="true">↓</span></a></div>
-            <p class="hx-submission-deadline"><strong>{scheduleCopy.submissionDeadlineLine}</strong><br/><span class="hx-fine">Exact cutoff timezone pending organizer confirmation.</span></p>
-            <a class="hx-link hx-submission-community" href={whatsappCommunityUrl} target="_blank" rel="noopener noreferrer">Join the WhatsApp Community <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <div class="hx-actions">
+            <a class="hx-button hx-primary" href={aegython2026.grandFinaleUrl}>Watch Grand Finale</a>
+            <a class="hx-button" href="#challenges">Explore Challenges <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <ul class="hx-submission-schedule" aria-label="Event phase schedule">
-          <li>{scheduleCopy.registrationShort} — Closed</li>
-          <li>{scheduleCopy.submissionPhaseShort} — Active</li>
-          <li>{scheduleCopy.finaleShort} — Upcoming</li>
-        </ul>
       </div>
     </section>
-    <div class="container hx-facts" aria-label="Official event facts">{["ONE HACKATHON", "SIX CHALLENGES", "TEAMS OF 1–4", "FREE PARTICIPATION", "ANY TECH STACK", "TWO-ROUND JUDGING"].map((fact, i) => <div><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><strong>{fact}</strong></div>)}</div>
     <div class="container hx-content">
       <EventNav/>
-      <section class="hx-section hx-manifesto" id="mission" aria-labelledby="mission-heading"><p class="hx-eyebrow">THE NEXT GENERATION OF BUILDERS</p><h2 id="mission-heading">Intelligence is powerful.<br/><span>Make it useful. Make it safe.</span></h2><p class="hx-section-copy">From suspicious logins to everyday human problems, this is an invitation to turn curiosity into working software. Choose a practical problem, explain your decisions and show the evidence.</p><p class="hx-fine">An international-facing invitation. Geographic and age eligibility remain TBA; no countries, partners or participants are confirmed here.</p></section>
+      <!-- postevent-highlights:start -->
+      <ArchiveHighlights/>
+      <!-- postevent-highlights:end -->
       <section class="hx-section" id="challenges" aria-labelledby="challenges-heading">
-        <div class="hx-section-heading"><div><p class="hx-eyebrow">SIX CHALLENGES / ONE HACKATHON</p><h2 id="challenges-heading">Six ways to build what comes next.</h2></div><p class="hx-fine">{scheduleCopy.registrationShort}<br/>{scheduleCopy.submissionShort}<br/>{scheduleCopy.finaleShort}</p></div>
+        <div class="hx-section-heading"><div><p class="hx-eyebrow">SIX CHALLENGES / ONE HACKATHON</p><h2 id="challenges-heading">Six ways to build what comes next.</h2></div></div>
         <p class="hx-section-copy">{program.title}. Explore security problems across authorization, identity, risk, observability and incident response. Challenge themes describe work to investigate, not validated platform capabilities. Model D research implementation is complete, experimental and non-enforcing; it is not required for qualification.</p>
         <div class="challenge-grid">{challenges.map((challenge,index)=><EventCard challenge={challenge} index={index}/>)}</div>
       </section>
+      <section class="hx-section hx-archive" aria-labelledby="archive-heading">
+        <h2 id="archive-heading">Event archive</h2>
+        <p>Registration, qualification and project intake are closed. The original requirements and planned activities are retained for reference.</p>
+        <details data-event-archive><summary>Event mission, activities and tracks</summary>
+      <section class="hx-section hx-manifesto" id="mission" aria-labelledby="mission-heading"><p class="hx-eyebrow">THE NEXT GENERATION OF BUILDERS</p><h2 id="mission-heading">Intelligence is powerful.<br/><span>Make it useful. Make it safe.</span></h2><p class="hx-section-copy">The event invited builders to turn practical problems into working software, explain their decisions and show the evidence.</p><p class="hx-fine">An international-facing invitation. Geographic and age eligibility were subject to official terms.</p></section>
       <section class="hx-section" id="why-participate" aria-labelledby="why-heading">
         <p class="hx-eyebrow">WHY PARTICIPATE</p><h2 id="why-heading">Build something you can explain.</h2>
         <div class="hx-grid hx-values">{values.map(value => <article class="hx-card"><TechnicalIcon name={value.icon}/><h3>{value.title}</h3><p>{value.description}</p></article>)}</div>
@@ -92,23 +91,33 @@ const resources = [
         <div class="hx-grid hx-tracks">{tracks.map(track => <article class="hx-card"><h3>{track.title}</h3><p class="hx-track-audience">{track.audience}</p><p>{track.description}</p></article>)}</div>
         <p class="hx-fine">Both tracks value correctness, security reasoning and clear evidence. Final prerequisites, track-specific evaluation and award allocation are pending.</p>
       </section>
+        </details>
+        <details data-event-archive><summary>Registration and qualification requirements</summary>
       <ParticipantJourney/>
       <RegistrationChannels/>
       <section class="hx-section" id="qualification" aria-labelledby="qualification-heading">
         <div class="hx-section-heading"><div><p class="hx-eyebrow">START WITH EVIDENCE</p><h2 id="qualification-heading">AeglysAI Contributor Qualification</h2></div><a class="hx-button" href="#qualification-guide">View Qualification Guide <span aria-hidden="true">↓</span></a></div>
         <p class="hx-section-copy">Before selection, applicants demonstrate they can fork, clone and run AeglysAI, understand its basic architecture, provide one meaningful technical observation, suggest one realistic improvement and explain how to validate it. Qualification is not a LeetCode-style elimination exercise. Qualification is mandatory for every team member and does not guarantee selection. The A/B/C baseline is sufficient; Model D knowledge is not required.</p>
         <ol class="hx-qualification hx-grid" id="qualification-guide">{qualification.map(([title, detail], i) => <li class="hx-card"><span class="hx-eyebrow">{String(i + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{detail}</p></li>)}</ol>
-        <div class="hx-callout" id="github-workflow"><h3>Your fork. Your evidence.</h3><p>Fork <a class="hx-link" href={project.github}>AeglysAI on GitHub</a>, clone your own fork and follow the official repository setup instructions. Participants do not receive write access to the official repository or official main.</p><p>Create <code>qualification/&lt;github-username&gt;</code> in your fork, for example <code>qualification/example-user</code>. Record evidence in <code>community/qualification/&lt;github-username&gt;.md</code>: environment, OS, runtime, actual build/test results, architecture understanding, technical observation, improvement idea, engineering value and validation approach. Never use emails, phone numbers, student IDs or other PII in branch names.</p><p>Qualification intake is closed. The following evidence requirements remain available for reference. Push to your fork. Submit your GitHub username, fork URL, qualification branch URL and qualification file URL and sanitized build-log URLs through the official Google Form. Organizer review uses published selection criteria; completing qualification does not guarantee selection.</p><p>Selected participants build in their own forks under <code>hackathon/&lt;team-id&gt;</code>. The organizer issues team IDs and verifies individual qualification and selection in private Google Sheets. No duplicate active team membership; changes require organizer approval. Final submission does not guarantee an AeglysAI merge. An optional upstream PR retains normal maintainer review.</p><p>Use Google Forms for registration, qualification and final submission, private Google Sheets for applicants/teams/judging, private Google Drive for supporting evidence and Google Meet for finalist presentations. No accounts, database or private-data API. Never publish private participant, credential or patent-related data.</p><FormCta kind="qualification" label="Submit Qualification" id="qualification-form-note" primary/></div>
+        <div class="hx-callout" id="github-workflow"><h3>Your fork. Your evidence.</h3><p>Fork <a class="hx-link" href={project.github}>AeglysAI on GitHub</a>, clone your own fork and follow the official repository setup instructions. Participants do not receive write access to the official repository or official main.</p><p>Create <code>qualification/&lt;github-username&gt;</code> in your fork, for example <code>qualification/example-user</code>. Record evidence in <code>community/qualification/&lt;github-username&gt;.md</code>: environment, OS, runtime, actual build/test results, architecture understanding, technical observation, improvement idea, engineering value and validation approach. Never use emails, phone numbers, student IDs or other PII in branch names.</p><p>Qualification intake is closed. The following evidence requirements remain available for reference. Push to your fork. Submit your GitHub username, fork URL, qualification branch URL and qualification file URL and sanitized build-log URLs through the official Google Form. Organizer review uses published selection criteria; completing qualification does not guarantee selection.</p><p>Selected participants build in their own forks under <code>hackathon/&lt;team-id&gt;</code>. The organizer issues team IDs and verifies individual qualification and selection in private Google Sheets. No duplicate active team membership; changes require organizer approval. Final submission does not guarantee an AeglysAI merge. An optional upstream PR retains normal maintainer review.</p><p>Use Google Forms for registration, qualification and final submission, private Google Sheets for applicants/teams/judging, private Google Drive for supporting evidence and Google Meet for finalist presentations. No accounts, database or private-data API. Never publish private participant, credential or patent-related data.</p><p id="qualification-form-note">Qualification intake closed.</p></div>
       </section>
+        </details>
+        <details data-event-archive><summary>Schedule, awards and certificates</summary>
       <CompetitionTimeline/>
-      <p class="hx-fine">{scheduleCopy.venue}</p>
+      <p class="hx-fine">{scheduleCopy.finaleShort} · {events[0].schedule.finale.mode} (scheduled format).</p>
       <section id="prizes" class="hx-prize hx-card" aria-labelledby="prize-heading">
         <div><svg class="hx-trophy" viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M35 18h50v30c0 22-12 34-25 34S35 70 35 48V18Z"/><path d="M35 26H18v15c0 17 9 23 22 23m45-38h17v15c0 17-9 23-22 23M60 82v18m-22 6h44M44 100h32"/><path d="m60 31 4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1Z"/></svg><p class="hx-eyebrow">FIRST-PLACE SPOTLIGHT · USD</p><h2 id="prize-heading">{commonPrize ? `$${events[0].prize.amount}` : "Event prizes"}</h2><p class="hx-eyebrow">PROPOSED AWARD — SUBJECT TO CONFIRMATION</p></div>
-        <div><h3>Build for the breakthrough.</h3><p>Planned award; funding is unconfirmed. Final prize structure to be announced. The first-place spotlight is a proposed presentation, not an approved allocation.</p><p>Prize eligibility and payment are subject to official event rules. Award allocation requires organizer approval.</p><p class="hx-fine">Event schedule: {scheduleCopy.summary} {scheduleCopy.sessionTimes}</p><p class="hx-fine">Prize details subject to official event rules. {program.terms}</p>{!commonPrize && <ul>{events.map(event => <li>{event.title}: {event.prize.currency} ${event.prize.amount} · {event.prize.status}</li>)}</ul>}</div>
+        <div><h3>Build for the breakthrough.</h3><p>The pre-event plan listed this award subject to funding and confirmation. The first-place spotlight is a proposed presentation, not an approved allocation.</p><p>Prize eligibility and payment are subject to official event rules. Award allocation requires organizer approval.</p><p class="hx-fine">Event schedule: {scheduleCopy.summary} {scheduleCopy.sessionTimes}</p><p class="hx-fine">Prize details subject to official event rules. This archive does not verify an award or payment.</p>{!commonPrize && <ul>{events.map(event => <li>{event.title}: {event.prize.currency} ${event.prize.amount} · {event.prize.status}</li>)}</ul>}</div>
       </section>
       <CertificateShowcase/>
+        </details>
+        <details data-event-archive><summary>Team rules, submission and judging criteria</summary>
       <HackathonRules/>
+        </details>
+        <details data-event-archive><summary>People and participation information</summary>
       <PeopleSection/>
+        </details>
+        <details data-event-archive><summary>Resources, FAQs and code of conduct</summary>
       <section class="hx-section" id="resources" aria-labelledby="resources-heading">
         <p class="hx-eyebrow">START WITH THE RIGHT CONTEXT</p><h2 id="resources-heading">Resources for your next step.</h2>
         <div class="hx-grid hx-resources">{resources.map(resource => <a class="hx-card hx-resource" href={resource.url}><h3>{resource.title}<span aria-hidden="true">↗</span></h3><p>{resource.note}</p></a>)}</div>
@@ -120,14 +129,30 @@ const resources = [
       </section>
       <section class="hx-callout" id="code-of-conduct" aria-labelledby="conduct-heading"><h2 id="conduct-heading">Code of Conduct</h2><p>Treat others respectfully, welcome different backgrounds and experience levels, give constructive feedback, and credit collaborators and prior work. Harassment, discrimination and intimidation are unacceptable.</p><p>Test only systems and data you are authorized to use. Keep credentials and personal information out of submissions. Report vulnerabilities privately to the affected maintainer rather than exposing sensitive details publicly.</p><p>Reporting contact and enforcement procedure remain pending despite registration-link availability; official event terms require organizer completion. Do not post conduct reports or sensitive vulnerability details in public submissions.</p></section>
       <p class="hx-fine"><a class="hx-link" href={href("hackathons/sponsors")}>Become a Sponsor →</a></p>
-      <section class="hx-final" aria-labelledby="final-heading">
-        <p class="hx-eyebrow">READY TO BUILD?</p><h2 id="final-heading">Bring a question.<br/>Build the evidence.</h2><p>Join engineers, students and researchers exploring the future of adaptive security and resilient distributed systems.</p>
-        <div class="hx-actions"><FormCta kind="project" label="Submit Your Project" id="final-form-note" primary/><a class="hx-button" href={project.github}>View AeglysAI on GitHub <span aria-hidden="true">↗</span></a></div>
-        <p class="hx-fine">Free participation<br/>{scheduleCopy.registrationShort}<br/>{scheduleCopy.submissionShort}<br/>{scheduleCopy.finaleShort}<br/>Eligibility and official terms pending</p>
+      <p id="final-heading" class="hx-fine"><a class="hx-link" href={project.github}>View AeglysAI on GitHub ↗</a></p>
+        </details>
       </section>
     </div>
   </div>
 </Layout>
+<script is:inline data-event-archive-init>
+  (() => {
+    const reveal = () => {
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      const target = document.getElementById(id);
+      if (!target) return;
+      // Reveal every enclosing disclosure before restoring the fragment scroll position.
+      let changed = false;
+      for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+        if (parent.matches("details") && !parent.open) { parent.open = true; changed = true; }
+      }
+      if (changed) requestAnimationFrame(() => target.scrollIntoView());
+    };
+    addEventListener("hashchange", reveal);
+    reveal();
+  })();
+</script>
 
 <style is:inline>
   #project-submissions { background: #10233b; color: #eef5ff; padding-block: clamp(24px, 3vw, 40px); border-block: 1px solid #2b435a; }
@@ -136,8 +161,9 @@ const resources = [
   #project-submissions h2 { font-size: clamp(1.65rem, 2.8vw, 2.4rem); margin: 0 0 .6rem; }
   #project-submissions .hx-submission-description { margin: 0; color: #b8c8df; max-width: 60ch; }
   #project-submissions .hx-actions { margin-block: 0 .8rem; }
-  #project-submissions .hx-submission-deadline { margin: 0; line-height: 1.6; }
-  #project-submissions .hx-submission-community { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; min-height: 44px; }
-  #project-submissions .hx-submission-schedule { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 1rem 0 0; margin: 1rem 0 0; list-style: none; border-top: 1px solid #2b435a; color: #b8c8df; font-size: .8rem; line-height: 1.6; }
+  .hx-archive > details { border-top: 1px solid var(--line); }
+  .hx-archive > details:last-child { border-bottom: 1px solid var(--line); }
+  .hx-archive > details > summary { cursor: pointer; padding: .85rem .25rem; font-weight: 700; }
+  .hx-archive > details > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
   @media (max-width: 900px) { #project-submissions .hx-submission-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
 </style>

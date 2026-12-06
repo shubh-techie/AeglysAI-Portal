@@ -143,6 +143,7 @@ test("production output contains only scoped inline scripts and approved local P
     const scripts = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)];
     // Count each approved initializer independently: navigation coexists with page enhancements.
     const initializers = ["data-theme-init", "data-research-nav-init", "data-media-carousel-init", "data-event-nav-init", "data-showcase-init"];
+    if (route === "hackathons") initializers.push("data-event-archive-init", "data-event-video-init", "data-event-gallery-init");
     if (route === "speaking") initializers.push("data-speaking-gallery-init", "data-speaking-video-init", "data-speaking-conference-init");
     if (route === "") initializers.push("data-model-carousel-init");
     const expected = initializers.filter(marker => html.includes(marker));
@@ -150,13 +151,13 @@ test("production output contains only scoped inline scripts and approved local P
     for (const marker of expected)
       assert.equal(scripts.filter(script => script[0].includes(marker)).length, 1, marker);
     for (const script of scripts.slice(1)) {
-      assert.match(script[0], /data-model-carousel-init|data-media-carousel-init|data-event-nav-init|data-research-nav-init|data-showcase-init|data-speaking-gallery-init|data-speaking-video-init|data-speaking-conference-init/);
+      assert.match(script[0], /data-model-carousel-init|data-media-carousel-init|data-event-nav-init|data-research-nav-init|data-showcase-init|data-speaking-gallery-init|data-speaking-video-init|data-speaking-conference-init|data-event-(?:archive|video|gallery)-init/);
       if (script[0].includes('data-model-carousel-init')) {
         assert.equal(route, "");
         assert.equal(script[0], '<script data-model-carousel-init>'+readFileSync('src/components/research-model-carousel.js','utf8')+'</script>');
       }
-      if (/data-speaking-(gallery|video|conference)-init/.test(script[0])) {
-        assert.equal(route, "speaking");
+      if (/data-(?:speaking-(?:gallery|video|conference)|event-(?:gallery|video))-init/.test(script[0])) {
+        assert.equal(route, /data-speaking-/.test(script[0].match(/^<script[^>]*>/)[0]) ? "speaking" : "hackathons");
         assert.doesNotMatch(script[0].match(/^<script[^>]*>/)[0], /\bsrc=/);
         assert.doesNotMatch(script[0], /fetch\(|XMLHttpRequest|createElement\(["']script/);
       } else assert.doesNotMatch(script[0], /\bsrc=|fetch\(|XMLHttpRequest/);
@@ -230,7 +231,7 @@ test("production routes and metadata use the aeglysai.com root", () => {
 });
 
 
-test("hackathon foundation separates confirmed schedule from pending operations with authorized registration links", () => {
+test("hackathon foundation separates confirmed schedule from pending operations with historical intake closed", () => {
   const landing = read("hackathons/index.html");
   const events = read("hackathons/events/index.html");
   const community = read("hackathons/community/index.html");
@@ -238,9 +239,9 @@ test("hackathon foundation separates confirmed schedule from pending operations 
     if (html === events) {
       assert.match(html, /Registration &amp; Qualification: Oct 1 – Nov 6, 2026/);
       assert.match(html, /Grand Finale: Nov 28, 2026/);
-      assert.match(html, /Submission deadline: November 22, 2026 — end of day/);
+      assert.match(html, /Historical submission deadline: November 22, 2026 — end of day/);
     } else assert.match(html, /PLANNED|Opening Soon/);
-    assert.match(html, /docs\.google\.com\/forms\/d\/e\//);
+    assert.doesNotMatch(html, /docs\.google\.com\/forms\/d\/e\//);
     assert.doesNotMatch(html, /immigration|profile.building/i);
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
     assert.equal(new Set(ids).size, ids.length, "IDs must be unique");
@@ -250,33 +251,28 @@ test("hackathon foundation separates confirmed schedule from pending operations 
     }
   }
   assert.match(landing, /Participation is FREE/);
-  assert.match(landing, /funding unconfirmed/i);
-  assert.match(landing, /subject to official event terms until finalized/);
-  assert.match(landing, /Register for Hackathon/);
+  assert.match(landing, /subject to funding and confirmation/i);
+  assert.match(landing, /Prize eligibility and payment are subject to official event rules/);
+  assert.match(landing, /Registration, qualification and project intake are closed/);
   assert.match(landing, /id="registration"/);
   assert.doesNotMatch(landing, /Registration Opening Soon/);
   for (const id of ["adaptive-authorization", "behavioral-risk", "autonomous-resilience"])
     assert.ok(events.includes(`id="${id}"`));
   assert.doesNotMatch(events, /November 2026|December 2026|January 2027|February 2027|March 2027/);
   assert.match(community, /src="\/images\/shubh-prabhat\.jpg"/);
-  assert.equal((community.match(/Future guest speaker [123]/g) || []).length, 3);
+  assert.equal((community.match(/Guest speaker slot [123]/g) || []).length, 3);
   assert.equal((community.match(/Independent judge slot [123]/g) || []).length, 3);
 });
 
 
-test("participation CTAs expose the organizer-authorized public responder forms", () => {
-  const community = read("hackathons/community/index.html");
-  assert.match(community, /Judge Profile/);
-  assert.doesNotMatch(community, /<button[^>]*disabled/);
-  assert.match(community, /Register for Hackathon/);
-  assert.match(community, /Google Forms\/Drive/);
-  assert.doesNotMatch(community, /mailto:|tel:|drive\.google\.com/);
-  assert.match(community, /docs\.google\.com\/forms\/d\/e\//);
-  for (const route of ["hackathons", "hackathons/events", "hackathons/community"]) {
-    const html = read(`${route}/index.html`);
-    assert.match(html, /Register for Hackathon/);
-    assert.doesNotMatch(html, /Register Interest/);
-  }
+test("closed AEGYTHON companion routes link to the event archive instead of intake forms", () => {
+ for (const route of ["community", "community/submit", "hackathons/events", "hackathons/community"]) {
+   const html = read(`${route}/index.html`);
+   assert.match(html, /data-event-closure/);
+   assert.match(html, /AEGYTHON 2026 concluded on November 28, 2026/);
+   assert.match(html, /href="\/hackathons\/">Explore event highlights and the Grand Finale recording/);
+   assert.doesNotMatch(html, /Register for Hackathon|Submit Your Project|Open submission form|href="https:\/\/docs\.google\.com\/forms/);
+ }
 });
 
 test("public profiles require both confirmation and explicit display permission", async () => {
@@ -356,10 +352,10 @@ test("hackathon visual experience preserves honest empty states and qualificatio
   assert.match(html, /Prize eligibility and payment are subject to official event rules/);
   assert.doesNotMatch(html, /Future guest speaker|Independent judge slot|Person to be announced/);
   assert.doesNotMatch(html, /Keynote Speaker · PLANNED/);
-  assert.match(html, /Speaker appointments will be announced/);
+  assert.match(html, /Only confirmed, publication-approved speaker profiles are displayed/);
   assert.match(html, /Shubh Prabhat/);
-  for (const label of ["Register for Hackathon", "Submit Qualification", "Judge Profile", "Speaker / Mentor Profile", "Submit Project", "Submit Selected Team Roster", "Respond to Guest Invitation"])
-    assert.ok(html.includes(label));
+  for (const label of ["Register for Hackathon", "Submit Qualification", "Submit Your Project", "Submit Selected Team Roster", "Respond to Guest Invitation"])
+    assert.ok(!html.includes(label));
   assert.doesNotMatch(html, /<button[^>]*disabled/);
   assert.doesNotMatch(html, /href="(?:#|null|undefined)"|mailto:|tel:|drive\.google\.com/);
   for (const {route, html: other} of pages.filter(page => !["hackathons", "hackathons/sponsors"].includes(page.route)))
@@ -642,7 +638,7 @@ test("community empty states never imply unreviewed participation or adoption", 
   assert.doesNotMatch(html,/LOCAL TEST|SYNTHETIC|GITHUB_METRICS_TOKEN|Bearer /);
  }
  const submit=read('community/submit/index.html');
- assert.match(submit,/Submit through the approved Google Form/);
+ assert.match(submit,/Historical field preview — no submissions/);
  assert.match(submit,/<fieldset disabled/);
  assert.doesNotMatch(submit,/type="email"|name="email"|<form[^>]+action=/);
  assert.equal((submit.match(/<option value="(?:smart-login-guardian|find-the-anomaly|api-traffic-watch|explain-security-alert|predict-the-outage)"/g)||[]).length,5);

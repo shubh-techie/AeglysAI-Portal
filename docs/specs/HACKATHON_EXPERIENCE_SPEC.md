@@ -644,3 +644,49 @@ both themes and JS/no-JS, plus28-route rendering and16 existing registration bro
 pins preserve previous review/historical assertions and reject unrelated current-byte drift.
 See [final schedule review](../hackathons/TIME-001A-FINAL-REVIEW.md) for inventories, evidence,
 limits and separate review/delivery authorization boundary. Both security findings stay OPEN.
+
+## 2026-12-05 — POSTEVENT-001 to 003 archive revision
+
+**IMPLEMENTED locally, pending owner review.** The existing `/hackathons/` route is
+the completed AEGYTHON 2026 archive. The original hero, six challenges and legacy
+fragments remain. Historical policies and instructions use native disclosures.
+Registration, qualification and project intake prompts are no longer displayed
+on this landing page. This scope does not change external form availability or
+any other generated route.
+
+- Use [the typed archive configuration](../../src/data/aegython2026.ts) for the
+  completion announcement, approved placements and finalists, event photos,
+  YouTube recordings, published coverage and LinkedIn highlights. Keep date and
+  rule facts in their existing canonical data modules.
+- Keep all private records outside this public repository. Register only
+  approved assets and metadata. Put approved gallery, team and editorial images
+  under [the event asset directory](../../src/assets/hackathons/aegython-2026/README.md).
+  Use metadata-stripped images with participant consent, descriptive alt text
+  and credit. Unapproved records must not render or emit their images.
+- Use [the existing public event registry](../../src/data/eventRegistryInput.ts)
+  for approved judge and organizer profiles, and record verified actual role
+  assignments by registry ID in the archive configuration. A confirmed
+  invitation and current affiliation are not evidence of participation or
+  employer sponsorship. Unverified appointments remain unpublished.
+- Store approved YouTube thumbnails in `src/assets/speaking-videos/` using
+  the video ID. Reuse the existing video card and click-to-load controller.
+  Native YouTube links remain available when JavaScript is disabled. Historical
+  hash links must reach their original destination even when it is collapsed.
+- The one published recording is the Grand Finale. Results, participant
+  photography, coverage and additional event roles are **PENDING PUBLICATION**.
+  Empty categories do not render placeholders.
+
+No dependencies, services, authentication, research claims or deployment settings
+changed. The architecture remains within [ADR-011](../adr/ADR-011-scoped-hackathon-event-landing.md).
+Acceptance and evidence for each checkpoint are in the
+[archive review](../qa/HACK-2026-POSTEVENT-REVIEW.md).
+
+### 2026-12-05 — POSTEVENT-004 companion closure
+
+**IMPLEMENTED locally, pending owner review.** The Rules, People & Partners,
+Submission Reference and Community hub pages now point visitors to the
+completed archive instead of advertising active event intake. The historical
+checklist, disabled field preview, dates, judging criteria and fragments remain.
+No remote forms or operation settings were changed. The reviewed archive and
+other routes remain unchanged. See the
+[companion closure review](../qa/HACK-2026-POSTEVENT-004-REVIEW.md).

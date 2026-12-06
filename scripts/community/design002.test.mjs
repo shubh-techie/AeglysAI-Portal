@@ -1,3 +1,4 @@
+import {reportingPeriodForHistory} from './reporting-period-preservation.mjs';
 import{beforeEditorialAlignment}from'./design003-preservation.mjs';
 import {discoveryForHistory} from './speaking-discovery-preservation.mjs';
 import {beforeNavigationFix} from './design002c-preservation.mjs';
@@ -12,7 +13,7 @@ test('DESIGN002 limits the change to the approved homepage and rejects unknown c
   // Generated gallery URLs vary with approved photos and native image encoders.
   // The existing discovery guard pins every byte outside exactly six media interiors.
   if(p==='dist/speaking/index.html')assert.doesNotThrow(()=>discoveryForHistory(p,readFileSync(p)),p);
-  else assert.equal(sha(beforeNavigationFix(p,readFileSync(p))),hash,p);
+  else assert.equal(sha((p==='dist/community/reports/index.html'?reportingPeriodForHistory(p,readFileSync(p),'2026-11'):beforeNavigationFix(p,readFileSync(p)))),hash,p);
  }
  for(const[p,record]of Object.entries(pins.files)){assert.equal(sha(beforeNavigationFix(p,read(p))),record.afterSHA256);assert.equal(sha(beforeEditorialDesign(p,read(p))),record.beforeSHA256);assert.throws(()=>beforeEditorialDesign(p,read(p)+'UNREVIEWED'));}
  assert.throws(()=>beforeEditorialDesign('dist/index.html',html.replace('enforcement_authority=NONE','enforcement_authority=FULL')));
