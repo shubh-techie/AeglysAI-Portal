@@ -1,0 +1,1183 @@
+{
+  "dist/community/index.html": {
+    "beforeSHA256": "93c7c1c2b53c48c280a535ae2bacadd1bee9f85f1aabd53623ab11e9a0b42702",
+    "afterSHA256": "aa7b0029f5bc5775d5a62a4518054ecae687d6bdee2e07fcf3dd5d2a9157323c",
+    "edits": [
+      [
+        20127,
+        20161,
+        "Contribute a technical project"
+      ],
+      [
+        20166,
+        20205,
+        ""
+      ],
+      [
+        20208,
+        20597,
+        "The Portal offers one hackathon with six challenge choices. Five derive from the local research offering; AI for Everyday Life is a Portal extension pending COM-003A alignment. Event intake remains closed until an approved private service is supplied."
+      ],
+      [
+        20648,
+        20684,
+        "Submission preparation →"
+      ]
+    ]
+  },
+  "dist/community/submit/index.html": {
+    "beforeSHA256": "61d3bb421d101a6d6fd844e773e0611046d409d49254b1540cf5a56380c73684",
+    "afterSHA256": "4575bae8c9413f4a85ad56f2eedbba0a5e7a5384f1a6866a1b6caa1f6ec9e5c9",
+    "edits": [
+      [
+        2624,
+        2674,
+        "Hackathon Submission Preparation | AeglysAI Research"
+      ],
+      [
+        2682,
+        2838,
+        "<meta name=\"description\" content=\"Prepare an AeglysAI six-challenge technical submission, with reproducibility requirements and explicit publication consent. Use the approved Google submission form.\">"
+      ],
+      [
+        3051,
+        3301,
+        "<meta property=\"og:title\" content=\"Hackathon Submission Preparation | AeglysAI Research\"><meta property=\"og:description\" content=\"Prepare an AeglysAI six-challenge technical submission, with reproducibility requirements and explicit publication consent. Use the approved Google submission form.\">"
+      ],
+      [
+        4016,
+        4268,
+        "<meta name=\"twitter:title\" content=\"Hackathon Submission Preparation | AeglysAI Research\"><meta name=\"twitter:description\" content=\"Prepare an AeglysAI six-challenge technical submission, with reproducibility requirements and explicit publication consent. Use the approved Google submission form.\">"
+      ],
+      [
+        4433,
+        5145,
+        ".community-nav[data-astro-cid-ipimeukz]{flex-wrap:wrap;gap:12px 24px;margin-bottom:32px;display:flex}a[data-astro-cid-ipimeukz]{align-items:center;min-height:44px;display:inline-flex}\nfieldset[data-astro-cid-sc3l2jfm]{border:1px solid var(--line);padding:24px}label[data-astro-cid-sc3l2jfm]{color:var(--text);margin-bottom:20px;display:block}input[data-astro-cid-sc3l2jfm],select[data-astro-cid-sc3l2jfm],textarea[data-astro-cid-sc3l2jfm]{background:var(--surface);width:100%;color:var(--text);border:1px solid var(--line);box-sizing:border-box;font:inherit;border-radius:4px;margin-top:8px;padding:12px;display:block}textarea[data-astro-cid-sc3l2jfm]{min-height:100px}li[data-astro-cid-sc3l2jfm]{margin:12px 0}\n.hx-form-unavailable[data-astro-cid-pophejud]{border:1px solid var(--line);color:var(--text);border-radius:.6rem;flex-wrap:wrap;align-items:center;gap:.75rem;padding:.8rem 1rem;display:flex}.hx-opening[data-astro-cid-pophejud]{color:var(--muted);font-size:.875rem}\n"
+      ],
+      [
+        19110,
+        19139,
+        "Prepare a reproducible project."
+      ],
+      [
+        19160,
+        19285,
+        "One technical offering, six challenge choices. Any programming language; no event date or prize is implied."
+      ],
+      [
+        19961,
+        20120,
+        "<div class=\"notice\" data-astro-cid-sc3l2jfm><h2 data-astro-cid-sc3l2jfm>Submit through the approved Google Form</h2><p data-astro-cid-sc3l2jfm>Registration and submissions use externally configured Google Forms. Administrators review responses in private Google Sheets and keep evidence in private Google Drive. Only approved, sanitized exports may appear on this portal. Review your publication choice before submission."
+      ],
+      [
+        20124,
+        20222,
+        "<a class=\"text-link\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSeje4ie_BXjzsNpxu_NvNxIJcz5p9IoS3jEgiUaC6FPdh_Frg/viewform\" target=\"_blank\" rel=\"noopener noreferrer\" data-astro-cid-sc3l2jfm>Open submission form ↗ (opens in a new tab)"
+      ],
+      [
+        20357,
+        20475,
+        "<p data-astro-cid-sc3l2jfm>Registration and qualification intake are closed. This submission phase is for participants who have already qualified and been selected."
+      ],
+      [
+        20506,
+        20718,
+        "Every participant must individually register, fork, clone/run the A/B/C baseline, document architecture and sanitized qualification evidence, and be selected before building. Model D knowledge is not required."
+      ],
+      [
+        20722,
+        20916,
+        "<div class=\"hx-form-cta\" data-astro-cid-pophejud><div class=\"hx-form-unavailable\" data-astro-cid-pophejud><span data-astro-cid-pophejud>Register</span><span class=\"hx-opening\" id=\"community-registration-note\" data-astro-cid-pophejud>Registration Closed</span></div></div><div class=\"hx-form-cta\" data-astro-cid-pophejud><div class=\"hx-form-unavailable\" data-astro-cid-pophejud><span data-astro-cid-pophejud>Submit Qualification</span><span class=\"hx-opening\" id=\"community-qualification-note\" data-astro-cid-pophejud>Qualification Intake Closed</span></div></div>"
+      ],
+      [
+        21003,
+        21020,
+        "Choose your challenge"
+      ],
+      [
+        21624,
+        21665,
+        "Field preview — submit through Google Forms"
+      ],
+      [
+        24480,
+        24802,
+        "Prepare public-safe repository, exact commit, offline setup/run/test commands, synthetic inputs and actual results. The original five challenge briefs were inspected locally; AI for Everyday Life is a Portal extension pending research COM-003A alignment. Official Google Forms have not been changed. "
+      ],
+      [
+        25048,
+        25163,
+        "<div class=\"hx-form-cta\" data-astro-cid-pophejud><div class=\"hx-form-unavailable\" data-astro-cid-pophejud><span data-astro-cid-pophejud>Register for Hackathon</span><span class=\"hx-opening\" id=\"rules-registration-note\" data-astro-cid-pophejud>Registration Closed</span></div></div>"
+      ],
+      [
+        26858,
+        26899,
+        "Prepare the final submission →"
+      ],
+      [
+        26980,
+        27069,
+        "Virtual project review and finalist selection: November 15 – November 22, 2026. Exact session times will be announced separately."
+      ],
+      [
+        27076,
+        27198,
+        "Submission deadline: November 22, 2026 — end of day. The exact cutoff timezone has not yet been confirmed by organizers."
+      ],
+      [
+        28656,
+        29036,
+        "Reviewers disclose conflicts privately and recuse; organizers assign unconflicted replacements. Technical clarification uses equivalent time and scope, is logged privately and cannot permit undisclosed post-deadline feature development. Scores, roster mappings and private comments remain in private Google Sheets/Drive. Judge appointments and results are not confirmed."
+      ]
+    ]
+  },
+  "dist/hackathons/community/index.html": {
+    "beforeSHA256": "55220b1572d6eaa7e1ecac45d2fc0a506919902ad9e6bad1193eaa146f0f817d",
+    "afterSHA256": "3573587d6d46e0b15dd297f8ecdec108bf0539b21b30e73ad0a0842e55a7bdc9",
+    "edits": [
+      [
+        2689,
+        2853,
+        "<meta name=\"description\" content=\"Meet the AeglysAI creator and review speaker, mentor, judge and guest onboarding. Registration and qualification intake are closed; role-specific intake links remain available; event profiles require confirmation and display permission.\">"
+      ],
+      [
+        3164,
+        3335,
+        "<meta property=\"og:description\" content=\"Meet the AeglysAI creator and review speaker, mentor, judge and guest onboarding. Registration and qualification intake are closed; role-specific intake links remain available; event profiles require confirmation and display permission.\">"
+      ],
+      [
+        4149,
+        4321,
+        "<meta name=\"twitter:description\" content=\"Meet the AeglysAI creator and review speaker, mentor, judge and guest onboarding. Registration and qualification intake are closed; role-specific intake links remain available; event profiles require confirmation and display permission.\">"
+      ],
+      [
+        6330,
+        6484,
+        ".hx-form-unavailable[data-astro-cid-pophejud]{border:1px solid var(--line);color:var(--text);border-radius:.6rem;flex-wrap:wrap;align-items:center;gap:.75rem;padding:.8rem 1rem;display:flex}.hx-opening[data-astro-cid-pophejud]{color:var(--muted);font-size:.875rem}\n.info-card[data-astro-cid-jbfgin4k]{overflow-wrap:anywhere;min-width:0}.creator-photo[data-astro-cid-jbfgin4k]{aspect-ratio:1;max-width:100%;height:auto}\n"
+      ],
+      [
+        20412,
+        20490,
+        "A planned space for practitioners and researchers to share methods, critique evidence and improve secure distributed systems."
+      ],
+      [
+        20841,
+        21112,
+        ""
+      ],
+      [
+        23327,
+        23429,
+        "Three guest speaker roles are available. Profiles are published only after confirmation and permission to display the approved information."
+      ],
+      [
+        23609,
+        23629,
+        "Future guest speaker 1"
+      ],
+      [
+        23661,
+        23728,
+        "Person to be announced after confirmation and public-profile approval."
+      ],
+      [
+        23888,
+        23908,
+        "Future guest speaker 2"
+      ],
+      [
+        23940,
+        24007,
+        "Person to be announced after confirmation and public-profile approval."
+      ],
+      [
+        24167,
+        24187,
+        "Future guest speaker 3"
+      ],
+      [
+        24219,
+        24286,
+        "Person to be announced after confirmation and public-profile approval."
+      ],
+      [
+        24359,
+        24512,
+        "Independent judges review technical evidence and disclose conflicts of interest. Profiles and event assignments are published only after confirmation and public-profile approval."
+      ],
+      [
+        24748,
+        24815,
+        "Person to be announced after confirmation and public-profile approval."
+      ],
+      [
+        25031,
+        25098,
+        "Person to be announced after confirmation and public-profile approval."
+      ],
+      [
+        25314,
+        25381,
+        "Person to be announced after confirmation and public-profile approval."
+      ],
+      [
+        25395,
+        25395,
+        "</div><div class=\"actions\"><a class=\"button button-primary\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSeRQCHmEQ3XmKqmBPId5nCDL4iFNP_ueMpVzaeYoVo60Hp-Ug/viewform\" target=\"_blank\" rel=\"noopener noreferrer\">Judge Profile &amp; Acceptance</a>"
+      ],
+      [
+        25460,
+        25794,
+        "Participation is free. Choose a challenge, review the official terms when finalized, register through the official form when opened, then individually fork, clone and run the A/B/C baseline and submit qualification evidence. Qualification does not guarantee selection. Every member of a one-to-four-person team must be qualified and selected. No participant roster, attendance counts or submissions are announced."
+      ],
+      [
+        25801,
+        25917,
+        "Applications will initially be handled through Google Forms/Drive. Application details are kept separate from public community profiles."
+      ],
+      [
+        25921,
+        25982,
+        "<div class=\"actions\"><div class=\"registration-placeholder\"><strong>Register for Hackathon</strong><p id=\"community-participant-registration\">Registration Closed. Registration is closed. Qualified teams can submit their project through the official project submission form.</p></div>"
+      ],
+      [
+        26034,
+        26078,
+        "Prepare qualification evidence"
+      ],
+      [
+        26171,
+        26322,
+        "Profiles require confirmed participation and explicit publication approval; organizer contacts remain private."
+      ],
+      [
+        26326,
+        26326,
+        "<div class=\"actions\"><div class=\"hx-form-cta\" data-astro-cid-pophejud><a class=\"button hx-button\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSf6ftQrbY8yjw__nbCvBQoviGLSh-h0-6dHHmXg8zIfu4cGHw/viewform\" target=\"_blank\" rel=\"noopener noreferrer\" data-astro-cid-pophejud>Speaker / Mentor Profile<span aria-hidden=\"true\" data-astro-cid-pophejud>↗</span><span class=\"sr-only\" data-astro-cid-pophejud> (opens in a new tab)</span></a></div><div class=\"hx-form-cta\" data-astro-cid-pophejud><a class=\"button hx-button\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSfPrYx04ZiHIIbjQVUkgjrO2eHRZK7YyHJhIkMLWNQU5AdmRQ/viewform\" target=\"_blank\" rel=\"noopener noreferrer\" data-astro-cid-pophejud>Respond to Guest Invitation<span aria-hidden=\"true\" data-astro-cid-pophejud>↗</span><span class=\"sr-only\" data-astro-cid-pophejud> (opens in a new tab)</span></a></div></div>"
+      ],
+      [
+        26391,
+        26518,
+        "Community collaboration is planned. No partners or sponsors have been confirmed or announced."
+      ],
+      [
+        30572,
+        30777,
+        "Events and unfilled roles remain PLANNED. Invited profiles are not published; public guest speaker and judge profiles require CONFIRMED status and explicit display approval. No completed events or winners are claimed."
+      ]
+    ]
+  },
+  "dist/hackathons/events/index.html": {
+    "beforeSHA256": "cbc043aaf143a2c31891f4adf0bca0ca1cb17575d5d2bfecb7456346f0657fa9",
+    "afterSHA256": "802ee1df79e782d7e31c6b77df21f9cb88a1a1f571cd990c2edd9ce46b8add90",
+    "edits": [
+      [
+        2688,
+        2980,
+        "<meta name=\"description\" content=\"Six challenges for AEGYTHON 2026. Read mandatory qualification, team rules, working project and two-minute video requirements, and two-round judging. Registration &amp; Qualification: Oct 1 – Nov 6, 2026. Project Submission &amp; Finalist Qualification: Nov 15 – Nov 22, 2026. Grand Finale: Nov 28, 2026.\">"
+      ],
+      [
+        3287,
+        3586,
+        "<meta property=\"og:description\" content=\"Six challenges for AEGYTHON 2026. Read mandatory qualification, team rules, working project and two-minute video requirements, and two-round judging. Registration &amp; Qualification: Oct 1 – Nov 6, 2026. Project Submission &amp; Finalist Qualification: Nov 15 – Nov 22, 2026. Grand Finale: Nov 28, 2026.\">"
+      ],
+      [
+        4396,
+        4696,
+        "<meta name=\"twitter:description\" content=\"Six challenges for AEGYTHON 2026. Read mandatory qualification, team rules, working project and two-minute video requirements, and two-round judging. Registration &amp; Qualification: Oct 1 – Nov 6, 2026. Project Submission &amp; Finalist Qualification: Nov 15 – Nov 22, 2026. Grand Finale: Nov 28, 2026.\">"
+      ],
+      [
+        5264,
+        6882,
+        "=760px){.challenge-detail[data-astro-cid-mcvu6plu]{grid-template-columns:1fr;gap:24px}}\n.hx-form-unavailable[data-astro-cid-pophejud]{border:1px solid var(--line);color:var(--text);border-radius:.6rem;flex-wrap:wrap;align-items:center;gap:.75rem;padding:.8rem 1rem;display:flex}.hx-opening[data-astro-cid-pophejud]{color:var(--muted);font-size:.875rem}\n.challenge-diagram[data-astro-cid-hbrckvhf]{--diagram-text:var(--text);--diagram-muted:var(--muted);--diagram-surface:var(--surface);--diagram-line:var(--line);--diagram-wash:light-dark(#edf3f8,#122033);--diagram-accent:light-dark(#1463a5,#87bcf2);--diagram-secondary:light-dark(#0b766c,#6ed4bc);margin:0}[data-astro-cid-hbrckvhf][data-accent=teal]{--diagram-accent:light-dark(#0b766c,#6ed4bc)}[data-astro-cid-hbrckvhf][data-accent=indigo]{--diagram-accent:light-dark(#4a51a8,#aab0fa)}[data-astro-cid-hbrckvhf][data-accent=violet]{--diagram-accent:light-dark(#7051a0,#c4acf1)}[data-astro-cid-hbrckvhf][data-accent=cyan]{--diagram-accent:light-dark(#076b88,#78d7e9)}[data-astro-cid-hbrckvhf][data-accent=orange]{--diagram-accent:light-dark(#a45717,#eaba89)}[data-astro-cid-hbrckvhf][data-secondary=violet]{--diagram-secondary:light-dark(#7751a6,#c4acf1)}[data-astro-cid-hbrckvhf][data-secondary=blue]{--diagram-secondary:light-dark(#255ea0,#87bcf2)}[data-astro-cid-hbrckvhf][data-secondary=green]{--diagram-secondary:light-dark(#147453,#80dab6)}.diagram-canvas[data-astro-cid-hbrckvhf]{aspect-ratio:3/2;width:100%}.diagram-canvas[data-astro-cid-hbrckvhf] svg{width:100%;height:auto;display:block}figcaption[data-astro-cid-hbrckvhf]{color:var(--muted);padding-top:12px;font-size:.8rem;line-height:1.6}figcaption[data-astro-cid-hbrckvhf] span[data-astro-cid-hbrckvhf]{font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;font-size:.7rem}figcaption[data-astro-cid-hbrckvhf] p[data-astro-cid-hbrckvhf]{margin:6px 0 0}\n"
+      ],
+      [
+        20766,
+        20787,
+        "Build a working idea."
+      ],
+      [
+        21448,
+        21719,
+        ""
+      ],
+      [
+        21796,
+        21814,
+        "Project submission is open</h2><p data-astro-cid-mcvu6plu>Registration and qualification intake are closed. Qualified teams can submit their working projects. Submission deadline: November 22, 2026 — end of day. The exact cutoff timezone has not yet been confirmed by organizers.</p><div class=\"hx-form-cta\" data-astro-cid-pophejud><a class=\"button hx-button hx-primary button-primary\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSeje4ie_BXjzsNpxu_NvNxIJcz5p9IoS3jEgiUaC6FPdh_Frg/viewform\" target=\"_blank\" rel=\"noopener noreferrer\" data-astro-cid-pophejud>Submit Your Project<span aria-hidden=\"true\" data-astro-cid-pophejud>↗</span><span class=\"sr-only\" data-astro-cid-pophejud> (opens in a new tab)</span></a></div></section><section class=\"section\" data-astro-cid-mcvu6plu><h2 data-astro-cid-mcvu6plu>Choose one challenge"
+      ],
+      [
+        50330,
+        50445,
+        "<div class=\"hx-form-cta\" data-astro-cid-pophejud><div class=\"hx-form-unavailable\" data-astro-cid-pophejud><span data-astro-cid-pophejud>Register for Hackathon</span><span class=\"hx-opening\" id=\"rules-registration-note\" data-astro-cid-pophejud>Registration Closed</span></div></div>"
+      ],
+      [
+        52140,
+        52181,
+        "Prepare the final submission →"
+      ],
+      [
+        52262,
+        52351,
+        "Virtual project review and finalist selection: November 15 – November 22, 2026. Exact session times will be announced separately."
+      ],
+      [
+        52358,
+        52480,
+        "Submission deadline: November 22, 2026 — end of day. The exact cutoff timezone has not yet been confirmed by organizers."
+      ],
+      [
+        53938,
+        54318,
+        "Reviewers disclose conflicts privately and recuse; organizers assign unconflicted replacements. Technical clarification uses equivalent time and scope, is logged privately and cannot permit undisclosed post-deadline feature development. Scores, roster mappings and private comments remain in private Google Sheets/Drive. Judge appointments and results are not confirmed."
+      ]
+    ]
+  },
+  "dist/hackathons/index.html": {
+    "beforeSHA256": "081374380e0451e6ccecd0a54974b2f8f8ada3146fb964ab84a0d9b8fb022eec",
+    "afterSHA256": "e8c7b7bfb4f737645cf7a4bd12b759066fc1cff15af1019b28e55044433eb872",
+    "edits": [
+      [
+        2665,
+        2845,
+        "<meta name=\"description\" content=\"AEGYTHON 2026: one free hackathon with six challenge choices, mandatory individual qualification and teams of one to four. Registration and qualification intake are closed; project submission is open. Submission deadline: November 22, 2026 — end of day. The exact cutoff timezone has not yet been confirmed by organizers. Registration &amp; Qualification: Oct 1 – Nov 6, 2026. Project Submission &amp; Finalist Qualification: Nov 15 – Nov 22, 2026. Grand Finale: Nov 28, 2026.\">"
+      ],
+      [
+        3122,
+        3309,
+        "<meta property=\"og:description\" content=\"AEGYTHON 2026: one free hackathon with six challenge choices, mandatory individual qualification and teams of one to four. Registration and qualification intake are closed; project submission is open. Submission deadline: November 22, 2026 — end of day. The exact cutoff timezone has not yet been confirmed by organizers. Registration &amp; Qualification: Oct 1 – Nov 6, 2026. Project Submission &amp; Finalist Qualification: Nov 15 – Nov 22, 2026. Grand Finale: Nov 28, 2026.\">"
+      ],
+      [
+        4089,
+        4277,
+        "<meta name=\"twitter:description\" content=\"AEGYTHON 2026: one free hackathon with six challenge choices, mandatory individual qualification and teams of one to four. Registration and qualification intake are closed; project submission is open. Submission deadline: November 22, 2026 — end of day. The exact cutoff timezone has not yet been confirmed by organizers. Registration &amp; Qualification: Oct 1 – Nov 6, 2026. Project Submission &amp; Finalist Qualification: Nov 15 – Nov 22, 2026. Grand Finale: Nov 28, 2026.\">"
+      ],
+      [
+        4557,
+        6241,
+        ".hx-form-unavailable[data-astro-cid-pophejud]{border:1px solid var(--line);color:var(--text);border-radius:.6rem;flex-wrap:wrap;align-items:center;gap:.75rem;padding:.8rem 1rem;display:flex}.hx-opening[data-astro-cid-pophejud]{color:var(--muted);font-size:.875rem}\n.challenge-diagram[data-astro-cid-hbrckvhf]{--diagram-text:var(--text);--diagram-muted:var(--muted);--diagram-surface:var(--surface);--diagram-line:var(--line);--diagram-wash:light-dark(#edf3f8,#122033);--diagram-accent:light-dark(#1463a5,#87bcf2);--diagram-secondary:light-dark(#0b766c,#6ed4bc);margin:0}[data-astro-cid-hbrckvhf][data-accent=teal]{--diagram-accent:light-dark(#0b766c,#6ed4bc)}[data-astro-cid-hbrckvhf][data-accent=indigo]{--diagram-accent:light-dark(#4a51a8,#aab0fa)}[data-astro-cid-hbrckvhf][data-accent=violet]{--diagram-accent:light-dark(#7051a0,#c4acf1)}[data-astro-cid-hbrckvhf][data-accent=cyan]{--diagram-accent:light-dark(#076b88,#78d7e9)}[data-astro-cid-hbrckvhf][data-accent=orange]{--diagram-accent:light-dark(#a45717,#eaba89)}[data-astro-cid-hbrckvhf][data-secondary=violet]{--diagram-secondary:light-dark(#7751a6,#c4acf1)}[data-astro-cid-hbrckvhf][data-secondary=blue]{--diagram-secondary:light-dark(#255ea0,#87bcf2)}[data-astro-cid-hbrckvhf][data-secondary=green]{--diagram-secondary:light-dark(#147453,#80dab6)}.diagram-canvas[data-astro-cid-hbrckvhf]{aspect-ratio:3/2;width:100%}.diagram-canvas[data-astro-cid-hbrckvhf] svg{width:100%;height:auto;display:block}figcaption[data-astro-cid-hbrckvhf]{color:var(--muted);padding-top:12px;font-size:.8rem;line-height:1.6}figcaption[data-astro-cid-hbrckvhf] span[data-astro-cid-hbrckvhf]{font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;font-size:.7rem}figcaption[data-astro-cid-hbrckvhf] p[data-astro-cid-hbrckvhf]{margin:6px 0 0}\n.info-card[data-astro-cid-jbfgin4k]{overflow-wrap:anywhere;min-width:0}.creator-photo[data-astro-cid-jbfgin4k]{aspect-ratio:1;max-width:100%;height:auto}\n"
+      ],
+      [
+        24242,
+        24267,
+        "PROJECT SUBMISSIONS OPEN · AEGYTHON 2026"
+      ],
+      [
+        24308,
+        24354,
+        "Your project deserves to be seen."
+      ],
+      [
+        24396,
+        24540,
+        "Registration has closed. Qualified teams can now submit their working AI/ML projects for finalist consideration."
+      ],
+      [
+        24550,
+        24550,
+        "<div class=\"hx-submission-actions\">"
+      ],
+      [
+        24574,
+        24675,
+        "<div class=\"hx-form-cta\" data-astro-cid-pophejud><a class=\"button hx-button hx-primary button-primary\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSeje4ie_BXjzsNpxu_NvNxIJcz5p9IoS3jEgiUaC6FPdh_Frg/viewform\" target=\"_blank\" rel=\"noopener noreferrer\" data-astro-cid-pophejud>Submit Your Project<span aria-hidden=\"true\" data-astro-cid-pophejud>↗</span><span class=\"sr-only\" data-astro-cid-pophejud> (opens in a new tab)</span>"
+      ],
+      [
+        24679,
+        24679,
+        "</div>"
+      ],
+      [
+        24781,
+        24781,
+        "<p class=\"hx-submission-deadline\"><strong>Submission deadline: November 22, 2026 — end of day.</strong><br><span class=\"hx-fine\">Exact cutoff timezone pending organizer confirmation.</span></p><a class=\"hx-link hx-submission-community\" href=\"https://chat.whatsapp.com/LX9mKTV2L6tH6C1xROUPsy?s=cl&amp;p=a&amp;iam=2\" target=\"_blank\" rel=\"noopener noreferrer\">Join the WhatsApp Community <span aria-hidden=\"true\">↗</span><span class=\"sr-only\"> (opens in a new tab)</span></a>"
+      ],
+      [
+        24793,
+        24793,
+        "<ul class=\"hx-submission-schedule\" aria-label=\"Event phase schedule\"><li>Registration &amp; Qualification: Oct 1 – Nov 6, 2026 — Closed</li><li>Project Submission &amp; Finalist Selection: Nov 15 – Nov 22, 2026 — Active</li><li>Grand Finale: Nov 28, 2026 — Upcoming</li></ul></div>"
+      ],
+      [
+        24803,
+        24803,
+        "<div class=\"container hx-facts\" aria-label=\"Official event facts\"><div><span aria-hidden=\"true\">01</span><strong>ONE HACKATHON</strong></div><div><span aria-hidden=\"true\">02</span><strong>SIX CHALLENGES</strong></div><div><span aria-hidden=\"true\">03</span><strong>TEAMS OF 1–4</strong></div><div><span aria-hidden=\"true\">04</span><strong>FREE PARTICIPATION</strong></div><div><span aria-hidden=\"true\">05</span><strong>ANY TECH STACK</strong></div><div><span aria-hidden=\"true\">06</span><strong>TWO-ROUND JUDGING</strong></div></div>"
+      ],
+      [
+        24943,
+        25011,
+        ""
+      ],
+      [
+        41063,
+        43563,
+        "';\n  navLinks.forEach(link=>{const a=document.createElement('a');a.href=link.getAttribute('href');a.dataset.railSection=link.dataset.eventSection;a.textContent=link.textContent;rail.append(a);});root.append(rail);additions.push(rail);\n  const visibleSections=new Map();\n  const railObserver=new IntersectionObserver(entries=>{entries.forEach(e=>visibleSections.set(e.target.id,e));const current=[...visibleSections.values()].filter(e=>e.isIntersecting).sort((a,b)=>Math.abs(a.boundingClientRect.top)-Math.abs(b.boundingClientRect.top))[0];if(current)rail.querySelectorAll('a').forEach(a=>{if(a.dataset.railSection===current.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});},{rootMargin:'-10% 0px -45% 0px'});\n  navLinks.forEach(link=>railObserver.observe(document.getElementById(link.dataset.eventSection)));\n  let scrollFrame;\n  const progress=()=>{const bounds=root.getBoundingClientRect();const amount=Math.max(0,Math.min(1,-bounds.top/(root.offsetHeight-innerHeight)));rail.style.setProperty('--page-progress',amount);const timeline=root.querySelector('.hx-competition-timeline');const t=timeline.getBoundingClientRect();timeline.style.setProperty('--timeline-progress',Math.max(0,Math.min(1,(innerHeight*.65-t.top)/t.height)));root.style.setProperty('--scroll-emphasis',Math.max(.65,1-Math.max(0,-bounds.top)/1800));};\n  on(window,'scroll',()=>{if(!scrollFrame)scrollFrame=frame(()=>{progress();scrollFrame=undefined;});},{passive:true});progress();\n  root.querySelectorAll('.challenge-tile').forEach(card=>{\n   const flowLabels=[...card.querySelectorAll('.challenge-svg .label')].map(el=>el.textContent);\n   const controls=document.createElement('div');controls.className='hx-flow-controls';controls.setAttribute('aria-label',`Synthetic signal flow for ${card.querySelector('h3')?.textContent}`);\n   const caption=document.createElement('p');caption.className='hx-flow-caption';caption.textContent='Conceptual signal · select a stage';\n   const paths=[...card.querySelectorAll('.challenge-svg .flow')];const nodes=[...card.querySelectorAll('.challenge-svg .node')];\n   flowLabels.forEach((label,i)=>{const button=document.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-pressed','false');on(button,'click',()=>{controls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));paths.forEach((p,n)=>{p.classList.toggle('hx-flow-selected',nodes.length===5?(i"
+      ],
+      [
+        47237,
+        47746,
+        "{row.tabIndex=0;const help=document.createElement('span');help.className='hx-criterion-help';help.textContent=explanations[i][j];row.append(help);additions.push(help);});});rounds[0].classList.add('hx-round-selected');root.querySelector('.hx-round-grid').before(roundControls);additions.push(roundControls);\n  const ticker=document.createElement('div');ticker.className='hx-technical-ticker';ticker.setAttribute('aria-hidden','true');ticker.innerHTML='"
+      ],
+      [
+        47865,
+        48520,
+        "';root.querySelector('.hx-facts').after(ticker);additions.push(ticker);observer.observe(ticker);\n  // Short visual-only scramble: original label remains the accessible name.\n  const scrambleObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting || paused || entry.target.dataset.scrambled)return;const label=entry.target;label.dataset.scrambled='true';const original=label.textContent;const visual=document.createElement('span');visual.setAttribute('aria-hidden','true');visual.className='hx-scramble-visual';label.setAttribute('aria-label',original);label.classList.add('hx-scramble');label.append(visual);additions.push(visual);for(let i=0;i"
+      ],
+      [
+        49744,
+        49773,
+        "<section class=\"hx-section hx-manifesto\" id=\"mission\" aria-labelledby=\"mission-heading\"><p class=\"hx-eyebrow\">THE NEXT GENERATION OF BUILDERS</p><h2 id=\"mission-heading\">Intelligence is powerful.<br><span>Make it useful. Make it safe.</span></h2><p class=\"hx-section-copy\">From suspicious logins to everyday human problems, this is an invitation to turn curiosity into working software. Choose a practical problem, explain your decisions and show the evidence.</p><p class=\"hx-fine\">An international-facing invitation. Geographic and age eligibility remain TBA; no countries, partners or participants are confirmed here.</p></section>"
+      ],
+      [
+        50020,
+        50020,
+        "<p class=\"hx-fine\">Registration &amp; Qualification: Oct 1 – Nov 6, 2026<br>Project Submission &amp; Finalist Qualification: Nov 15 – Nov 22, 2026<br>Grand Finale: Nov 28, 2026</p>"
+      ],
+      [
+        77026,
+        77898,
+        ""
+      ],
+      [
+        83472,
+        83572,
+        ""
+      ],
+      [
+        85426,
+        85493,
+        "<div class=\"hx-form-cta\" data-astro-cid-pophejud><div class=\"hx-form-unavailable\" data-astro-cid-pophejud><span data-astro-cid-pophejud>Register for Hackathon"
+      ],
+      [
+        85500,
+        85500,
+        "<span class=\"hx-opening\" id=\"journey-registration-note\" data-astro-cid-pophejud>Registration Closed</span></div></div>"
+      ],
+      [
+        86159,
+        86215,
+        "<div class=\"hx-form-cta\" data-astro-cid-pophejud><a class=\"button hx-button\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSelZREdEyRWpHfvDAZj5-PLPgeH0cx9EJd_X8JeJIabJ7My2g/viewform\" target=\"_blank\" rel=\"noopener noreferrer\" data-astro-cid-pophejud>Submit Selected Team Roster<span aria-hidden=\"true\" data-astro-cid-pophejud>↗"
+      ],
+      [
+        86222,
+        86222,
+        "<span class=\"sr-only\" data-astro-cid-pophejud> (opens in a new tab)</span></a></div>"
+      ],
+      [
+        86493,
+        86690,
+        "Registration and qualification intake are closed. Unstop and Luma remain event-discovery resources; external listings do not reopen intake or indicate organizer selection. Qualified teams should use the official project submission form."
+      ],
+      [
+        92587,
+        92651,
+        "<div class=\"hx-form-cta\" data-astro-cid-pophejud><div class=\"hx-form-unavailable\" data-astro-cid-pophejud><span data-astro-cid-pophejud>Submit Qualification</span><span class=\"hx-opening\" id=\"qualification-form-note\" data-astro-cid-pophejud>Qualification Intake Closed</span></div></div>"
+      ],
+      [
+        92667,
+        92757,
+        ""
+      ],
+      [
+        94437,
+        94666,
+        "Final submissions require a working project. Prepare the full checklist before submitting. Submission deadline: November 22, 2026 — end of day. The exact cutoff timezone has not yet been confirmed by organizers."
+      ],
+      [
+        94670,
+        94729,
+        "<div class=\"hx-form-cta\" data-astro-cid-pophejud><a class=\"button hx-button\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSeje4ie_BXjzsNpxu_NvNxIJcz5p9IoS3jEgiUaC6FPdh_Frg/viewform\" target=\"_blank\" rel=\"noopener noreferrer\" data-astro-cid-pophejud>Submit Project<span aria-hidden=\"true\" data-astro-cid-pophejud>↗"
+      ],
+      [
+        94736,
+        94736,
+        "<span class=\"sr-only\" data-astro-cid-pophejud> (opens in a new tab)</span></a></div>"
+      ],
+      [
+        94981,
+        95059,
+        "Grand Finale: November 28, 2026 — Hybrid (Online &amp; On-site). On-site venue details will be announced separately."
+      ],
+      [
+        95655,
+        95810,
+        "Planned award; funding is unconfirmed. Final prize structure to be announced. The first-place spotlight is a proposed presentation, not an approved allocation."
+      ],
+      [
+        96195,
+        96291,
+        "Prize details subject to official event rules. Prizes and rules are subject to official event terms until finalized. No prize has been awarded."
+      ],
+      [
+        101174,
+        101274,
+        ""
+      ],
+      [
+        102969,
+        103008,
+        "Prepare the final submission →"
+      ],
+      [
+        103089,
+        103168,
+        "Virtual project review and finalist selection: November 15 – November 22, 2026. Exact session times will be announced separately."
+      ],
+      [
+        104967,
+        105342,
+        "Reviewers disclose conflicts privately and recuse; organizers assign unconflicted replacements. Technical clarification uses equivalent time and scope, is logged privately and cannot permit undisclosed post-deadline feature development. Scores, roster mappings and private comments remain in private Google Sheets/Drive. Judge appointments and results are not confirmed."
+      ],
+      [
+        105356,
+        105449,
+        ""
+      ],
+      [
+        105642,
+        105710,
+        "Speaker appointments will be announced only after confirmation and approval to display their profiles."
+      ],
+      [
+        105745,
+        105789,
+        "Additional speaker sessions will be announced only after confirmation and permission to publish."
+      ],
+      [
+        105793,
+        105852,
+        "<div class=\"hx-form-cta\" data-astro-cid-pophejud><a class=\"button hx-button\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSf6ftQrbY8yjw__nbCvBQoviGLSh-h0-6dHHmXg8zIfu4cGHw/viewform\" target=\"_blank\" rel=\"noopener noreferrer\" data-astro-cid-pophejud>Speaker / Mentor Profile<span aria-hidden=\"true\" data-astro-cid-pophejud>↗"
+      ],
+      [
+        105859,
+        105859,
+        "<span class=\"sr-only\" data-astro-cid-pophejud> (opens in a new tab)</span></a></div>"
+      ],
+      [
+        106064,
+        106107,
+        "Independent judge appointments are pending. Confirmed, approved public profiles will appear here when available."
+      ],
+      [
+        106273,
+        106330,
+        "<div class=\"hx-form-cta\" data-astro-cid-pophejud><a class=\"button hx-button\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSeRQCHmEQ3XmKqmBPId5nCDL4iFNP_ueMpVzaeYoVo60Hp-Ug/viewform\" target=\"_blank\" rel=\"noopener noreferrer\" data-astro-cid-pophejud>Judge Profile &amp; Acceptance<span aria-hidden=\"true\" data-astro-cid-pophejud>↗"
+      ],
+      [
+        106337,
+        106337,
+        "<span class=\"sr-only\" data-astro-cid-pophejud> (opens in a new tab)</span></a></div>"
+      ],
+      [
+        106551,
+        106707,
+        "Invited guests may respond through the official guest response form. An invitation or response does not establish attendance. Only confirmed, publication-approved profiles are displayed."
+      ],
+      [
+        106711,
+        106768,
+        "<div class=\"hx-form-cta\" data-astro-cid-pophejud><a class=\"button hx-button\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSfPrYx04ZiHIIbjQVUkgjrO2eHRZK7YyHJhIkMLWNQU5AdmRQ/viewform\" target=\"_blank\" rel=\"noopener noreferrer\" data-astro-cid-pophejud>Respond to Guest Invitation<span aria-hidden=\"true\" data-astro-cid-pophejud>↗"
+      ],
+      [
+        106775,
+        106775,
+        "<span class=\"sr-only\" data-astro-cid-pophejud> (opens in a new tab)</span></a></div>"
+      ],
+      [
+        106785,
+        106877,
+        ""
+      ],
+      [
+        113743,
+        113877,
+        "<section class=\"hx-final\" aria-labelledby=\"final-heading\"><p class=\"hx-eyebrow\">READY TO BUILD?"
+      ],
+      [
+        113881,
+        113891,
+        "<h2 id=\"final-heading\">Bring a question.<br>Build the evidence.</h2><p>Join engineers, students and researchers exploring the future of adaptive security and resilient distributed systems.</p><div class=\"hx-actions\"><div class=\"hx-form-cta\" data-astro-cid-pophejud><a class=\"button hx-button hx-primary button-primary\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSeje4ie_BXjzsNpxu_NvNxIJcz5p9IoS3jEgiUaC6FPdh_Frg/viewform\" target=\"_blank\" rel=\"noopener noreferrer\" data-astro-cid-pophejud>Submit Your Project<span aria-hidden=\"true\" data-astro-cid-pophejud>↗</span><span class=\"sr-only\" data-astro-cid-pophejud> (opens in a new tab)</span></a></div><a class=\"hx-button\" href=\"https://github.com/shubh-techie/AeglysAI\">View AeglysAI on GitHub <span aria-hidden=\"true\">↗</span></a></div><p class=\"hx-fine\">Free participation<br>Registration &amp; Qualification: Oct 1 – Nov 6, 2026<br>Project Submission &amp; Finalist Qualification: Nov 15 – Nov 22, 2026<br>Grand Finale: Nov 28, 2026<br>Eligibility and official terms pending</p>"
+      ],
+      [
+        115571,
+        116276,
+        ""
+      ],
+      [
+        116283,
+        117358,
+        "\n  #project-submissions { background: #10233b; color: #eef5ff; padding-block: clamp(24px, 3vw, 40px); border-block: 1px solid #2b435a; }\n  #project-submissions .hx-submission-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px 40px; align-items: center; }\n  #project-submissions .hx-eyebrow { margin: 0 0 .6rem; }\n  #project-submissions h2 { font-size: clamp(1.65rem, 2.8vw, 2.4rem); margin: 0 0 .6rem; }\n  #project-submissions .hx-submission-description { margin: 0; color: #b8c8df; max-width: 60ch; }\n  #project-submissions .hx-actions { margin-block: 0 .8rem; }\n  #project-submissions .hx-submission-deadline { margin: 0; line-height: 1.6; }\n  #project-submissions .hx-submission-community { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; min-height: 44px; }\n  #project-submissions .hx-submission-schedule { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 1rem 0 0; margin: 1rem 0 0; list-style: none; border-top: 1px solid #2b435a; color: #b8c8df; font-size: .8rem; line-height: 1.6; }\n  @media (max-width: 900px) { #project-submissions .hx-submission-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }\n"
+      ]
+    ]
+  },
+  "src/components/HackathonPersonCard.astro": {
+    "beforeSHA256": "1a4c499ebd8723a058498675993e8aac40cde894184b2d8351d6ba8f0ae076d8",
+    "afterSHA256": "1adcf192eac906bd224b3d4646c95ab9f150c8a5d978d5c83525dada17c742ee",
+    "edits": [
+      [
+        0,
+        339,
+        "---\nimport { existsSync } from \"node:fs\";\nimport { resolve } from \"node:path\";\nimport { approvedPublicPerson, type Speaker, type Judge, type CommunitySlot } from \"../data/hackathonPeople\";\nimport { events } from \"../data/hackathons\";\nimport { asset, href } from \"../data/project\";\ninterface Props { entry: CommunitySlot"
+      ],
+      [
+        371,
+        743,
+        "; }\nconst { entry } = Astro.props;\nconst person = approvedPublicPerson<Speaker | Judge>(entry.person);\nconst photo = person?.photo;\nconst hasPhoto = photo && existsSync(resolve(\"public\", photo.path));\n---\n"
+      ],
+      [
+        819,
+        847,
+        "{person.status}"
+      ],
+      [
+        1186,
+        1216,
+        "{person.topics.map(topic => "
+      ],
+      [
+        1317,
+        1361,
+        "{person.technicalExpertise.map(expertise => "
+      ],
+      [
+        1413,
+        1447,
+        "{person.eventAssignments.length ? "
+      ],
+      [
+        1451,
+        1554,
+        "{person.eventAssignments.map(id => {const event = events.find(event => event.id === id);return event && "
+      ],
+      [
+        1861,
+        1956,
+        "{entry.label}"
+      ],
+      [
+        1969,
+        2128,
+        "Person to be announced after confirmation and public-profile approval."
+      ]
+    ]
+  },
+  "src/components/hackathons/HackathonRules.astro": {
+    "beforeSHA256": "57298487a528e2446af01bae008474d2de1c8ed9e907aadaafcdc0e5ab2b8918",
+    "afterSHA256": "0f0a97ffd0a19c075879d90a7868201b194c56a9c9e207404bd29e7191bf011d",
+    "edits": [
+      [
+        0,
+        335,
+        "---\nimport { scheduleCopy } from \"../../data/hackathons\";\nimport { teamRules, submissionRequirements, scoringFramework, finalistRubric } from '../../data/hackathons';\nimport FormCta from './FormCta.astro';\nimport { href } from '../../data/project';\n---\n<FormCta kind=\"participant\" label=\"Register for Hackathon\" id=\"rules-registration-note\"/>"
+      ],
+      [
+        1285,
+        1326,
+        "Prepare the final submission →"
+      ],
+      [
+        1408,
+        1491,
+        "{scheduleCopy.judging}"
+      ],
+      [
+        1498,
+        1666,
+        "{scheduleCopy.submissionDeadline}"
+      ],
+      [
+        2871,
+        3251,
+        "Reviewers disclose conflicts privately and recuse; organizers assign unconflicted replacements. Technical clarification uses equivalent time and scope, is logged privately and cannot permit undisclosed post-deadline feature development. Scores, roster mappings and private comments remain in private Google Sheets/Drive. Judge appointments and results are not confirmed."
+      ]
+    ]
+  },
+  "src/components/hackathons/PeopleSection.astro": {
+    "beforeSHA256": "44826cbf34908f5627dac4f196056a2e0f6d36e15fff92e6f8571c9193837892",
+    "afterSHA256": "305d684dc89a998f82c9859569ed688ed18d8ce5aa74c54653845d27da066dc0",
+    "edits": [
+      [
+        0,
+        497,
+        "---\nimport { speakers, judges, mentors, guests, approvedPublicPerson } from \"../../data/hackathonPeople\";\nimport HackathonPersonCard from \"../HackathonPersonCard.astro\";\nimport FormCta from \"./FormCta.astro\";\nconst publicSpeakers = speakers.filter(slot => approvedPublicPerson(slot.person));\nconst publicMentors = mentors.filter(slot => approvedPublicPerson(slot.person));\nconst publicGuests = guests.filter(slot => approvedPublicPerson(slot.person));\nconst publicJudges = judges.filter(slot => approvedPublicPerson(slot.person));\n\n---\n"
+      ],
+      [
+        696,
+        764,
+        "Speaker appointments will be announced only after confirmation and approval to display their profiles."
+      ],
+      [
+        1108,
+        1152,
+        "Additional speaker sessions will be announced only after confirmation and permission to publish."
+      ],
+      [
+        1156,
+        1222,
+        "<FormCta kind=\"speaker\" label=\"Speaker / Mentor Profile\" id=\"speaker-form-note\"/>"
+      ],
+      [
+        1567,
+        1610,
+        "Independent judge appointments are pending. Confirmed, approved public profiles will appear here when available."
+      ],
+      [
+        1780,
+        1844,
+        "<FormCta kind=\"judge\" label=\"Judge Profile & Acceptance\" id=\"judge-form-note\"/>"
+      ],
+      [
+        2067,
+        2223,
+        "Invited guests may respond through the official guest response form. An invitation or response does not establish attendance. Only confirmed, publication-approved profiles are displayed."
+      ],
+      [
+        2354,
+        2418,
+        "<FormCta kind=\"guest\" label=\"Respond to Guest Invitation\" id=\"guest-form-note\"/>"
+      ]
+    ]
+  },
+  "src/components/hackathons/RegistrationChannels.astro": {
+    "beforeSHA256": "841779a37a31c9b5f43361860e6c94eeeda710350b1a8e741dcdf0cd8984fd8c",
+    "afterSHA256": "da9a5686d6200598bb8f515a7e609a762b0e221eb1a25775214af985f21d135c",
+    "edits": [
+      [
+        452,
+        649,
+        "Registration and qualification intake are closed. Unstop and Luma remain event-discovery resources; external listings do not reopen intake or indicate organizer selection. Qualified teams should use the official project submission form."
+      ]
+    ]
+  },
+  "src/components/hackathons/landing/CompetitionRules.astro": {
+    "beforeSHA256": "0c66e1195bf09ca1b63692b0aced8c7d1cef6c5f8a588e0a5d18b01276680095",
+    "afterSHA256": "6adcdb7a21ac3f71261e5f7b2daba814017dfbd48a96e1ed5644af1f5d8fef00",
+    "edits": [
+      [
+        1173,
+        1212,
+        "Prepare the final submission →"
+      ],
+      [
+        1294,
+        1367,
+        "{scheduleCopy.judging}"
+      ],
+      [
+        2940,
+        3315,
+        "Reviewers disclose conflicts privately and recuse; organizers assign unconflicted replacements. Technical clarification uses equivalent time and scope, is logged privately and cannot permit undisclosed post-deadline feature development. Scores, roster mappings and private comments remain in private Google Sheets/Drive. Judge appointments and results are not confirmed."
+      ]
+    ]
+  },
+  "src/components/hackathons/landing/CompetitionTimeline.astro": {
+    "beforeSHA256": "a08b59bf027298760967bc226cb650426bbf4306ce020aa60334b66c6867bb73",
+    "afterSHA256": "3de72d9441a65d29c41ff7513961a7dcd7f7c1d283b8dc7e64005cacc91cba83",
+    "edits": [
+      [
+        0,
+        1101,
+        "---\nimport { eventSchedule, scheduleCopy, eventDate } from \"../../../data/hackathons\";\nimport FormCta from \"../FormCta.astro\";\nconst phases = [\n { title: \"Registration & Technical Qualification\", mode: eventSchedule.registration.mode, start: eventSchedule.registration.start, end: eventSchedule.registration.end, dateLabel: scheduleCopy.registration, detail: \"Participants register, complete mandatory technical qualification requirements and submit qualification evidence for organizer review.\" },\n { title: eventSchedule.submission.title, mode: eventSchedule.submission.mode, start: eventSchedule.submission.dates.value?.start, end: eventSchedule.submission.dates.value?.end, dateLabel: scheduleCopy.submission, detail: \"Qualified participants submit their project or prototype along with the required evidence and demonstration material. Judges evaluate eligible submissions and select finalists.\" },\n { title: \"Grand Finale\", mode: eventSchedule.finale.mode, start: eventSchedule.finale.date, dateLabel: scheduleCopy.finale, detail: \"Selected finalists demonstrate their solutions and present their work to the judging panel.\" },\n];\n---\n"
+      ],
+      [
+        2027,
+        2169,
+        "Final submissions require a working project. Prepare the full checklist before submitting. {scheduleCopy.submissionDeadline}"
+      ],
+      [
+        2173,
+        2239,
+        "<FormCta kind=\"project\" label=\"Submit Project\" id=\"project-form-note\"/>"
+      ]
+    ]
+  },
+  "src/components/hackathons/landing/EventNav.astro": {
+    "beforeSHA256": "d5d5317ec41f41363c70f6099618e5523bd5e5bb39e3f2c7ef8a19be242aac47",
+    "afterSHA256": "e8da7923b3d76f6ad1ff8434d08581f3e3d41953b878ddd8ab5d921d43a2ed15",
+    "edits": [
+      [
+        0,
+        371,
+        "---\nimport interactions from \"./landing-interactions.js?raw\";\nimport motionController from \"./landing-motion.js?raw\";\nimport { href } from \"../../../data/project\";\nconst sections = [[\"challenges\", \"Challenges\"], [\"how-it-works\", \"Qualification\"], [\"timeline\", \"Timeline\"], [\"prizes\", \"Awards\"], [\"judging\", \"Judging\"], [\"faq\", \"FAQs\"]];\n---\n"
+      ]
+    ]
+  },
+  "src/components/hackathons/landing/QualificationJourney.astro": {
+    "beforeSHA256": "587eb21e5083644a1b035ba8ac9e0bfea9a71cf2994aa49c6cd511f55fee67cb",
+    "afterSHA256": "5bff84408aa2b3d6cd189ede703417c2a120f979a740d3783a5357c47a9aafb5",
+    "edits": [
+      [
+        0,
+        372,
+        "---\nimport { scheduleCopy } from \"../../../data/hackathons\";\nimport FormCta from \"../FormCta.astro\";\nimport { journey as existingJourney } from \"../../../data/hackathonExperience\";\nconst titles = [\"REGISTER\", \"FORK AEGLYSAI\", \"CLONE & RUN\", \"UNDERSTAND & DOCUMENT\", \"SUBMIT EVIDENCE\", \"ORGANIZER REVIEW\", \"BUILD & COMPETE\"];\nconst journey = existingJourney.map((step, i) => ({ ...step, title: titles[i] }));\n---\n"
+      ],
+      [
+        1298,
+        1372,
+        "<FormCta kind=\"participant\" label=\"Register for Hackathon\" id=\"journey-registration-note\" primary/>"
+      ],
+      [
+        2035,
+        2098,
+        "<FormCta kind=\"team\" label=\"Submit Selected Team Roster\" id=\"team-form-note\"/>"
+      ]
+    ]
+  },
+  "src/components/hackathons/landing/landing-interactions.js": {
+    "beforeSHA256": "aa3ad236d31e3691106498e8871352a0ebc1218757302a145c4621c913ae6c08",
+    "afterSHA256": "172712ed075dbc723d4b4c3ea246668618fc345ea8e9e893a21f1814c01637a6",
+    "edits": [
+      [
+        6374,
+        8874,
+        "';\n  navLinks.forEach(link=>{const a=document.createElement('a');a.href=link.getAttribute('href');a.dataset.railSection=link.dataset.eventSection;a.textContent=link.textContent;rail.append(a);});root.append(rail);additions.push(rail);\n  const visibleSections=new Map();\n  const railObserver=new IntersectionObserver(entries=>{entries.forEach(e=>visibleSections.set(e.target.id,e));const current=[...visibleSections.values()].filter(e=>e.isIntersecting).sort((a,b)=>Math.abs(a.boundingClientRect.top)-Math.abs(b.boundingClientRect.top))[0];if(current)rail.querySelectorAll('a').forEach(a=>{if(a.dataset.railSection===current.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});},{rootMargin:'-10% 0px -45% 0px'});\n  navLinks.forEach(link=>railObserver.observe(document.getElementById(link.dataset.eventSection)));\n  let scrollFrame;\n  const progress=()=>{const bounds=root.getBoundingClientRect();const amount=Math.max(0,Math.min(1,-bounds.top/(root.offsetHeight-innerHeight)));rail.style.setProperty('--page-progress',amount);const timeline=root.querySelector('.hx-competition-timeline');const t=timeline.getBoundingClientRect();timeline.style.setProperty('--timeline-progress',Math.max(0,Math.min(1,(innerHeight*.65-t.top)/t.height)));root.style.setProperty('--scroll-emphasis',Math.max(.65,1-Math.max(0,-bounds.top)/1800));};\n  on(window,'scroll',()=>{if(!scrollFrame)scrollFrame=frame(()=>{progress();scrollFrame=undefined;});},{passive:true});progress();\n  root.querySelectorAll('.challenge-tile').forEach(card=>{\n   const flowLabels=[...card.querySelectorAll('.challenge-svg .label')].map(el=>el.textContent);\n   const controls=document.createElement('div');controls.className='hx-flow-controls';controls.setAttribute('aria-label',`Synthetic signal flow for ${card.querySelector('h3')?.textContent}`);\n   const caption=document.createElement('p');caption.className='hx-flow-caption';caption.textContent='Conceptual signal · select a stage';\n   const paths=[...card.querySelectorAll('.challenge-svg .flow')];const nodes=[...card.querySelectorAll('.challenge-svg .node')];\n   flowLabels.forEach((label,i)=>{const button=document.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-pressed','false');on(button,'click',()=>{controls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));paths.forEach((p,n)=>{p.classList.toggle('hx-flow-selected',nodes.length===5?(i"
+      ],
+      [
+        12548,
+        13057,
+        "{row.tabIndex=0;const help=document.createElement('span');help.className='hx-criterion-help';help.textContent=explanations[i][j];row.append(help);additions.push(help);});});rounds[0].classList.add('hx-round-selected');root.querySelector('.hx-round-grid').before(roundControls);additions.push(roundControls);\n  const ticker=document.createElement('div');ticker.className='hx-technical-ticker';ticker.setAttribute('aria-hidden','true');ticker.innerHTML='"
+      ],
+      [
+        13176,
+        13831,
+        "';root.querySelector('.hx-facts').after(ticker);additions.push(ticker);observer.observe(ticker);\n  // Short visual-only scramble: original label remains the accessible name.\n  const scrambleObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting || paused || entry.target.dataset.scrambled)return;const label=entry.target;label.dataset.scrambled='true';const original=label.textContent;const visual=document.createElement('span');visual.setAttribute('aria-hidden','true');visual.className='hx-scramble-visual';label.setAttribute('aria-label',original);label.classList.add('hx-scramble');label.append(visual);additions.push(visual);for(let i=0;i"
+      ]
+    ]
+  },
+  "src/components/speaking/showcase/PhotoGallery.astro": {
+    "beforeSHA256": "5016ca06906a98043e32202ee598e27d2d6c70bf6ac49ac76a31e8071ff891b2",
+    "afterSHA256": "7668100d2b0c2ada526cb60c3e46a0897fc1946b8db1431be41d859cc2855c43",
+    "edits": [
+      [
+        0,
+        508,
+        "---\nimport { Image, getImage } from 'astro:assets';\nimport type { ImageMetadata } from 'astro';\nimport type { SpeakingPhoto } from '../../../data/speakingShowcase';\nimport { asset } from '../../../data/project';\ninterface Props { photos: SpeakingPhoto[]; eventName: string; compact?: boolean; }\nconst {photos,eventName,compact=false}=Astro.props;\nconst loaders=import.meta.glob"
+      ],
+      [
+        533,
+        1306,
+        "('/src/assets/speaking/**/*.{png,jpg,jpeg,webp,avif}');\nconst images=await Promise.all(photos.map(async photo=>{\n if(photo.assetPath.startsWith('conference/'))return {...photo,image:null,full:{src:asset(photo.assetPath)},thumb:asset(photo.thumbnail?.path??photo.assetPath)};\n const load=loaders[`/src/assets/${photo.assetPath}`];if(!load)throw Error('Approved photo has no bundled source asset');\n const image=(await load()).default;const full=await getImage({src:image,width:Math.min(image.width,1920),format:'webp',quality:85});\n const thumb=await getImage({src:image,width:Math.min(image.width,160),format:'webp',quality:75});\n return {...photo,image,full,thumb:thumb.src};\n}));\n---\n{images.length>0&&"
+      ]
+    ]
+  },
+  "src/data/hackathonSeo.ts": {
+    "beforeSHA256": "aa162f558758c3325bcb2352bf289ffa9ae9f1d9bcc29dedfc2b560d5b7604ff",
+    "afterSHA256": "4d0fcd061aaa053ce3aa18f77697d624a2826b6c628155bd814e64db7483fd2a",
+    "edits": [
+      [
+        0,
+        1183,
+        "import { scheduleCopy } from \"./hackathons\";\n/** Approved public social assets only; null means text-only previews.\n * Image path is relative to public/. Add a real asset before configuring it.\n */\nexport interface SocialImage { path: string; alt: string; width: number; height: number; }\nimport { socialPreview } from \"./social\";\nexport const hackathonSocialPreview: { image: SocialImage | null } = { image: socialPreview };\nexport const hackathonSeo = {\n  program: { title: \"AEGYTHON 2026\", description: `AEGYTHON 2026: one free hackathon with six challenge choices, mandatory individual qualification and teams of one to four. Registration and qualification intake are closed; project submission is open. ${scheduleCopy.submissionDeadline} ${scheduleCopy.summary}` },\n  events: { title: \"AEGYTHON 2026 — Challenges and Rules\", description: `Six challenges for AEGYTHON 2026. Read mandatory qualification, team rules, working project and two-minute video requirements, and two-round judging. ${scheduleCopy.summary}` },\n  community: { title: \"AEGYTHON 2026 — People & Partners\", description: \"Meet the AeglysAI creator and review speaker, mentor, judge and guest onboarding. Registration and qualification intake are closed; role-specific intake links remain available; event profiles require confirmation and display permission.\" },\n};\n"
+      ]
+    ]
+  },
+  "src/pages/community/index.astro": {
+    "beforeSHA256": "a33daab443cec300182f5a90f3a0e0979f34b7b8afec6b96bb5a259939beccbc",
+    "afterSHA256": "3b6bce2c6faa9d9bdd14d25e381253eca574857f475815d769b62d166272bd19",
+    "edits": [
+      [
+        0,
+        309,
+        "---\nimport Layout from '../../layouts/Layout.astro';\nimport Hero from '../../components/Hero.astro';\nimport CommunityNav from '../../components/community/CommunityNav.astro';\nimport { href } from '../../data/project';\n---\n"
+      ],
+      [
+        1282,
+        1316,
+        "Contribute a technical project"
+      ],
+      [
+        1321,
+        1342,
+        ""
+      ],
+      [
+        1345,
+        1502,
+        "The Portal offers one hackathon with six challenge choices. Five derive from the local research offering; AI for Everyday Life is a Portal extension pending COM-003A alignment. Event intake remains closed until an approved private service is supplied."
+      ],
+      [
+        1559,
+        1595,
+        "Submission preparation →"
+      ]
+    ]
+  },
+  "src/pages/community/submit.astro": {
+    "beforeSHA256": "a2c945286f5804dcfb21282df977abe4fd4d1baaac1883c80b74050089d7e45b",
+    "afterSHA256": "76467c89cc3ec8e83a58243aff006f1a8818978b2501e4227fd9b943da23a896",
+    "edits": [
+      [
+        0,
+        857,
+        "---\nimport Layout from '../../layouts/Layout.astro';import Hero from '../../components/Hero.astro';import CommunityNav from '../../components/community/CommunityNav.astro';import HackathonRules from \"../../components/hackathons/HackathonRules.astro\";import FormCta from \"../../components/hackathons/FormCta.astro\";import { challenges, submissionService } from '../../data/community/submissions';\n---\n<Layout title=\"Hackathon Submission Preparation\" description={`Prepare an AeglysAI six-challenge technical submission, with reproducibility requirements and explicit publication consent. ${submissionService ? \"Use the approved Google submission form.\" : \"Intake is currently closed.\"}`}><Hero eyebrow=\"Community / Technical submissions\" title=\"Prepare a reproducible project.\" description=\"One technical offering, six challenge choices. Any programming language; no event date or prize is implied.\"/>"
+      ],
+      [
+        908,
+        929,
+        "{submissionService ? <div class=\"notice\"><h2>Submit through the approved Google Form</h2><p>Registration and submissions use externally configured Google Forms. Administrators review responses in private Google Sheets and keep evidence in private Google Drive. Only approved, sanitized exports may appear on this portal. Review your publication choice before submission.</p><a class=\"text-link\" href={submissionService} target=\"_blank\" rel=\"noopener noreferrer\">Open submission form ↗ (opens in a new tab)</a></div> : <div class=\"notice\"><h2>Submission intake is closed</h2><p>The verified Google submission form is configured but remains closed pending organizer opening approval. This checklist does not collect, transmit or save data. Do not put personal contact details, credentials or confidential research in a submission.</p></div>}"
+      ],
+      [
+        1006,
+        1100,
+        "<p>Registration and qualification intake are closed. This submission phase is for participants who have already qualified and been selected."
+      ],
+      [
+        1107,
+        1319,
+        "Every participant must individually register, fork, clone/run the A/B/C baseline, document architecture and sanitized qualification evidence, and be selected before building. Model D knowledge is not required."
+      ],
+      [
+        1323,
+        1480,
+        "<FormCta kind=\"participant\" label=\"Register\" id=\"community-registration-note\"/><FormCta kind=\"qualification\" label=\"Submit Qualification\" id=\"community-qualification-note\"/>"
+      ],
+      [
+        1519,
+        1536,
+        "Choose your challenge"
+      ],
+      [
+        1729,
+        1770,
+        "{submissionService ? \"Field preview — submit through Google Forms\" : \"Preview only — collection unavailable\"}"
+      ],
+      [
+        3319,
+        3641,
+        "Prepare public-safe repository, exact commit, offline setup/run/test commands, synthetic inputs and actual results. The original five challenge briefs were inspected locally; AI for Everyday Life is a Portal extension pending research COM-003A alignment. Official Google Forms have not been changed. "
+      ]
+    ]
+  },
+  "src/pages/hackathons/community.astro": {
+    "beforeSHA256": "2e05c0b029266c8956324508869c305e1bd83c68912e2bfe60017dcfac5a5c18",
+    "afterSHA256": "9208c86b9c5f6a589c79cd8b30f532e735cce2abca07501d692898ceded3cd05",
+    "edits": [
+      [
+        0,
+        748,
+        "---\nimport { hackathonSeo, hackathonSocialPreview } from \"../../data/hackathonSeo\";\nimport Layout from \"../../layouts/Layout.astro\";\nimport EventShowcase from \"../../components/showcase/EventShowcase.astro\";\nimport { approvedEventShowcase } from \"../../data/eventRegistryInput\";\nimport Hero from \"../../components/Hero.astro\";\nimport CreatorProfile from \"../../components/CreatorProfile.astro\";\nimport HackathonPersonCard from \"../../components/HackathonPersonCard.astro\";\nimport HackathonRegistration from \"../../components/HackathonRegistration.astro\";\nimport FormCta from \"../../components/hackathons/FormCta.astro\";\nimport HackathonNav from \"../../components/HackathonNav.astro\";\nimport { speakers, judges, statusDefinitions } from \"../../data/hackathons\";\n---\n"
+      ],
+      [
+        888,
+        1062,
+        "<Hero eyebrow=\"Community / People\" title=\"Engineering grows through exchange.\" description=\"A planned space for practitioners and researchers to share methods, critique evidence and improve secure distributed systems.\" />"
+      ],
+      [
+        1117,
+        1143,
+        ""
+      ],
+      [
+        1383,
+        1756,
+        "\n    {[{title: \"Guest Speakers\", slots: speakers, note: \"Three guest speaker roles are available. Profiles are published only after confirmation and permission to display the approved information.\"}, {title: \"Judges\", slots: judges, note: \"Independent judges review technical evidence and disclose conflicts of interest. Profiles and event assignments are published only after confirmation and public-profile approval.\"}].map(group => "
+      ],
+      [
+        1877,
+        1924,
+        "<HackathonPersonCard entry={slot} />"
+      ],
+      [
+        1932,
+        1932,
+        "{group.title === \"Judges\" && <div class=\"actions\"><HackathonRegistration kind=\"judge\" /></div>}"
+      ],
+      [
+        1998,
+        2332,
+        "Participation is free. Choose a challenge, review the official terms when finalized, register through the official form when opened, then individually fork, clone and run the A/B/C baseline and submit qualification evidence. Qualification does not guarantee selection. Every member of a one-to-four-person team must be qualified and selected. No participant roster, attendance counts or submissions are announced."
+      ],
+      [
+        2339,
+        2455,
+        "Applications will initially be handled through Google Forms/Drive. Application details are kept separate from public community profiles."
+      ],
+      [
+        2459,
+        2627,
+        "<div class=\"actions\"><HackathonRegistration id=\"community-participant-registration\" /><a class=\"button\" href=\"/hackathons/#qualification\">Prepare qualification evidence"
+      ],
+      [
+        2725,
+        2876,
+        "Profiles require confirmed participation and explicit publication approval; organizer contacts remain private."
+      ],
+      [
+        2880,
+        2880,
+        "<div class=\"actions\"><FormCta kind=\"speaker\" label=\"Speaker / Mentor Profile\" id=\"community-speaker-note\"/><FormCta kind=\"guest\" label=\"Respond to Guest Invitation\" id=\"community-guest-note\"/></div>"
+      ],
+      [
+        2950,
+        3077,
+        "Community collaboration is planned. No partners or sponsors have been confirmed or announced."
+      ],
+      [
+        3630,
+        3835,
+        "Events and unfilled roles remain PLANNED. Invited profiles are not published; public guest speaker and judge profiles require CONFIRMED status and explicit display approval. No completed events or winners are claimed."
+      ]
+    ]
+  },
+  "src/pages/hackathons/events.astro": {
+    "beforeSHA256": "11960d8d62c4d420b6be6d0519d5c018050d8207c7c52adb9945da8b700953c9",
+    "afterSHA256": "19fc2454f1e3ac66932c1e24d0b65ab54390a6a939a4281a0071158d89570f65",
+    "edits": [
+      [
+        0,
+        723,
+        "---\nimport { scheduleCopy } from \"../../data/hackathons\";\nimport { hackathonSeo, hackathonSocialPreview } from '../../data/hackathonSeo';\nimport Layout from '../../layouts/Layout.astro';\nimport FormCta from \"../../components/hackathons/FormCta.astro\";\nimport Hero from '../../components/Hero.astro';\nimport HackathonNav from '../../components/HackathonNav.astro';\nimport ChallengeDiagram from \"../../components/hackathons/ChallengeDiagram.astro\";\nimport {challengeVisuals} from \"../../data/hackathonVisuals\";\nimport HackathonRules from '../../components/hackathons/HackathonRules.astro';\nimport { challenges, legacyEvents } from '../../data/hackathons';\nimport { href } from '../../data/project';\n---\n"
+      ],
+      [
+        855,
+        1074,
+        "<Hero eyebrow=\"One hackathon / Six challenges\" title=\"Build a working idea.\" description={`Mandatory individual qualification, teams of one to four, executable projects and two-round judging. ${scheduleCopy.summary}`}/>"
+      ],
+      [
+        1126,
+        1147,
+        ""
+      ],
+      [
+        1176,
+        1194,
+        "Project submission is open</h2><p>Registration and qualification intake are closed. Qualified teams can submit their working projects. {scheduleCopy.submissionDeadline}</p><FormCta kind=\"project\" label=\"Submit Your Project\" id=\"challenges-project-note\" primary/></section><section class=\"section\"><h2>Choose one challenge"
+      ]
+    ]
+  },
+  "src/pages/hackathons/index.astro": {
+    "beforeSHA256": "1413f976244a4acc03bf0bfa1c6bbef4d7ef04fb478e636124d57f8398fe7ae5",
+    "afterSHA256": "a1a8955bd73d3d79022bcd391ba5e6fc20f51bf5e33390fd45fcd53dedefe7b6",
+    "edits": [
+      [
+        0,
+        3860,
+        "---\nimport { whatsappCommunityUrl } from \"../../data/hackathonChannels\";\nimport { scheduleCopy } from \"../../data/hackathons\";\nimport Layout from \"../../layouts/Layout.astro\";\nimport { hackathonSeo } from \"../../data/hackathonSeo\";\nimport RegistrationChannels from \"../../components/hackathons/RegistrationChannels.astro\";\nimport CommunitySupport from \"../../components/hackathons/CommunitySupport.astro\";\nimport EventNav from \"../../components/hackathons/landing/EventNav.astro\";\nimport CompetitionTimeline from \"../../components/hackathons/landing/CompetitionTimeline.astro\";\nimport SeriesHero from \"../../components/hackathons/landing/EventHero.astro\";\nimport EventCard from \"../../components/hackathons/EventCard.astro\";\nimport HackathonRules from \"../../components/hackathons/landing/CompetitionRules.astro\";\nimport CertificateShowcase from \"../../components/hackathons/CertificateShowcase.astro\";\nimport ParticipantJourney from \"../../components/hackathons/landing/QualificationJourney.astro\";\nimport PeopleSection from \"../../components/hackathons/PeopleSection.astro\";\nimport FormCta from \"../../components/hackathons/FormCta.astro\";\nimport TechnicalIcon from \"../../components/hackathons/TechnicalIcon.astro\";\nimport { events, participants, program, challenges, engineeringProblems } from \"../../data/hackathons\";\nimport { tracks, engagement, qualification, faq } from \"../../data/hackathonExperience\";\nimport { project, href } from \"../../data/project\";\nimport { hackathonSocialPreview } from \"../../data/hackathonSeo\";\nimport \"../../styles/hackathon-landing.css\";\nconst values = [\n {title:\"LEARN\", icon:\"book\", description:\"Explore cloud security and AI/ML concepts through practical engineering questions.\"},\n {title:\"BUILD\", icon:\"code\", description:\"Create a working prototype with a clear problem, useful output and reproducible evidence.\"},\n {title:\"COMPETE\", icon:\"shield\", description:\"Receive technical evaluation through two distinct rounds of judging.\"},\n {title:\"CONNECT\", icon:\"nodes\", description:\"Collaborate with individually qualified and selected teammates.\"},\n {title:\"SHOWCASE\", icon:\"screen\", description:\"Build a portfolio-ready prototype. Public event showcases require consent and organizer approval.\"},\n {title:\"GROW\", icon:\"branch\", description:\"Become part of the AeglysAI developer community through issues, documentation and reviewed contributions.\"},\n];\nconst landingFaq = faq.map(([question, answer]) => [question, answer\n  .replace(\"before applications open\", \"by organizers; they remain pending despite registration-link availability\")\n  .replace(\"before registration opens\", \"by organizers; registration-link availability does not confirm geographic eligibility\")\n  .replace(\"Use the relevant application form once it opens\", \"Use the relevant official interest form\")]);\nconst commonPrize = events.every(event => event.prize.amount === events[0].prize.amount && event.prize.currency === events[0].prize.currency);\nconst resources = [\n  { title: \"Hackathon Guide\", note: \"Draft participation and event workflow\", url: \"https://github.com/shubh-techie/AeglysAI-Portal/blob/main/docs/hackathons/OPERATIONS.md\" },\n  { title: \"Qualification Guide\", note: \"Mandatory evidence checklist · on this page\", url: \"#qualification-guide\" },\n  { title: \"GitHub Workflow\", note: \"Work in your own fork · on this page\", url: \"#github-workflow\" },\n  { title: \"Challenge Rules\", note: scheduleCopy.submissionShort, url: href(\"hackathons/events\") },\n  { title: \"Judging Rubric\", note: \"Two-round technical scoring framework\", url: \"https://github.com/shubh-techie/AeglysAI-Portal/blob/main/docs/hackathons/JUDGING_FRAMEWORK.md\" },\n  { title: \"Code of Conduct\", note: \"Expectations and pending reporting arrangements\", url: \"#code-of-conduct\" },\n];\n---\n<Layout title={hackathonSeo.program.title} description={hackathonSeo.program.description} socialImage={hackathonSocialPreview.image}>"
+      ],
+      [
+        4175,
+        4207,
+        "PROJECT SUBMISSIONS OPEN · AEGYTHON 2026"
+      ],
+      [
+        4261,
+        4295,
+        "Your project deserves to be seen."
+      ],
+      [
+        4350,
+        4387,
+        "Registration has closed. Qualified teams can now submit their working AI/ML projects for finalist consideration."
+      ],
+      [
+        4419,
+        4443,
+        "<div class=\"hx-submission-actions\">"
+      ],
+      [
+        4456,
+        4558,
+        "<div class=\"hx-actions\"><FormCta kind=\"project\" label=\"Submit Your Project\" id=\"submission-announcement-note\" primary/>"
+      ],
+      [
+        4654,
+        4654,
+        "</div>\n            <p class=\"hx-submission-deadline\"><strong>{scheduleCopy.submissionDeadlineLine}</strong><br/><span class=\"hx-fine\">Exact cutoff timezone pending organizer confirmation.</span></p>\n            <a class=\"hx-link hx-submission-community\" href={whatsappCommunityUrl} target=\"_blank\" rel=\"noopener noreferrer\">Join the WhatsApp Community <span aria-hidden=\"true\">↗</span><span class=\"sr-only\"> (opens in a new tab)</span></a>"
+      ],
+      [
+        4686,
+        4686,
+        "\n        <ul class=\"hx-submission-schedule\" aria-label=\"Event phase schedule\">\n          <li>{scheduleCopy.registrationShort} — Closed</li>\n          <li>{scheduleCopy.submissionPhaseShort} — Active</li>\n          <li>{scheduleCopy.finaleShort} — Upcoming</li>\n        </ul>"
+      ],
+      [
+        4719,
+        4719,
+        "<div class=\"container hx-facts\" aria-label=\"Official event facts\">{[\"ONE HACKATHON\", \"SIX CHALLENGES\", \"TEAMS OF 1–4\", \"FREE PARTICIPATION\", \"ANY TECH STACK\", \"TWO-ROUND JUDGING\"].map((fact, i) => <div><span aria-hidden=\"true\">{String(i + 1).padStart(2, \"0\")}</span><strong>{fact}</strong></div>)}</div>\n    "
+      ],
+      [
+        4771,
+        6025,
+        ""
+      ],
+      [
+        6306,
+        6429,
+        "From suspicious logins to everyday human problems, this is an invitation to turn curiosity into working software. Choose a practical problem, explain your decisions and show the evidence."
+      ],
+      [
+        6452,
+        6550,
+        "An international-facing invitation. Geographic and age eligibility remain TBA; no countries, partners or participants are confirmed here."
+      ],
+      [
+        6554,
+        6554,
+        "</section>\n      <section class=\"hx-section\" id=\"challenges\" aria-labelledby=\"challenges-heading\">\n        <div class=\"hx-section-heading\"><div><p class=\"hx-eyebrow\">SIX CHALLENGES / ONE HACKATHON</p><h2 id=\"challenges-heading\">Six ways to build what comes next.</h2></div><p class=\"hx-fine\">{scheduleCopy.registrationShort}<br/>{scheduleCopy.submissionShort}<br/>{scheduleCopy.finaleShort}</p></div>\n        <p class=\"hx-section-copy\">{program.title}. Explore security problems across authorization, identity, risk, observability and incident response. Challenge themes describe work to investigate, not validated platform capabilities. Model D research implementation is complete, experimental and non-enforcing; it is not required for qualification.</p>\n        <div class=\"challenge-grid\">{challenges.map((challenge,index)=><EventCard challenge={challenge} index={index}/>)}</div>\n      "
+      ],
+      [
+        9013,
+        9131,
+        ""
+      ],
+      [
+        12176,
+        12240,
+        "<FormCta kind=\"qualification\" label=\"Submit Qualification\" id=\"qualification-form-note\" primary/>"
+      ],
+      [
+        12263,
+        12371,
+        ""
+      ],
+      [
+        12426,
+        12507,
+        "{scheduleCopy.venue}"
+      ],
+      [
+        13167,
+        13322,
+        "Planned award; funding is unconfirmed. Final prize structure to be announced. The first-place spotlight is a proposed presentation, not an approved allocation."
+      ],
+      [
+        13553,
+        13649,
+        "Prize details subject to official event rules. {program.terms}"
+      ],
+      [
+        13846,
+        13964,
+        ""
+      ],
+      [
+        13988,
+        14099,
+        ""
+      ],
+      [
+        14122,
+        14232,
+        ""
+      ],
+      [
+        16127,
+        16235,
+        "<section class=\"hx-final\" aria-labelledby=\"final-heading\">\n        <p class=\"hx-eyebrow\">READY TO BUILD?</p><h2 id=\"final-heading\">Bring a question.<br/>Build the evidence.</h2><p>Join engineers, students and researchers exploring the future of adaptive security and resilient distributed systems."
+      ],
+      [
+        16248,
+        16258,
+        "<div class=\"hx-actions\"><FormCta kind=\"project\" label=\"Submit Your Project\" id=\"final-form-note\" primary/><a class=\"hx-button\" href={project.github}>View AeglysAI on GitHub <span aria-hidden=\"true\">↗</span></a></div>\n        <p class=\"hx-fine\">Free participation<br/>{scheduleCopy.registrationShort}<br/>{scheduleCopy.submissionShort}<br/>{scheduleCopy.finaleShort}<br/>Eligibility and official terms pending</p>"
+      ],
+      [
+        16305,
+        17021,
+        ""
+      ],
+      [
+        17040,
+        18115,
+        "\n  #project-submissions { background: #10233b; color: #eef5ff; padding-block: clamp(24px, 3vw, 40px); border-block: 1px solid #2b435a; }\n  #project-submissions .hx-submission-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px 40px; align-items: center; }\n  #project-submissions .hx-eyebrow { margin: 0 0 .6rem; }\n  #project-submissions h2 { font-size: clamp(1.65rem, 2.8vw, 2.4rem); margin: 0 0 .6rem; }\n  #project-submissions .hx-submission-description { margin: 0; color: #b8c8df; max-width: 60ch; }\n  #project-submissions .hx-actions { margin-block: 0 .8rem; }\n  #project-submissions .hx-submission-deadline { margin: 0; line-height: 1.6; }\n  #project-submissions .hx-submission-community { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; min-height: 44px; }\n  #project-submissions .hx-submission-schedule { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 1rem 0 0; margin: 1rem 0 0; list-style: none; border-top: 1px solid #2b435a; color: #b8c8df; font-size: .8rem; line-height: 1.6; }\n  @media (max-width: 900px) { #project-submissions .hx-submission-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }\n"
+      ]
+    ]
+  }
+}

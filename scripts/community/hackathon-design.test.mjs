@@ -16,8 +16,8 @@ test('DESIGN-002 uses truthful award presentation and landing-only assets', () =
  const html=landing();
  assert.ok(html.includes('PROPOSED AWARD — SUBJECT TO CONFIRMATION'));
  assert.ok(html.includes('$300'));
- assert.ok(html.includes('funding is unconfirmed'));
- assert.ok(html.includes('Final prize structure to be announced'));
+ assert.ok(html.includes('subject to funding and confirmation'));
+ assert.ok(html.includes('does not verify an award or payment'));
  assert.ok(html.includes('Sample — Not Valid for Verification'));
  assert.ok(html.includes('Registration alone does not earn a certificate'));
  assert.equal((html.match(/<h1\b/g)||[]).length,1);

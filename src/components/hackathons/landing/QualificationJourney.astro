@@ -1,6 +1,5 @@
 ---
 import { scheduleCopy } from "../../../data/hackathons";
-import FormCta from "../FormCta.astro";
 import { journey as existingJourney } from "../../../data/hackathonExperience";
 const titles = ["REGISTER", "FORK AEGLYSAI", "CLONE & RUN", "UNDERSTAND & DOCUMENT", "SUBMIT EVIDENCE", "ORGANIZER REVIEW", "BUILD & COMPETE"];
 const journey = existingJourney.map((step, i) => ({ ...step, title: titles[i] }));
@@ -12,7 +11,7 @@ const journey = existingJourney.map((step, i) => ({ ...step, title: titles[i] })
   <p class="hx-fine">Registration and qualification intake are closed. These steps remain available as reference for qualified participants.</p>
   <ol class="hx-journey">{journey.map((step, i) => <li><span class="hx-step-number">{String(i + 1).padStart(2, "0")}</span><h3>{step.title}</h3><p>{step.detail}</p></li>)}</ol>
   <p class="hx-fine">{scheduleCopy.registrationShort}<br/>{scheduleCopy.submissionShort}<br/>{scheduleCopy.finaleShort}</p>
-  <div id="registration" class="hx-actions"><FormCta kind="participant" label="Register for Hackathon" id="journey-registration-note" primary/><a class="hx-button" href="#qualification">Review Qualification Requirements ↓</a></div>
+  <div id="registration" class="hx-actions"><span class="hx-fine" id="journey-registration-note">Intake closed.</span><a class="hx-button" href="#qualification">Review Qualification Requirements ↓</a></div>
   <p class="hx-fine">Google Forms handles intake; private Google Sheets and Drive support organizer review. Teams of one to four include the team leader; every member must be individually qualified and selected. Registration confirmation, qualification review and project-submission receipt are separate steps. No private application data is published here.</p>
-<div class="hx-inline-note"><p>Only selected participants form a team. One leader submits its unique roster for private organizer verification; no duplicate active membership. Changes need organizer approval.</p><FormCta kind="team" label="Submit Selected Team Roster" id="team-form-note"/></div>
+<div class="hx-inline-note"><p>Only selected participants form a team. One leader submits its unique roster for private organizer verification; no duplicate active membership. Changes need organizer approval.</p><span class="hx-fine" id="team-form-note">Intake closed.</span></div>
 </section>

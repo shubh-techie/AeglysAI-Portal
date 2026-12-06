@@ -10,9 +10,11 @@ import { loadEventRegistry } from '../../src/data/eventRegistryInput.ts';
 
 const now = new Date('2026-10-26T12:00:00Z');
 const fixture = () => JSON.parse(readFileSync('scripts/community/event-registry-fixtures/synthetic-candidate.json', 'utf8'));
-const owner = snapshot => ({ schemaVersion:'1.0.0', snapshotId:snapshot.snapshotId, revision:snapshot.revision,
-  sha256:registryDigest(snapshot), state:'approved', approvedAt:'2026-10-25T13:00:00Z', expiresAt:'2026-12-01T00:00:00Z',
+const owner = (snapshot, expiresAt = '2026-12-01T00:00:00Z') => ({ schemaVersion:'1.0.0', snapshotId:snapshot.snapshotId, revision:snapshot.revision,
+  sha256:registryDigest(snapshot), state:'approved', approvedAt:'2026-10-25T13:00:00Z', expiresAt,
   reviewUrl:'https://example.org/synthetic-review', recordIds:snapshot.data.records.map(record=>record.id) });
+// Integration tests call the real loader with its real clock.
+const liveOwner = snapshot => owner(snapshot, new Date(Math.max(+now, Date.now()) + 86_400_000).toISOString());
 const validate = (snapshot, approval=owner(snapshot)) => validateRegistry(snapshot, approval, {now, allowSynthetic:true});
 const exported = () => exportRegistry(fixture(), {now});
 const rendered = snapshot => publicShowcase(snapshot.data, 'synthetic-event', now);
@@ -138,8 +140,8 @@ test('EVENT-002 loader blocks malformed, partial, duplicate-key and synthetic pr
     const approvalPath=join(root,'event-showcase-approval.json');writeFileSync(approvalPath,'{}');assert.throws(()=>loadEventRegistry(root));
     writeFileSync(path,'{"schemaVersion":"1.0.0","schemaVersion":"2.0.0"}');assert.throws(()=>loadEventRegistry(root));
     rmSync(path);symlinkSync(join(root,'absent.json'),path);assert.throws(()=>loadEventRegistry(root));rmSync(path);
-    const snapshot=exported();writeFileSync(path,JSON.stringify(snapshot));writeFileSync(approvalPath,JSON.stringify(owner(snapshot)));assert.throws(()=>loadEventRegistry(root));
-    snapshot.kind='PUBLIC_APPROVED';writeFileSync(path,JSON.stringify(snapshot));writeFileSync(approvalPath,JSON.stringify(owner(snapshot)));
+    const snapshot=exported();writeFileSync(path,JSON.stringify(snapshot));writeFileSync(approvalPath,JSON.stringify(liveOwner(snapshot)));assert.throws(()=>loadEventRegistry(root));
+    snapshot.kind='PUBLIC_APPROVED';writeFileSync(path,JSON.stringify(snapshot));writeFileSync(approvalPath,JSON.stringify(liveOwner(snapshot)));
     assert.equal(loadEventRegistry(root).records.length,eventShowcase.records.length+7);
   } finally {rmSync(root,{recursive:true,force:true});}
 });
@@ -184,7 +186,7 @@ test('EVENT-002 actual isolated Astro build admits approved fixture, blocks inva
     const candidate=fixture();candidate.data.events=[{id:'aegython-2026',title:'AEGYTHON 2026',timezone:null}];candidate.data.records.forEach(record=>record.eventId='aegython-2026');
     const snapshot=exportRegistry(candidate,{now});snapshot.kind='PUBLIC_APPROVED'; // Test-only simulated approval; never production data.
     const path=join(root,'src/data/community/event-showcase.json');const approvalPath=join(root,'src/data/community/event-showcase-approval.json');
-    writeFileSync(path,JSON.stringify(snapshot));writeFileSync(approvalPath,JSON.stringify(owner(snapshot)));
+    writeFileSync(path,JSON.stringify(snapshot));writeFileSync(approvalPath,JSON.stringify(liveOwner(snapshot)));
     let result=build();assert.equal(result.status,0,result.stdout+result.stderr);
     let html=readFileSync(join(root,'dist/hackathons/community/index.html'),'utf8');assert.ok(html.includes('Synthetic Registry Person'));assert.ok(html.includes('7 approved items'));
     for(const record of eventShowcase.records)assert.ok(!html.includes(record.name));
@@ -192,7 +194,7 @@ test('EVENT-002 actual isolated Astro build admits approved fixture, blocks inva
     result=build();assert.notEqual(result.status,0);assert.ok(!(result.stdout+result.stderr).includes('BUILD-PRIVATE-CANARY'));
     const withdrawn=fixture();withdrawn.data.events=candidate.data.events;withdrawn.data.records.forEach(record=>record.eventId='aegython-2026');withdrawn.recordDecisions.forEach(item=>item.state='withdrawn');
     const empty=exportRegistry(withdrawn,{now});empty.kind='PUBLIC_APPROVED';empty.revision=2;
-    writeFileSync(path,JSON.stringify(empty));writeFileSync(approvalPath,JSON.stringify(owner(empty)));
+    writeFileSync(path,JSON.stringify(empty));writeFileSync(approvalPath,JSON.stringify(liveOwner(empty)));
     result=build();assert.equal(result.status,0,result.stdout+result.stderr);
     html=readFileSync(join(root,'dist/hackathons/community/index.html'),'utf8');assert.ok(!html.includes('Synthetic Registry Person'));assert.ok(html.includes('Approved profiles and announcements will appear here when available.'));
   } finally {rmSync(root,{recursive:true,force:true});}

@@ -29,7 +29,7 @@ test('DESIGN003 changes only exact reviewed target mains and footer; frozen21rou
 });
 test('DESIGN003 retains manuscript/research paragraphs, every destination and exact footer content while changing presentation',()=>{
  for(const[path,record]of Object.entries(pin.pages)){
-  const html=read(path),body=main(html);assert.equal(sha(body),record.afterMainSHA256,path);assert.equal(sha(html.match(/<head>[\s\S]*?<\/head>/)[0]),record.afterHeadSHA256,path);
+  const html=beforeProjectSubmission(path,read(path)),body=main(html);assert.equal(sha(body),record.afterMainSHA256,path);assert.equal(sha(html.match(/<head>[\s\S]*?<\/head>/)[0]),record.afterHeadSHA256,path);
   assert.deepEqual(links(body),links(record.beforeMain),path);
   if(!path.includes('/media/'))assert.deepEqual(paragraphs(body),paragraphs(record.beforeMain),path);
   const projected=beforeEditorialAlignment(path,html);assert.equal(sha(main(projected)),record.beforeMainSHA256);assert.equal(sha(projected.match(/<head>[\s\S]*?<\/head>/)[0]),record.headSHA256);
