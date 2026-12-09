@@ -39,13 +39,13 @@ test('DESIGN003 retains manuscript/research paragraphs, every destination and ex
  const research=read('dist/research/index.html');for(const fact of['enforcement_authority=NONE','non-enforcing','Drift','feedback'])assert.ok(research.toLowerCase().includes(fact.toLowerCase()),fact);
  const publications=read('dist/publications/index.html');assert.equal((publications.match(/Manuscript in preparation/g)||[]).length,2);assert.match(publications,/no publication or conference acceptance is claimed/);
 });
-test('DESIGN003 preserves six unique media records with one latest feature and five original-carousel slides',()=>{
- const html=read('dist/media/index.html'),ids=[...html.matchAll(/data-media-id="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,6);assert.equal(new Set(ids).size,6);assert.equal(ids[0],'business-outstanders-platform');assert.equal((html.match(/aria-roledescription="slide"/g)||[]).length,5);assert.equal((html.match(/data-media-carousel-init/g)||[]).length,1);assert.match(html,/Latest dated coverage/);assert.match(html,/Editorial arrangements have not been independently verified/);
+test('DESIGN003 preserves eight unique media records with one latest feature and seven carousel slides',()=>{
+ const html=read('dist/media/index.html'),ids=[...html.matchAll(/data-media-id="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,8);assert.equal(new Set(ids).size,8);assert.equal(ids[0],'purvanchal-surya-grand-finale');assert.equal((html.match(/aria-roledescription="slide"/g)||[] ).length,7);assert.equal((html.match(/data-media-carousel-init/g)||[]).length,1);assert.match(html,/Latest dated coverage/);assert.match(html,/Editorial arrangements have not been independently verified/);
  assert.match(read('src/styles/editorial-alignment.css'),/-webkit-line-clamp: unset/);
 });
 test('DESIGN003 normalization rejects footer/source/head corruption and unrelated frozen content',()=>{
  const path='dist/index.html',html=beforeProjectSubmission(path,read(path));assert.throws(()=>beforeEditorialAlignment(path,html.replace(footer(html),footer(html).replace('Research repository','UNAPPROVED'))));assert.equal(beforeEditorialAlignment(path,html).replace(/<footer class="site-footer"[\s\S]*?<\/footer>/,'FOOTER'),html.replace(/<footer class="site-footer"[\s\S]*?<\/footer>/,'FOOTER'));
- for(const[path,record]of Object.entries(pin.sources)){assert.equal(sha(read(path)),record.afterSHA256);assert.equal(sha(beforeEditorialAlignment(path,read(path))),record.beforeSHA256);assert.throws(()=>beforeEditorialAlignment(path,read(path)+'UNAPPROVED'));}
+ for(const[path,record]of Object.entries(pin.sources)){assert.equal(sha(beforeProjectSubmission(path,read(path))),record.afterSHA256);assert.equal(sha(beforeEditorialAlignment(path,read(path))),record.beforeSHA256);assert.throws(()=>beforeEditorialAlignment(path,read(path)+'UNAPPROVED'));}
  const media=read('dist/media/index.html');assert.throws(()=>beforeEditorialAlignment('dist/media/index.html',media.replace('<title>','<title>UNAPPROVED')));
 });
 

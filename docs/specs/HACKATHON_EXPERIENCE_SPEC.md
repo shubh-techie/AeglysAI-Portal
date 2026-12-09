@@ -742,3 +742,22 @@ Only those copies enter the photo overlay. The Event Sessions section uses
 the dated Expert Q&A announcement as historical promotional artwork. It
 does not claim the announced session occurred or was recorded, and it
 does not repeat the undated poster for the same session.
+
+### 2026-12-09 — POSTEVENT-005E press and newspaper coverage
+
+**IMPLEMENTED locally, pending review.** The event archive lists the News
+Monitor article and a bibliographic citation for Purvanchal Surya. It uses
+the publication date rather than the modification date for online reporting.
+Publisher-reported participation figures are not independently audited.
+Print records can cite an edition and page without a link. A preview image
+requires both asset publication approval and reproduction permission. No
+newspaper clipping, article image or PDF is authorized in this release.
+
+The press entries are sourced by stable ID from the shared
+[media registry](../../src/data/media.ts). Home, Media and the event archive
+use the same titles, dates and summaries. The event archive excludes
+unrelated coverage.
+
+The AEGYTHON archive reuses the Portal media thumbnail treatment. The
+newspaper crop remains in local QA. No clipping viewer or public clipping
+asset is enabled without documented reproduction rights.

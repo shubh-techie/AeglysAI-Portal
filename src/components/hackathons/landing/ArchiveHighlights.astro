@@ -1,5 +1,7 @@
 ---
 import { Image } from "astro:assets";
+import EventMediaThumbnail from "../../media/EventMediaThumbnail.astro";
+import EditorialSectionHeader from "../../editorial/EditorialSectionHeader.astro";
 import sources from "virtual:aegython-approved-media";
 import type { EventPhoto } from "../../../data/aegython2026";
 import { aegython2026, approvedExternalUrl, eventPhotoAsset } from "../../../data/aegython2026";
@@ -44,17 +46,17 @@ const resultCards = await Promise.all(results.map(async result => ({
   ...await approvedImage(result.photo),
 })));
 const coverage = await Promise.all([...articles, ...linkedinHighlights]
-  .toSorted((a, b) => b.publishedOn.localeCompare(a.publishedOn)).map(async item => {
+  .toSorted((a, b) => a.order - b.order).map(async item => {
     const date = new Date(`${item.publishedOn}T00:00:00Z`);
     if (!Number.isFinite(+date) || date.toISOString().slice(0, 10) !== item.publishedOn || date > buildTime) {
       throw new Error("Expected the publication date of already-published AEGYTHON coverage");
     }
     return {
-      ...item, url: approvedExternalUrl(item.url), ...await approvedImage(item.image),
+      ...item, url: item.url ? approvedExternalUrl(item.url) : undefined,
+      ...await approvedImage(item.reproductionApproved ? item.image : undefined),
       dateLabel: new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(date),
     };
   }));
-const sessionArt = await Promise.all(aegython2026.sessionPosters.map(approvedImage));
 const gallery = photos.map(photo => ({ id: photo.id, category: photo.category, assetPath: eventPhotoAsset(photo.filename), alt: photo.alt, caption: photo.caption, credit: photo.credit, publicationApproved: true as const }));
 ---
 <div class="sp-showcase hx-highlights" data-speaking-showcase>
@@ -119,30 +121,32 @@ const gallery = photos.map(photo => ({ id: photo.id, category: photo.category, a
     <div class="sp-recording-grid">{recordings.map(recording => <VideoCard recording={recording}/>)}</div>
     <p class="hx-fine">Playing a recording loads YouTube’s privacy-enhanced player. You can also watch directly on YouTube.</p>
   </section>}
-  {sessionArt.length > 0 && <section id="event-sessions" class="hx-highlight-section" aria-labelledby="event-sessions-heading">
-    <h2 id="event-sessions-heading">Event Sessions</h2>
-    <p class="hx-fine">Historical promotional artwork. The announcement does not verify that the session took place or was recorded.</p>
-    {sessionArt.map(({ photo, image }) => photo && image && <figure class="hx-session-poster">
-      <a href={image.src}><Image src={image} width={Math.min(480, image.width)} format="webp" alt={photo.alt} loading="lazy"/></a>
-      <figcaption>{photo.caption}{photo.credit && ` · ${photo.credit}`}</figcaption>
-    </figure>)}
-    <style is:inline>
-      #event-sessions .hx-session-poster { margin: 1rem 0 0; max-width: 30rem; }
-      #event-sessions .hx-session-poster img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 5px; }
-      #event-sessions figcaption { margin-top: .45rem; }
-    </style>
-  </section>}
   {coverage.length > 0 && <section id="event-coverage" class="hx-highlight-section" aria-labelledby="event-coverage-heading">
-    <h2 id="event-coverage-heading">Media and community</h2>
-    <ul class="hx-result-list">{coverage.map(item => <li>
-      <p class="hx-eyebrow">{item.publisher} · <time datetime={item.publishedOn}>{item.dateLabel}</time></p>
-      <h3><a href={item.url}>{item.title} <span aria-hidden="true">↗</span></a></h3>
+    <div id="event-coverage-heading">
+      <EditorialSectionHeader eyebrow="Press coverage" title="AEGYTHON IN THE NEWS"/>
+    </div>
+    <ul class="hx-press-list" role="list">{coverage.map(item => <li data-coverage-id={item.id}>
+      <EventMediaThumbnail url={item.url} publisher={item.publisher} thumbnail={item.thumbnail}/>
+      <p class="hx-eyebrow">{item.publisher} · {item.mediaType === "online" ? "Online" : "Print"} · <time datetime={item.publishedOn}>{item.dateLabel}</time>{item.sourcePage && ` · Page ${item.sourcePage}`}</p>
+      <h3 lang={item.language}>{item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} <span aria-hidden="true">↗</span></a> : item.title}</h3>
       <p>{item.description}</p>
+      {item.url && <a class="hx-press-action" href={item.url} target="_blank" rel="noopener noreferrer">Read Article<span class="sr-only"> on {item.publisher} (opens in a new tab)</span></a>}
       {item.photo && item.image && <figure>
         <Image src={item.image} width={Math.min(480, item.image.width)} format="webp" alt={item.photo.alt} loading="lazy"/>
-        <figcaption>{item.photo.caption} · {item.photo.credit}</figcaption>
+        <figcaption>{item.photo.caption}{item.photo.credit && ` · ${item.photo.credit}`}</figcaption>
       </figure>}
     </li>)}</ul>
+    <style is:inline>
+      #event-coverage .hx-press-list { display: grid; grid-template-columns: minmax(0, 1fr); list-style: none; padding: 0; gap: .75rem; margin: 0; }
+      #event-coverage li { min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+      #event-coverage .hx-eyebrow { margin: 1rem 0 .5rem; }
+      #event-coverage .hx-press-action { display: inline-flex; align-items: center; color: var(--cyan); }
+      #event-coverage h3 { margin: 0 0 .5rem; }
+      #event-coverage li > p:last-child { margin: 0; }
+      #event-coverage h3 a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+      #event-coverage img { max-width: 100%; height: auto; }
+      @media (min-width: 768px) { #event-coverage .hx-press-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    </style>
   </section>}
   {people.length > 0 && <section id="event-people" class="hx-highlight-section" aria-labelledby="event-people-heading">
     <h2 id="event-people-heading">Judges and event contributors</h2>

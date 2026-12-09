@@ -130,3 +130,32 @@ metadata/image maintenance and independent deployment verification remain follow
 ## DESIGN-003 presentation alignment — 2026-11-13 (local review)
 
 Six records, original destinations/metadata/thumbnails and publisher-date order remain unchanged. On /media/ only, newest dated coverage receives the existing FeaturedStory treatment, followed by the other five records through the existing MediaCarousel. No duplication or additional carousel. FeaturedStory now supports optional safe external-link semantics; Media headlines wrap fully on this opt-in route. Homepage Media stays exact. Full source/editorial-arrangement caveat remains. All six existing thumbnail URLs returned200 and decoded for private QA screenshots; no source assets/data changed or new coverage/endorsement inferred. SPEC031 and DESIGN003 review document validation, privacy/performance costs and owner visual approval pending delivery.
+
+## 2026-12-09 — Shared AEGYTHON press distribution (local review)
+
+The authoritative registry now contains eight records. The homepage carousel
+shows all eight in publication-date order. The Media page features the newest
+record once and shows the other seven in its existing carousel. The AEGYTHON
+archive selects the same two event records by stable ID. Ties retain the
+existing ID-based sort. No older coverage was removed.
+
+News Monitor links to the original online article. Purvanchal Surya is a
+bibliographic print record, so it shows its edition date and page without a
+Read Article link. Both new entries use the existing local 16:9 placeholder
+on Home. No publisher image, newspaper clipping or PDF is redistributed.
+Pagination wraps at narrow widths without changing the carousel controller
+or its desktop, tablet and mobile slide counts.
+
+### Unified AEGYTHON media previews (005F)
+
+The two event records use one neutral 16:9 thumbnail component on Home,
+Media and the event archive. News Monitor's thumbnail, headline and Read
+Article action link separately to the original source. Purvanchal Surya
+remains a citation without an action. The supplied newspaper crop and
+thumbnail are QA-only, pending documented reproduction permission. The
+attached finale collage is not the approved News Monitor thumbnail.
+
+The owner subsequently selected Hero 4 for News Monitor. The card uses a
+960 × 540 derivative of the already redacted Portal artwork, not the
+unredacted collage or publisher imagery. The supplied newspaper clipping
+still remains in ignored QA storage.

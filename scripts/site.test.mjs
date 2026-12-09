@@ -448,22 +448,28 @@ test("approved raster brand exports preserve source and resolve on every route",
   }
 });
 
-test("media page contains six source articles and homepage carousel contains all six sources", async () => {
+test("media page and homepage contain all eight shared source records", async () => {
   const { transpileModule } = await import("typescript");
   const { outputText } = transpileModule(readFileSync("src/data/media.ts", "utf8"), { compilerOptions: { module: 99, target: 99 } });
   const { mediaArticles, sortedMediaArticles, featuredMediaArticles, formatPublicationDate } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
-  assert.equal(mediaArticles.length, 6);
+  assert.equal(mediaArticles.length, 8);
   const sorted = sortedMediaArticles();
-  const expected = ["business-outstanders-platform", "nerdbot-risk-intelligence", "cyber-mag-engineering-community", "programming-insider-authorization", "techbullion-infrastructure", "cyber-mag-policy-boundaries"];
+  const expected = ["purvanchal-surya-grand-finale", "news-monitor-grand-finale", "business-outstanders-platform", "nerdbot-risk-intelligence", "cyber-mag-engineering-community", "programming-insider-authorization", "techbullion-infrastructure", "cyber-mag-policy-boundaries"];
   assert.deepEqual(sorted.map(article => article.id), expected);
   assert.deepEqual(featuredMediaArticles().map(article => article.id), expected.slice(0, 3));
   const html = read("media/index.html"), home = read("index.html");
   assert.deepEqual([...html.matchAll(/data-media-id="([^"]+)"/g)].map(match => match[1]), expected);
   assert.deepEqual([...home.matchAll(/data-media-id="([^"]+)"/g)].map(match => match[1]), expected);
-  for (const article of mediaArticles) {
-    assert.equal([...html.matchAll(new RegExp(`href="${article.url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`, "g"))].length, 1);
+  for (const article of mediaArticles.filter(article => article.url)) {
+    assert.equal([...html.matchAll(new RegExp(`href="${article.url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`, "g"))].length, article.eventId ? 3 : 1);
     assert.ok(html.includes(`datetime="${article.publishedDate}"`));
     assert.ok(html.includes(`href="${article.url}" target="_blank" rel="noopener noreferrer"`));
+  }
+  for (const output of [html, home]) {
+    const print = output.split('data-media-id="purvanchal-surya-grand-finale"')[1].split('</article>')[0];
+    assert.match(print, /datetime="2026-12-04"/);
+    assert.match(print, /Print edition · Page 2/);
+    assert.doesNotMatch(print, /Read Article|<a\b|class="media-thumbnail"|\.pdf/);
   }
   assert.ok(home.includes('href="/media/"'));
   for (const output of [html, home]) {
@@ -472,7 +478,7 @@ test("media page contains six source articles and homepage carousel contains all
     assert.match(output, /aria-label="Previous articles"/);
     assert.match(output, /aria-label="Next articles"/);
     assert.match(output, /aria-live="polite"/);
-    for (const article of mediaArticles) assert.ok(output.includes(article.thumbnail.path.replaceAll('&', '&amp;')));
+    for (const article of mediaArticles.filter(article => article.thumbnail)) assert.ok(output.includes(article.thumbnail.path.replaceAll('&', '&amp;')));
   }
   assert.match(html, /Editorial arrangements have not been independently verified/);
   assert.doesNotMatch(html, /independent editorial coverage|endorsed by|award-winning|<blockquote/);

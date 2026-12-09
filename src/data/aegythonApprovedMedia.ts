@@ -12,10 +12,9 @@ export const approvedEventMedia: import("vite").Plugin = {
     // A glob would emit originals even for modules never called by Astro.
     const paths = [...new Set([
       ...aegython2026.photos,
-      ...aegython2026.sessionPosters,
       ...aegython2026.results.map(item => item.photo),
-      ...aegython2026.articles.map(item => item.image),
-      ...aegython2026.linkedinHighlights.map(item => item.image),
+      ...aegython2026.articles.map(item => item.reproductionApproved ? item.image : undefined),
+      ...aegython2026.linkedinHighlights.map(item => item.reproductionApproved ? item.image : undefined),
     ].flatMap(photo => photo?.publicationApproved ? [eventPhotoAsset(photo.filename)] : []))];
     return `export default {${paths.map(path => `${JSON.stringify(path)}: () => import(${JSON.stringify('/src/assets/' + path)})`).join(',')}};`;
   },

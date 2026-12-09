@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {resolve,extname} from 'node:path';
-const live = process.argv[2] === 'gallery-live';
+const sharedPress = process.argv[2] === 'shared-press-live';
+const live = sharedPress || process.argv[2] === 'gallery-live';
 const galleryWidth = live ? 3840 : 800;
 const companionMode = process.argv[2]?.startsWith('companions-');
 const base=resolve(process.env.HOME_EVIDENCE_ROOT??(companionMode ? '.community-drafts/postevent-004' : '.community-drafts/postevent')),out=resolve(base,`browser-${Date.now()}`);mkdirSync(out,{recursive:true});
@@ -75,12 +76,89 @@ async function runCompanionChecks() {
  console.log(JSON.stringify({cases:results.length,output:out}));
 }
 
+async function runSharedPress(){
+ const ids=['purvanchal-surya-grand-finale','news-monitor-grand-finale','business-outstanders-platform','nerdbot-risk-intelligence','cyber-mag-engineering-community','programming-insider-authorization','techbullion-infrastructure','cyber-mag-policy-boundaries'];
+ for(const width of [320,375,390,430,768,1024,1280,1440,1920])for(const theme of ['light','dark'])for(const js of [true,false])for(const route of ['','media/','hackathons/']){
+  const home=route==='', archive=route==='hackathons/';
+  await call('Emulation.setDeviceMetricsOverride',{width,height:960,deviceScaleFactor:1,mobile:width<640});
+  await call('Emulation.setTouchEmulationEnabled',{enabled:width<640});
+  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:theme},{name:'prefers-reduced-motion',value:'reduce'}]});
+  await call('Emulation.setScriptExecutionDisabled',{value:!js});
+  const url='http://localhost:4321/'+route+'?press='+Date.now();
+  await call('Page.navigate',{url});
+  for(let i=0;i<100;i++){if(await evalJS(`location.href===${JSON.stringify(url)}&&document.readyState==='complete'`))break;await pause(25);}
+  assert.ok(await evalJS('document.documentElement.scrollWidth<=innerWidth'));
+  const selector=archive?'#event-coverage':home?'#featured-media':'section[aria-labelledby="media-articles-heading"]';
+  const state=await evalJS(`(()=>{
+    const section=document.querySelector(${JSON.stringify(selector)});
+    section.scrollIntoView({behavior:'instant'});
+    const records=[...section.querySelectorAll('[data-media-id],[data-coverage-id]')];
+    return {ids:records.map(el=>el.dataset.mediaId??el.dataset.coverageId), printHasLink:!!records[0].querySelector('a'), printText:records[0].textContent,
+      newsLink:records[1].querySelector('a').href, thumbs:records.slice(0,2).map(el=>!!el.querySelector('[data-approved-editorial-thumbnail]')),
+      ratios:records.slice(0,2).map(el=>{const r=el.querySelector('[data-event-media-thumbnail]').getBoundingClientRect();return r.width/r.height;}),
+      decodedIcons:records.slice(0,2).every(el=>el.querySelector('[data-editorial-fallback-icon]').naturalWidth>0),
+      overflow:(()=>{const controls=section.querySelector('.media-controls');if(!controls||controls.hidden)return false;const b=controls.getBoundingClientRect();return [...controls.querySelectorAll('button:not([hidden])')].some(el=>{const r=el.getBoundingClientRect();return r.left<b.left-1||r.right>b.right+1;});})()};
+  })()`);
+  assert.deepEqual(state.ids,archive?ids.slice(0,2):ids);
+  assert.equal(state.printHasLink,false);
+  assert.match(state.printText,/Page 2/);
+  assert.match(state.newsLink,/^https:\/\/newsmonitor\.in\//);
+  assert.deepEqual(state.thumbs,[false,true]);
+   assert.equal(await evalJS(`(async()=>{const img=document.querySelector('${selector} [data-approved-editorial-thumbnail]');img.loading='eager';await img.decode();return img.naturalWidth;})()`),960);
+  assert.ok(state.ratios.every(r=>Math.abs(r-16/9)<.02));
+  assert.equal(state.decodedIcons,true);
+  assert.equal(state.overflow,false,JSON.stringify({route,width,theme,js}));
+  if(js&&theme==='dark'&&[390,1440].includes(width)){
+   const clip=await evalJS(`(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:0,y:Math.floor(r.top+scrollY),width:innerWidth,height:Math.ceil(r.height)+1,scale:1};})()`);
+   const image=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip});
+   writeFileSync(`${out}/shared-${home?'home':archive?'archive':'media'}-${width}.png`,Buffer.from(image.data,'base64'));
+  }
+  if(!archive){
+   const count=width>=1024?3:width>=640?2:1;
+   const stats=()=>evalJS(`(()=>{
+     const t=document.querySelector('.media-track'), r=t.getBoundingClientRect(), slides=[...t.children];
+     const visible=slides.filter(s=>{const b=s.getBoundingClientRect();return b.left>=r.left-.75&&b.right<=r.right+.75});
+     return {count:visible.length,first:visible[0]?.querySelector('[data-media-id]').dataset.mediaId, controls:!document.querySelector('.media-controls').hidden,status:document.querySelector('.media-status').textContent};
+   })()`);
+   const settle=async predicate=>{for(let i=0;i<65;i++){const a=await stats();if(predicate(a))return a;await pause(25);}throw Error(JSON.stringify(await stats()));};
+   const firstId=ids[home?0:1],lastId=ids[ids.length-count];
+   const initial=await stats();
+   assert.deepEqual([initial.count,initial.first,initial.controls],[count,firstId,js]);
+   if(js){
+    await key('Tab');await evalJS('document.querySelector(".media-track").focus()');
+    assert.ok(await evalJS('document.activeElement.matches(".media-track")&&getComputedStyle(document.activeElement).outlineStyle!=="none"'));
+    const total=ids.length-Number(!home);
+    const status=i=>`Articles ${i}–${i+count-1} of ${total}`;
+    await key('End');await settle(x=>x.first===lastId&&x.status===status(total-count+1));
+    await key('Home');await settle(x=>x.first===firstId&&x.status===status(1));
+    await evalJS('document.querySelector("[data-next]").click()');await settle(x=>x.first!==firstId&&x.status===status(2));
+    for(let i=0;i<40&&await evalJS('document.querySelector("[data-prev]").disabled');i++)await pause(25);
+    await evalJS('document.querySelector("[data-prev]").click()');await settle(x=>x.first===firstId);
+    if(home&&width===390){
+     await evalJS('document.querySelector(".media-track").scrollIntoView({block:"center",behavior:"instant"})');
+     const p=await evalJS(`(()=>{const r=document.querySelector('.media-track').getBoundingClientRect();return {x:Math.round(r.right-35),y:Math.round(r.top+70)};})()`);
+     await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});for(const n of [50,100,150,220]){await call('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...p,x:p.x-n}]});await pause(30);}
+     await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await settle(x=>x.first!==firstId);
+    }
+   }else{
+    await evalJS('const pressTrack=document.querySelector(".media-track");pressTrack.scrollTo({left:pressTrack.scrollWidth,behavior:"instant"})');
+    await settle(x=>x.first===lastId);
+   }
+  }
+  results.push({route,width,theme,js,...state});
+ }
+ assert.deepEqual(errors,[]);
+ writeFileSync(`${base}/browser-results.json`,JSON.stringify(results,null,2));
+ console.log(JSON.stringify({cases:results.length,output:out}));
+}
+
 try{
  let tabs;for(let i=0;i<120;i++){try{tabs=await(await fetch(`http://127.0.0.1:${port}/json/list`)).json();if(tabs.length)break;}catch{}await pause(50);}assert.ok(tabs?.length);
  socket=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise((r,j)=>{socket.onopen=r;socket.onerror=j;});socket.onmessage=e=>{const x=JSON.parse(e.data);if(x.id){const p=pending.get(x.id);pending.delete(x.id);if(p)x.error?p.reject(Error(JSON.stringify(x.error))):p.resolve(x.result);}if(x.method==='Fetch.requestPaused')void serve(x.params);if(x.method==='Runtime.exceptionThrown')errors.push(x.params.exceptionDetails.text);if(x.method==='Runtime.consoleAPICalled'&&x.params.type==='error')errors.push(x.params.args.map(a=>a.value??a.description));};
  await call('Page.enable');await call('Runtime.enable');await call('Network.enable');await call('Network.setCacheDisabled',{cacheDisabled:true});await call('Fetch.enable',{patterns:[{urlPattern:'*',requestStage:'Request'}]});await call('Page.addScriptToEvaluateOnNewDocument',{source:"try{localStorage.removeItem('aeglysai-theme')}catch{}"});
 
- if(companionMode) await runCompanionChecks();
+ if(sharedPress) await runSharedPress();
+ else if(companionMode) await runCompanionChecks();
  else {
 
 

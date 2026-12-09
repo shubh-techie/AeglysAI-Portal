@@ -67,7 +67,7 @@ test('POSTEVENT-002/003 isolated Astro fixture renders approved media only, in d
     assert.match(html, /Fixture geometry/);
     assert.match(html, /First Place — Winner/);
     assert.match(html, /<a href="https:\/\/example\.org\/fixture-project">Fixture project/);
-    assert.match(html, /<a href="https:\/\/example\.org\/fixture-coverage">Fixture coverage/);
+    assert.match(html, /<a href="https:\/\/example\.org\/fixture-coverage"[^>]*>Fixture coverage/);
     const publicFiles = readdirSync(join(work, 'dist'), { recursive: true }).map(String);
     assert.ok(!publicFiles.some(file => /not-bundled|unregistered-photo|AEGYTHON_Hero|QNA talk|aegython_expert_qa/.test(file)));
     assert.doesNotMatch(html, /PRIVATE_(?:PHOTO|RESULT|COVERAGE)_CANARY|not-bundled\.png|<iframe\b/);
@@ -126,16 +126,14 @@ test('POSTEVENT-005B omits the gallery when no photos are approved', async () =>
   }
 });
 
-test('POSTEVENT-005B publishes five redacted collages and one separate historical poster', () => {
+test('POSTEVENT-005B publishes five redacted collages without the removed Event Sessions section', () => {
   const section = archive.match(/<section id="event-photos"[\s\S]*?<\/section>/)?.[0];
-  const sessions = archive.match(/<section id="event-sessions"[\s\S]*?<\/section>/)?.[0];
-  assert.ok(section && sessions);
+  assert.ok(section);
+  assert.doesNotMatch(archive, /id="event-sessions"|Event Sessions|aegython_expert_qa_v3/);
   assert.equal((section.match(/data-speaking-photo /g) ?? []).length, 5);
   assert.match(section, /data-preview-count="4"/);
   assert.equal((archive.match(/<dialog id="aegython-photo-viewer"/g) ?? []).length, 1);
   assert.doesNotMatch(section, /expert_qa/);
-  assert.match(sessions, /expert_qa_v3/);
-  assert.match(sessions, /does not verify that the session took place or was recorded/);
   assert.deepEqual(
     [...section.matchAll(/href="(\/_astro\/grand-finale-(\d)-public\.[^"]+\.webp)" data-speaking-photo/g)].map(([,url,i]) => {
       assert.deepEqual(readFileSync('dist'+url), readFileSync(`src/assets/hackathons/aegython-2026/grand-finale-${i}-public.webp`));
@@ -143,5 +141,24 @@ test('POSTEVENT-005B publishes five redacted collages and one separate historica
     }),
     [1, 2, 3, 4, 5]
   );
-  assert.ok(!readdirSync('dist', { recursive: true }).some(file => /AEGYTHON_Hero|QNA talk/.test(String(file))));
+  assert.ok(!readdirSync('dist', { recursive: true }).some(file => /AEGYTHON_Hero|QNA talk|aegython_expert_qa_v3/.test(String(file))));
+});
+
+test('POSTEVENT-005E renders two publisher citations without reproducing newspaper assets', () => {
+  const section = archive.match(/<section id="event-coverage"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.match(section, /AEGYTHON IN THE NEWS/);
+  assert.deepEqual([...section.matchAll(/data-coverage-id="([^"]+)"/g)].map(m=>m[1]), ['purvanchal-surya-grand-finale','news-monitor-grand-finale']);
+  assert.match(section, /News Monitor · Online · <time datetime="2026-11-28">/);
+  const original = 'https://newsmonitor.in/practical-headlines-a-grand-conclave-of-ai-in-ranchi-competition-among-132-teams-from-4-countries/';
+  assert.deepEqual([...section.matchAll(/href="([^"]+)"/g)].map(m=>m[1]), [original, original, original]);
+  assert.match(section, /132 teams from 54 colleges across four countries.*publisher-reported/);
+  assert.match(section, /Purvanchal Surya · Print · <time datetime="2026-12-04">[^<]+<\/time> · Page 2/);
+  assert.equal((section.match(/lang="hi"/g) ?? []).length, 2);
+  assert.equal((section.match(/data-event-media-thumbnail/g) ?? []).length, 2);
+  assert.equal((section.match(/data-editorial-fallback-icon/g) ?? []).length, 2);
+  assert.equal((section.match(/data-approved-editorial-thumbnail/g) ?? []).length, 1);
+  assert.match(section, /src="\/images\/aegython-news-monitor-hero4.webp"/);
+  assert.doesNotMatch(section, /AEGYTHON_Hero4_Banner|purvanchal-supplied-thumbnail-qa/);
+  assert.doesNotMatch(section, /View Clipping|<iframe\b|<object\b|href="[^"]*\.pdf/);
 });

@@ -47,13 +47,14 @@ export async function buildArchiveFixture({ keepWinners = false, emptyPhotos = f
       projectUrl: 'https://example.org/fixture-project', photo: pending, publicationApproved: true,
     };
     const article = {
+      id: 'fixture-coverage', order: 1, language: 'en', mediaType: 'online', reproductionApproved: false,
+      image: { filename: 'unregistered-photo.png', alt: 'Fixture image', caption: 'Fixture image', order: 1, publicationApproved: true },
       title: 'Fixture coverage', publisher: 'Fixture publisher', publishedOn: '2026-11-29',
       url: 'https://example.org/fixture-coverage', description: 'Synthetic coverage only', publicationApproved: true,
     };
     const source = join(root, 'src/data/aegython2026.ts');
     const declarations = {
       photos: emptyPhotos ? [pending] : [pending, ...approved.toReversed()],
-      sessionPosters: [],
       ...(!keepWinners && { results: [result, { ...result, project: 'PRIVATE_RESULT_CANARY', publicationApproved: false }] }),
       articles: [article],
       linkedinHighlights: [{ ...article, title: 'PRIVATE_COVERAGE_CANARY', publicationApproved: false }],

@@ -1,0 +1,18 @@
+---
+import { asset } from "../../data/project";
+interface Props {
+  url?: string;
+  publisher: string;
+  thumbnail?: { path: string; alt: string } | null;
+}
+const {url, publisher, thumbnail} = Astro.props;
+const frame = "position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:radial-gradient(ellipse at top right,var(--line),transparent 70%),var(--surface);color:var(--cyan);text-decoration:none";
+const fallback = "display:grid;justify-items:center;gap:.4rem;text-align:center";
+---
+{url ? <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Read the ${publisher} article (opens in a new tab)`} data-event-media-thumbnail style={frame}>
+  <span aria-hidden="true" style={fallback}><img src={asset("brand/icons/icon-mark.png")} alt="" width="44" height="44" data-editorial-fallback-icon/><span>AeglysAI</span><small>Media Coverage</small></span>
+  {thumbnail && <img data-approved-editorial-thumbnail src={thumbnail.path.startsWith("https://") ? thumbnail.path : asset(thumbnail.path)} alt={thumbnail.alt} width="960" height="540" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"/>}
+</a> : <div aria-hidden={thumbnail ? undefined : "true"} data-event-media-thumbnail style={frame}>
+  <span aria-hidden="true" style={fallback}><img src={asset("brand/icons/icon-mark.png")} alt="" width="44" height="44" data-editorial-fallback-icon/><span>AeglysAI</span><small>Media Coverage</small></span>
+  {thumbnail && <img data-approved-editorial-thumbnail src={thumbnail.path.startsWith("https://") ? thumbnail.path : asset(thumbnail.path)} alt={thumbnail.alt} width="960" height="540" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"/>}
+</div>}

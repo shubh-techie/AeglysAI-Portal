@@ -1108,3 +1108,73 @@ Physical-device and manual assistive-technology tests were not performed.
 HTTP cache and Magicast findings remain OPEN. Owner authorized a feature
 branch commit, normal push and one draft PR only. No merge, deployment or
 judges update is in scope.
+
+## 2026-12-09 — POSTEVENT-005E press and newspaper coverage
+
+News Monitor returned HTTP 200 at its canonical article URL. Its Open Graph,
+JSON-LD and visible time elements agree on November 28 publication and
+December 4 modification. The original supplied 12-page Purvanchal Surya
+PDF was rendered locally with PDFKit. Page 2 confirms the headline and
+December 4 Ranchi edition. Added two citations to the existing event
+configuration and identified the News Monitor participation figures as
+publisher-reported. No clipping, third-party image or PDF entered the
+build. The original PDF remains outside the repository.
+
+Astro check reported zero diagnostics, all 28 routes built and 198 automated
+tests passed. Chromium passed 32 viewport, theme and JavaScript combinations
+and seven archive checks on the existing localhost:4321 server, including
+keyboard activation of the original article link with JavaScript disabled.
+Only the press section changes in archive HTML. All 27 other routes and
+101 existing assets were byte-identical to the judges review build. The
+section privacy scan found no matches and the build adds no public files.
+HTTP cache and Magicast remain OPEN. No staging, commit, push, merge or
+deployment. Owner review remains required for Git delivery.
+
+### POSTEVENT-005E shared media distribution
+
+Moved both press citations into the existing media registry and let the
+archive select them by stable ID. Home lists all eight records in the
+existing carousel. Media features the newest print citation once and
+lists seven remaining cards. The print entry has no article button.
+Neither new record adds a third-party image or newspaper file. Narrow
+pagination wraps without changing slide counts or carousel JavaScript.
+
+Astro check passed with zero diagnostics, all 28 routes built, and all
+198 tests passed. Chromium passed 48 route, viewport, theme and JavaScript
+combinations on the existing localhost:4321 process. Checked arrows,
+keyboard, emulated swipe, native no-JavaScript scrolling, 3/2/1 cards
+and the absence of clipped controls. Only Home, Media and archive media
+output differs. Other routes and all existing public assets are identical
+to the preceding local review. No staging, commit, push, merge or
+deployment. HTTP cache and Magicast remain OPEN.
+
+## 2026-12-09 — POSTEVENT-005F unified media thumbnails
+
+Reused one neutral 16:9 thumbnail for the two event records across Home,
+Media and the archive. News Monitor has separate thumbnail, headline and
+Read Article links to the original. The attached Hero4 PNG is the already
+withheld event collage, not an approved News Monitor thumbnail. The
+supplied Purvanchal Surya PDF is unchanged. Prepared a 2070 × 1175 article
+crop and 960 × 540 thumbnail from the verified page 2 article for ignored
+QA storage only. No reproduction permission was documented. No viewer,
+clipping link or new public image or PDF was emitted.
+
+Astro check passed with zero diagnostics, 28 routes built, and all 198
+tests passed. Chromium passed 108 combinations on the existing 4321
+server across all nine required widths, themes and JavaScript modes.
+Verification covered aspect ratio, decoded neutral icons, carousel
+navigation, keyboard focus, swipe and no-JavaScript scrolling. Only the
+three media views changed. The other 25 routes and all 101 existing
+assets are byte-identical. HTTP cache and Magicast remain OPEN. No
+staging, commit, push, merge or deployment.
+
+### Owner-selected press thumbnails
+
+Changed the News Monitor cards to use a 960 × 540 WebP made from the
+approved, redacted Hero 4. The unredacted original remains local and
+unchanged. Prepared a separate 960 × 540 QA thumbnail from the supplied
+Purvanchal Surya clipping screenshot. The print card still uses the neutral
+placeholder pending reproduction permission. Only the three media routes
+and one safe Hero 4 thumbnail differ in build output. Astro check, the
+28-route build, all 198 tests and 108 Chromium review cases passed on the
+existing 4321 preview. No staging, commit, push or deployment.

@@ -1,3 +1,4 @@
+import { mediaArticles, publicMediaThumbnail, sortedMediaArticles } from "./media";
 import { scheduleCopy } from "./hackathons";
 import { recordingSchema, youtubeUrl } from "./speakingShowcase";
 import type { Category } from "./eventShowcase";
@@ -32,12 +33,19 @@ interface EventResult extends ApprovedContent {
 }
 
 interface EventCoverage extends ApprovedContent {
+  id: string;
   title: string;
   publisher: string;
   publishedOn: string;
-  url: string;
+  language: string;
   description: string;
   image?: EventPhoto;
+  thumbnail?: { path: string; alt: string } | null;
+  reproductionApproved: boolean;
+  order: number;
+  mediaType: "online" | "print";
+  url?: string;
+  sourcePage?: number;
 }
 
 interface VerifiedEventRole {
@@ -110,15 +118,15 @@ const photos: GalleryPhoto[] = [
     caption: "Portraits and highlights from the Grand Finale", alt: "An individual portrait, a group in event hoodies and trophy presentations. Private meeting panel obscured.",
   },
 ];
-const sessionPosters: GalleryPhoto[] = [
-  {
-    id: "expert-qa-announcement", filename: "aegython_expert_qa_v3.png",
-    category: "Expert Q&A Promotional Artwork", order: 1, publicationApproved: true,
-    caption: "Expert Q&A promotional announcement — November 17, 2026",
-    alt: "AEGYTHON 2026 Expert Q&A poster with four guest portraits and time-zone listings",
-  },
+const eventPressIds = ["news-monitor-grand-finale", "purvanchal-surya-grand-finale"];
+const articles: EventCoverage[] = [
+  ...sortedMediaArticles(mediaArticles.filter(item => eventPressIds.includes(item.id))).map((item, index) => ({
+    id: item.id, title: item.title, publisher: item.publication, publishedOn: item.publishedDate!,
+    language: item.language!, description: item.summary, mediaType: item.mediaType!, url: item.url,
+    sourcePage: item.sourcePage, thumbnail: publicMediaThumbnail(item), reproductionApproved: item.reproductionApproved === true,
+    order: index + 1, publicationApproved: true,
+  })),
 ];
-const articles: EventCoverage[] = [];
 const linkedinHighlights: EventCoverage[] = [];
 // Add a public registry record ID only when the owner has verified the actual event role.
 // Invited/unconfirmed people do not belong in this list. Keep evidence in the owner review.
@@ -135,6 +143,20 @@ for (const photo of approvedPhotos) {
   photoIds.add(photo.id);
 }
 
+const coverageIds = new Set<string>();
+const coverageUrls = new Set<string>();
+for (const item of [...articles, ...linkedinHighlights].filter(item => item.publicationApproved)) {
+  const url = item.url ? approvedExternalUrl(item.url) : undefined;
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) || coverageIds.has(item.id)
+      || (url && coverageUrls.has(url)) || !Number.isSafeInteger(item.order) || item.order < 1
+      || (item.mediaType === "online" && !url)
+      || (item.mediaType === "print" && (!item.sourcePage || !Number.isSafeInteger(item.sourcePage) || item.sourcePage < 1))) {
+    throw new Error("Invalid or duplicate AEGYTHON coverage record");
+  }
+  coverageIds.add(item.id);
+  if (url) coverageUrls.add(url);
+}
+
 export const aegython2026 = {
   completion: {
     status: "AEGYTHON 2026 — Completed",
@@ -148,7 +170,6 @@ export const aegython2026 = {
   verifiedEventRoles,
   results: results.filter(item => item.publicationApproved).toSorted((a, b) => a.placement - b.placement),
   photos: approvedPhotos,
-  sessionPosters: sessionPosters.filter(item => item.publicationApproved).toSorted((a, b) => a.order - b.order),
 };
 
 const photoDirectory = "hackathons/aegython-2026";
