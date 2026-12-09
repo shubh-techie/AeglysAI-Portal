@@ -143,7 +143,7 @@ test("production output contains only scoped inline scripts and approved local P
     const scripts = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)];
     // Count each approved initializer independently: navigation coexists with page enhancements.
     const initializers = ["data-theme-init", "data-research-nav-init", "data-media-carousel-init", "data-event-nav-init", "data-showcase-init"];
-    if (route === "hackathons") initializers.push("data-event-archive-init", "data-event-video-init", "data-event-gallery-init");
+    if (route === "hackathons") initializers.push("data-event-archive-init", "data-event-video-init", "data-event-gallery-init", "data-event-gallery-action-init", "data-event-judges-init");
     if (route === "speaking") initializers.push("data-speaking-gallery-init", "data-speaking-video-init", "data-speaking-conference-init");
     if (route === "") initializers.push("data-model-carousel-init");
     const expected = initializers.filter(marker => html.includes(marker));
@@ -151,12 +151,12 @@ test("production output contains only scoped inline scripts and approved local P
     for (const marker of expected)
       assert.equal(scripts.filter(script => script[0].includes(marker)).length, 1, marker);
     for (const script of scripts.slice(1)) {
-      assert.match(script[0], /data-model-carousel-init|data-media-carousel-init|data-event-nav-init|data-research-nav-init|data-showcase-init|data-speaking-gallery-init|data-speaking-video-init|data-speaking-conference-init|data-event-(?:archive|video|gallery)-init/);
+      assert.match(script[0], /data-model-carousel-init|data-media-carousel-init|data-event-nav-init|data-research-nav-init|data-showcase-init|data-speaking-gallery-init|data-speaking-video-init|data-speaking-conference-init|data-event-(?:archive|video|gallery|gallery-action|judges)-init/);
       if (script[0].includes('data-model-carousel-init')) {
         assert.equal(route, "");
         assert.equal(script[0], '<script data-model-carousel-init>'+readFileSync('src/components/research-model-carousel.js','utf8')+'</script>');
       }
-      if (/data-(?:speaking-(?:gallery|video|conference)|event-(?:gallery|video))-init/.test(script[0])) {
+      if (/data-(?:speaking-(?:gallery|video|conference)|event-(?:gallery|gallery-action|video))-init/.test(script[0])) {
         assert.equal(route, /data-speaking-/.test(script[0].match(/^<script[^>]*>/)[0]) ? "speaking" : "hackathons");
         assert.doesNotMatch(script[0].match(/^<script[^>]*>/)[0], /\bsrc=/);
         assert.doesNotMatch(script[0], /fetch\(|XMLHttpRequest|createElement\(["']script/);
@@ -448,22 +448,28 @@ test("approved raster brand exports preserve source and resolve on every route",
   }
 });
 
-test("media page contains six source articles and homepage carousel contains all six sources", async () => {
+test("media page and homepage contain all eight shared source records", async () => {
   const { transpileModule } = await import("typescript");
   const { outputText } = transpileModule(readFileSync("src/data/media.ts", "utf8"), { compilerOptions: { module: 99, target: 99 } });
   const { mediaArticles, sortedMediaArticles, featuredMediaArticles, formatPublicationDate } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
-  assert.equal(mediaArticles.length, 6);
+  assert.equal(mediaArticles.length, 8);
   const sorted = sortedMediaArticles();
-  const expected = ["business-outstanders-platform", "nerdbot-risk-intelligence", "cyber-mag-engineering-community", "programming-insider-authorization", "techbullion-infrastructure", "cyber-mag-policy-boundaries"];
+  const expected = ["purvanchal-surya-grand-finale", "news-monitor-grand-finale", "business-outstanders-platform", "nerdbot-risk-intelligence", "cyber-mag-engineering-community", "programming-insider-authorization", "techbullion-infrastructure", "cyber-mag-policy-boundaries"];
   assert.deepEqual(sorted.map(article => article.id), expected);
   assert.deepEqual(featuredMediaArticles().map(article => article.id), expected.slice(0, 3));
   const html = read("media/index.html"), home = read("index.html");
   assert.deepEqual([...html.matchAll(/data-media-id="([^"]+)"/g)].map(match => match[1]), expected);
   assert.deepEqual([...home.matchAll(/data-media-id="([^"]+)"/g)].map(match => match[1]), expected);
-  for (const article of mediaArticles) {
-    assert.equal([...html.matchAll(new RegExp(`href="${article.url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`, "g"))].length, 1);
+  for (const article of mediaArticles.filter(article => article.url)) {
+    assert.equal([...html.matchAll(new RegExp(`href="${article.url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`, "g"))].length, article.eventId ? 3 : 1);
     assert.ok(html.includes(`datetime="${article.publishedDate}"`));
     assert.ok(html.includes(`href="${article.url}" target="_blank" rel="noopener noreferrer"`));
+  }
+  for (const output of [html, home]) {
+    const print = output.split('data-media-id="purvanchal-surya-grand-finale"')[1].split('</article>')[0];
+    assert.match(print, /datetime="2026-12-04"/);
+    assert.match(print, /Print edition · Page 2/);
+    assert.doesNotMatch(print, /Read Article|<a\b|class="media-thumbnail"|\.pdf/);
   }
   assert.ok(home.includes('href="/media/"'));
   for (const output of [html, home]) {
@@ -472,7 +478,7 @@ test("media page contains six source articles and homepage carousel contains all
     assert.match(output, /aria-label="Previous articles"/);
     assert.match(output, /aria-label="Next articles"/);
     assert.match(output, /aria-live="polite"/);
-    for (const article of mediaArticles) assert.ok(output.includes(article.thumbnail.path.replaceAll('&', '&amp;')));
+    for (const article of mediaArticles.filter(article => article.thumbnail)) assert.ok(output.includes(article.thumbnail.path.replaceAll('&', '&amp;')));
   }
   assert.match(html, /Editorial arrangements have not been independently verified/);
   assert.doesNotMatch(html, /independent editorial coverage|endorsed by|award-winning|<blockquote/);

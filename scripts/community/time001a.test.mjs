@@ -72,7 +72,16 @@ test('TIME001A preserves every unrelated route, 2027, dependencies and protected
  const manifest=JSON.parse(read('scripts/community/time001a-preservation.json'));
  assert.equal(publicPages.length,28);assert.equal(Object.keys(manifest.unchangedRoutes).length,25);
  assert.ok(manifest.unchangedRoutes['dist/hackathons/2027/index.html']);
- for(const [p,hash] of Object.entries({...manifest.unchangedRoutes,...manifest.protectedSources}))assert.equal(createHash('sha256').update(reportingPeriodForHistory(p,beforeFinalSchedule(p,readFileSync(p)),'2026-11')).digest('hex'),hash,p);
+ for(const [p,hash] of Object.entries({...manifest.unchangedRoutes,...manifest.protectedSources})){
+  let value=readFileSync(p);
+  if(p==='astro.config.mjs'){
+   // Only the exact POSTEVENT approved-media registration is exempt from the historical pin.
+   value=Buffer.from(value.toString()
+    .replace('import { approvedEventMedia } from "./src/data/aegythonApprovedMedia.ts";\n','')
+    .replace('  vite: { plugins: [approvedEventMedia] },\n',''));
+  }
+  assert.equal(createHash('sha256').update(reportingPeriodForHistory(p,beforeFinalSchedule(p,value),'2026-11')).digest('hex'),hash,p);
+ }
 });
 
 test('TIME001A final schedule separates registration, Phase 2 window and unconfirmed exact cutoff',()=>{

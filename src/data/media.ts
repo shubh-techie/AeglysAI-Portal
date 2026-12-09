@@ -6,7 +6,14 @@ export interface MediaArticle {
   id: string;
   publication: string;
   title: string;
-  url: string;
+  url?: string;
+  eventId?: string;
+  displayOrder?: number;
+  clipping?: { path: string; alt: string };
+  mediaType?: "online" | "print";
+  language?: string;
+  sourcePage?: number;
+  reproductionApproved?: boolean;
   category: string;
   summary: string;
   publishedDate: string | null; // YYYY-MM-DD, only after source verification
@@ -77,9 +84,49 @@ export const mediaArticles: MediaArticle[] = [
     dateEvidence: "Article time element shows September 11, 2026, matching article:published_time/datePublished; October 7 modification and sidebar dates are not used.",
     thumbnail: { path: "https://thecybermag.com/wp-content/uploads/2026/10/Prabhat.jpg", alt: "", permission: "PUBLISHER_METADATA" },
   },
+  {
+    id: "news-monitor-grand-finale", eventId: "aegython-2026", displayOrder: 2,
+    publication: "News Monitor",
+    title: "रांची में AI का महाकुंभ! 4 देशों की 132 टीमों के बीच मुकाबला",
+    summary: "News Monitor reports that 132 teams from 54 colleges across four countries took part. It lists Team Fiducia first, Krypto Etox second and Coding Ninjas third. The participation figures are publisher-reported, not independently audited.",
+    language: "hi", publishedDate: "2026-11-28", mediaType: "online",
+    url: "https://newsmonitor.in/practical-headlines-a-grand-conclave-of-ai-in-ranchi-competition-among-132-teams-from-4-countries/",
+    category: "AEGYTHON 2026 Grand Finale", reproductionApproved: false,
+    thumbnail: { path: "images/aegython-news-monitor-hero4.webp", alt: "AEGYTHON 2026 Grand Finale montage of group portraits and trophy presentations, with the private meeting panel obscured", permission: "ORIGINAL_ARTWORK" },
+    titleVerified: true, verifiedOn: "2026-12-09",
+    dateEvidence: "Publisher time, Open Graph and JSON-LD identify November 28 publication and December 4 modification.",
+  },
+  {
+    id: "purvanchal-surya-grand-finale", eventId: "aegython-2026", displayOrder: 1,
+    publication: "Purvanchal Surya",
+    title: "नेशनल एआई एवं साइबर सिक्योरिटी हैकाथॉन-2026 का ग्रैंड फिनाले आयोजित",
+    summary: "The Ranchi edition reports on the AEGYTHON 2026 Grand Finale and identifies Team Fiducia as the first-place team.",
+    language: "hi", publishedDate: "2026-12-04", mediaType: "print", sourcePage: 2,
+    category: "AEGYTHON 2026 Grand Finale", reproductionApproved: true,
+    // Organizer confirmed publisher permission for this thumbnail on the public Portal.
+    thumbnail: { path: "images/aegython-purvanchal-surya.webp", alt: "Purvanchal Surya coverage of the AEGYTHON 2026 Grand Finale, December 4, 2026, page 2", permission: "PERMISSION_CONFIRMED" },
+    titleVerified: true, verifiedOn: "2026-12-09",
+    dateEvidence: "Owner-supplied newspaper PDF, Ranchi edition masthead and printed page number on page 2.",
+  },
 ];
+const mediaIds = new Set<string>();
+const mediaUrls = new Set<string>();
+for (const article of mediaArticles) {
+  if (mediaIds.has(article.id) || (article.url && mediaUrls.has(article.url))
+      || (article.mediaType === "online" && !article.url)
+      || (article.mediaType === "print" && (!Number.isSafeInteger(article.sourcePage) || article.sourcePage! < 1))
+      || (article.eventId && article.reproductionApproved !== true && (article.clipping || (article.thumbnail && article.thumbnail.permission !== "ORIGINAL_ARTWORK")))) {
+    throw new Error("Invalid or duplicate media registry record");
+  }
+  mediaIds.add(article.id);
+  if (article.url) mediaUrls.add(article.url);
+}
+export function publicMediaThumbnail(article: MediaArticle): MediaArticle["thumbnail"] {
+  return article.reproductionApproved === true || article.thumbnail?.permission === "ORIGINAL_ARTWORK"
+    ? article.thumbnail : null;
+}
 export function sortedMediaArticles(articles: MediaArticle[] = mediaArticles): MediaArticle[] {
-  return [...articles].sort((a, b) => (b.publishedDate ?? "").localeCompare(a.publishedDate ?? "") || a.id.localeCompare(b.id));
+  return [...articles].sort((a, b) => (b.publishedDate ?? "").localeCompare(a.publishedDate ?? "") || (a.displayOrder ?? 0) - (b.displayOrder ?? 0) || a.id.localeCompare(b.id));
 }
 export function featuredMediaArticles(articles: MediaArticle[] = mediaArticles): MediaArticle[] {
   return sortedMediaArticles(articles.filter(article => article.titleVerified && article.publishedDate && article.verifiedOn)).slice(0, 3);

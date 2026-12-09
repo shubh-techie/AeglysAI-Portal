@@ -1,12 +1,14 @@
 /** Reverse the exact reviewed archive deltas for pre-archive preservation checks.
  * Current behavior is verified independently against raw output.
  */
+import { beforeSharedPress } from './shared-press-preservation.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 const pins = JSON.parse(readFileSync(new URL('./fixtures/postevent-preservation.json', import.meta.url), 'utf8'));
 const sha = value => createHash('sha256').update(value).digest('hex');
 
 export function beforeEventArchive(path, value, { strict = false } = {}) {
+  value = beforeSharedPress(path, value);
   const pin = pins[String(path).replace(/^\.\//, '')];
   if (!pin || sha(value) === pin.beforeSHA256) return value;
   const normalizedPath = String(path).replace(/^\.\//, '');

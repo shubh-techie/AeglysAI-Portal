@@ -128,6 +128,10 @@ const styles=editorialTokens+'\n'+editorialStyles.replace(/^@import[^;]+;/,'')+'
 <section class="home-band home-band--media home-media" data-home-surface="media" aria-labelledby="featured-media-heading" id="featured-media"><div class="ed-container">
  <div class="home-section-top"><div><p class="ed-meta">05 / Media Coverage</p><h2 id="featured-media-heading">Featured in the Media</h2></div><a class="ed-link" href={href('media')}>View All Media Coverage <span aria-hidden="true">↗</span></a></div>
  <MediaCarousel articles={sortedMediaArticles()} id="featured-media-track" label="Featured media articles"/>
+ <style is:inline>
+  #featured-media .media-pagination { flex-wrap: wrap; min-width: 0; justify-content: center; }
+  #featured-media .media-controls > button { flex: none; }
+ </style>
 </div></section>
 {presentations.length>0&&<section class="home-band home-band--hero home-speaking" data-home-surface="speaking" aria-labelledby="featured-presentations-heading"><div class="ed-container">
  <div class="home-section-top"><div><p class="ed-meta">06 / Speaking &amp; Presentations</p><h2 id="featured-presentations-heading">Research in conversation.</h2></div><a class="ed-link" href={href('speaking')}>View All Presentations <span aria-hidden="true">↗</span></a></div>

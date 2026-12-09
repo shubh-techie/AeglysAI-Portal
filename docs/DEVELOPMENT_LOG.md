@@ -991,3 +991,314 @@ Task 1 and Task 2 passed their sequential review gates. See the [archive QA revi
 ## 2026-12-05 — POSTEVENT-004 companion closure (local review)
 
 Continued the existing archive branch at `ffa88060168d3bec0b056ca8faa024c1f3867751` and verified the prior archive diff SHA-256. Retired stale intake wording and form links on the Rules, People & Partners, Submission Reference and Community hub pages. Kept historical rules and links, including qualification on the existing archive. No remote form settings were modified. Static comparison shows only those four routes changed. The main archive, other 23 HTML routes and all 63 non-HTML outputs remain byte-identical to the reviewed candidate. Chrome responsive, keyboard, no-JavaScript and historical-fragment checks passed. Full validation and local evidence are in the [POSTEVENT-004 review](qa/HACK-2026-POSTEVENT-004-REVIEW.md). HTTP cache and Magicast remain OPEN. No new branch, stage, commit, push, merge, or deployment.
+
+## 2026-12-09 — POSTEVENT-005A winners and runners-up (local review)
+
+Verified PR #51 as the merge at fetched `origin/main`
+`a3aea88d7f8f87bf39ae9cce82f46e623356f7e4`; the prior archive branch tip
+`e444e5ccb066b3eaac5e9da33203cf691049cf5c` is included and its tree is
+identical. Created `feat/AEGLYSAI-PORTAL-HACK-2026-postevent-content` at the
+merge. Populated the existing typed archive results with three approved
+placements and reused the pre-media results slot. Withheld the third-place
+representative name pending spelling confirmation and left both supplied
+LinkedIn links unset (HTTP 999, identity and publication approval not
+verified). The existing Grand Finale YouTube oEmbed destination returned 200.
+
+Node 24.22.1: Astro check passed for 240 files with zero diagnostics, the
+production build generated 28 routes, and all 192 tests passed with the
+existing pinned Python validator. Chromium passed 32 viewport/theme/JavaScript
+combinations and five archive checks, including keyboard network interaction,
+the existing recording, and all 78 prior fragments with and without JavaScript.
+Results text contrast was at least 9.32:1. Compared against a clean baseline
+build: the other 27 HTML routes and all 63 public non-HTML outputs are
+byte-identical, as is the archive outside its existing highlights boundary.
+No credential or withheld-field patterns matched public text artifacts; no
+contact patterns matched the new section. No new project dependencies.
+
+Screenshots, validation logs, scan summary and canonical SHA-256 evidence are
+under ignored `.community-drafts/postevent-005a/`. The browser used intercepted
+production bytes; localhost:4321 had no listener and was left untouched.
+No cross-browser, physical-device or hosted validation was performed. HTTP
+cache and Magicast findings remain OPEN. No staging, commit, push, merge or
+deployment. Owner approval is required for Git delivery.
+
+## 2026-12-09 — POSTEVENT-005B configurable photo gallery (local review)
+
+Continued the same branch and verified the approved 005A canonical SHA-256
+before changes. No approved AEGYTHON photo originals were found in the scoped
+event asset directories or post-event evidence. The existing 480 × 360
+Grand Finale thumbnail remains recording-only. The public gallery has zero
+photos and no categories, and renders no section, overlay or controls.
+Reused the shared four-image collage and white lightbox with a gallery action,
+approved original links, optional credits and a fallback for additional images.
+
+Node 24.22.1: Astro check passed for 240 files with zero diagnostics; the
+28-route build and all 193 automated tests passed. All 28 HTML and 63 other
+public outputs match the 005A build byte-for-byte. A separate five-image
+synthetic build passed 32 Chromium viewport/theme/JavaScript cases plus
+seven archive checks. Verified decoded previews, white overlay contrast,
+keyboard controls, focus containment and restoration, Escape, scroll lock,
+emulated swipe and direct original-image navigation without JavaScript.
+The populated fixture's winners and recording sections match production.
+Privacy scans found zero credentials or withheld-field patterns in text
+artifacts and zero contact patterns in the fixture gallery.
+
+Inventory, screenshots, validation logs and canonical patch are in ignored
+`.community-drafts/postevent-005b/`. Localhost:4321 was not used or modified.
+Physical-device, other browser and manual assistive-technology checks were
+not performed. Live publication needs approved assets, a rebuild and
+deployment. HTTP cache and Magicast remain OPEN. No staging, commit, push,
+merge or deployment; owner approval is required for Git delivery.
+
+## 2026-12-09 — POSTEVENT-005B responsive preview and photo publication gate
+
+Verified the previous combined 005A/005B canonical diff at HEAD
+`a3aea88d7f8f87bf39ae9cce82f46e623356f7e4`. The designated directory
+contains five withheld Grand Finale collages and two out-of-scope Q&A
+posters. No replacements or approved photographs were present. Preserved
+all seven originals byte-for-byte and left the public gallery hidden.
+
+Desktop features the first photo alongside up to three supporting tiles.
+Tablet uses a compact grid and mobile uses one uncropped preview and View
+All Photos. The same white dialog handles all previews, including focus
+restoration, swipe, scroll lock and native-image fallback links. The
+intermediate build exposed unregistered originals through Astro's asset
+glob. Replaced the event glob with a virtual module importing only approved
+configuration paths, including the existing optional result and coverage
+images. Fixture tests place both withheld and unregistered PNGs on disk and
+verify that neither is emitted. No new dependencies or routes.
+
+Node 24.22.1: Astro check passed with zero diagnostics in 242 files, the
+production build generated 28 routes, and all 193 tests passed. All 28
+HTML files and 63 other public outputs are byte-identical to 005A. The
+synthetic gallery passed 32 viewport/theme/JavaScript cases and seven
+archive checks in Chromium. Source hashes and output scans found no
+withheld images, private meeting identifiers or credential patterns in
+the final production or fixture artifacts. Screenshots and evidence are
+under ignored `.community-drafts/postevent-005b-responsive/`. No real
+photo, physical-device or manual assistive-technology coverage is claimed.
+HTTP cache and Magicast remain OPEN. No staging, commit, push, merge or
+deployment.
+
+## 2026-12-09 — POSTEVENT-005B final media integration
+
+Registered five 3840 × 2160 publication copies of the owner-provided Grand
+Finale collages. Opaque masks cover the private meeting-screen panels.
+Full-resolution decoded pixel comparison verified every pixel outside the
+mask is unchanged. All seven uploaded source files retain their original
+hashes. The dated Expert Q&A announcement identifies AEGYTHON 2026 and
+November 17 and is used only as promotional artwork, not as evidence of
+delivery or recording. The second poster repeats the same session and stays
+out of public output. No judges, profile, route or dependency changes.
+
+The existing localhost:4321 process (PID 3106) served the final build for
+32 Chromium viewport/theme/JavaScript combinations plus seven archive
+checks. Port 4322 remained stopped. Verified the same five-photo white
+overlay, desktop/tablet/mobile previews, focus and keyboard navigation,
+emulated swipe, Escape, scroll lock and native image links. Astro check
+passed with zero diagnostics in 242 files, the production build generated
+28 routes and all 194 automated tests passed. Only the archive HTML and
+27 approved media outputs changed. The other 27 HTML routes and 63
+existing non-HTML outputs are byte-identical to 005A. Privacy scans found
+none of the five unredacted originals, alternate poster or credential and
+private meeting patterns in the public build.
+
+Evidence and screenshots are under ignored `.community-drafts/postevent-final/`.
+Physical-device and manual assistive-technology tests were not performed.
+HTTP cache and Magicast findings remain OPEN. Owner authorized a feature
+branch commit, normal push and one draft PR only. No merge, deployment or
+judges update is in scope.
+
+## 2026-12-09 — POSTEVENT-005D configurable event video carousel
+
+Continued the existing content branch from `16867c696aaccbaf8278894cecf645dd4b4d08cd`.
+Registered five new approved IDs alongside the unchanged Grand Finale in one
+ordered collection. YouTube watch, oEmbed and privacy-enhanced embed endpoints
+returned HTTP 200 for all six. Watch metadata reports embedding allowed and
+identifies the AEGYTHON 2026 association for each title. Cached two new local
+thumbnails and reused the four existing ones. Preserved the 3797-second
+timestamp on both external links for the judges interaction, within YouTube's
+reported duration. The existing inline controller starts at the beginning.
+
+Reused shared video cards and the Speaking carousel and playback controllers
+with archive-scoped layout. Astro check passed with zero diagnostics in 242
+files, the production build generated 28 routes and all 195 tests passed.
+The existing localhost:4321 preview passed 32 Chromium viewport, theme and
+JavaScript combinations plus seven archive checks. Confirmed native no-JS
+links, keyboard controls, touch swipe, visible focus, all six locally decoded
+thumbnails and click-only privacy-enhanced iframe creation. The live YouTube
+player loaded after activation. Only the archive HTML and two new thumbnail
+outputs differ from 005B. Speaking, the other 26 routes and all 90 existing
+assets remain byte-identical. Private-field and credential pattern scans of
+public text artifacts found no matches.
+
+Logs, screenshots and canonical patches are in ignored
+`.community-drafts/postevent-005d/`. No real-device, manual screen-reader or
+end-to-end video streaming coverage is claimed. HTTP cache and Magicast
+remain OPEN. No staging, commit, push, merge or deployment. Owner approval
+is required for Git delivery. No judges or profile update.
+
+## 2026-12-09 — Event Sessions removal
+
+Removed the Event Sessions section and its poster from the AEGYTHON archive
+and public build at the owner's request. Preserved the source artwork.
+The rebuilt archive matches the previous 005D candidate byte-for-byte after
+subtracting the exact Event Sessions section. The only other output
+differences are the two removed poster files. The existing localhost:4321
+server serves the exact new page without a restart. Astro check had zero
+diagnostics, all 28 routes built and all 195 tests passed. No Git delivery
+or deployment. HTTP cache and Magicast remain OPEN.
+
+## 2026-12-09 — POSTEVENT-005C judges recognition (local review)
+
+Reconciled all eleven names against the AEGYTHON judge form responses and
+the Simple People Registry. Two registry profiles have Pending status and
+local preview portraits. The form responses are not actual-role evidence.
+No matching publication approvals or independently verified actual judge
+roles were found, so the verified-role list remains empty and no person,
+contact field or original portrait has been added to public output.
+
+Reused the existing approved registry and person card for the archive-only
+recognition panel. The first four cards are visible and remaining cards
+use a native disclosure. A test-only fixture exercises eleven fictional
+judges and withholds pending, unrelated and non-verified-role records.
+Astro check passed with zero diagnostics, the build generated 28 routes,
+and all 197 tests passed. All 28 HTML and 90 non-HTML production artifacts
+match the pre-task build exactly. Chromium passed 32 viewport/theme/JS
+combinations and seven archive checks with the separate fixture. Verified
+native keyboard disclosure and decoded circular test artwork. No real
+judge image or private-data pattern reached the public archive.
+
+Evidence is under ignored `.community-drafts/postevent-005c/`.
+Localhost:4321 was preserved. No staging, commit, push, merge or deployment.
+
+## 2026-12-09 — POSTEVENT-005C owner-confirmed roster preview
+
+Used the eleven-row certificate CSV for display names and professional
+wording. The owner independently confirmed actual judging and approved
+the nine matching portraits subject to rendered review. Converted the
+two HEIC sources and optimized all nine portraits to metadata-stripped
+WebP, preserving source bytes. Two non-roster photos were excluded and
+two judges without approved photos use initials. No certificate IDs,
+locations or unapproved links enter the panel.
+
+Prepared the sanitized, digest-validated archive registry packet in
+ignored local storage. The reviewed output on the existing localhost:4321
+preview contains eleven judges and nine portraits. Only the archive HTML
+and nine new portrait files differ from the preceding build. Astro check
+reported zero diagnostics, the review build generated 28 routes, and
+all 197 automated tests passed. The ordinary build remains empty until an
+approved packet is integrated. No staging, commit, push, merge or deployment.
+
+### Two additional judge portraits
+
+Updated the local review packet with the owner-supplied Srikanth Dandyala
+and DevenYadav portraits. Optimized both to metadata-stripped WebP and kept
+original bytes unchanged. All eleven cards now show portraits. Byte
+comparison confirmed that only those two cards and their two new image
+files changed from the prior review. The 28-route build, 197 automated
+tests and 39 localhost Chromium checks passed. No staging or Git delivery.
+
+### Judges carousel review
+
+Replaced the static initial grid with a native scroll-snap carousel with
+four desktop, two tablet and one mobile card visible. Previous/Next, swipe,
+keyboard navigation and the native View All Judges disclosure passed.
+The expanded grid uses the same eleven cards without duplicating profiles
+or images. The review role configuration starts with the five requested
+judges and keeps the remaining certificate order. The CSV display spelling
+DevenYadav is unchanged.
+
+Astro check passed, all 28 routes built, and all 197 automated tests and
+39 browser checks passed. Only the judges section changed in the existing
+localhost:4321 preview. Portraits, source images and all other routes were
+preserved. No staging, commit, push, merge or deployment.
+
+## 2026-12-09 — POSTEVENT-005E press and newspaper coverage
+
+News Monitor returned HTTP 200 at its canonical article URL. Its Open Graph,
+JSON-LD and visible time elements agree on November 28 publication and
+December 4 modification. The original supplied 12-page Purvanchal Surya
+PDF was rendered locally with PDFKit. Page 2 confirms the headline and
+December 4 Ranchi edition. Added two citations to the existing event
+configuration and identified the News Monitor participation figures as
+publisher-reported. No clipping, third-party image or PDF entered the
+build. The original PDF remains outside the repository.
+
+Astro check reported zero diagnostics, all 28 routes built and 198 automated
+tests passed. Chromium passed 32 viewport, theme and JavaScript combinations
+and seven archive checks on the existing localhost:4321 server, including
+keyboard activation of the original article link with JavaScript disabled.
+Only the press section changes in archive HTML. All 27 other routes and
+101 existing assets were byte-identical to the judges review build. The
+section privacy scan found no matches and the build adds no public files.
+HTTP cache and Magicast remain OPEN. No staging, commit, push, merge or
+deployment. Owner review remains required for Git delivery.
+
+### POSTEVENT-005E shared media distribution
+
+Moved both press citations into the existing media registry and let the
+archive select them by stable ID. Home lists all eight records in the
+existing carousel. Media features the newest print citation once and
+lists seven remaining cards. The print entry has no article button.
+Neither new record adds a third-party image or newspaper file. Narrow
+pagination wraps without changing slide counts or carousel JavaScript.
+
+Astro check passed with zero diagnostics, all 28 routes built, and all
+198 tests passed. Chromium passed 48 route, viewport, theme and JavaScript
+combinations on the existing localhost:4321 process. Checked arrows,
+keyboard, emulated swipe, native no-JavaScript scrolling, 3/2/1 cards
+and the absence of clipped controls. Only Home, Media and archive media
+output differs. Other routes and all existing public assets are identical
+to the preceding local review. No staging, commit, push, merge or
+deployment. HTTP cache and Magicast remain OPEN.
+
+## 2026-12-09 — POSTEVENT-005F unified media thumbnails
+
+Reused one neutral 16:9 thumbnail for the two event records across Home,
+Media and the archive. News Monitor has separate thumbnail, headline and
+Read Article links to the original. The attached Hero4 PNG is the already
+withheld event collage, not an approved News Monitor thumbnail. The
+supplied Purvanchal Surya PDF is unchanged. Prepared a 2070 × 1175 article
+crop and 960 × 540 thumbnail from the verified page 2 article for ignored
+QA storage only. No reproduction permission was documented. No viewer,
+clipping link or new public image or PDF was emitted.
+
+Astro check passed with zero diagnostics, 28 routes built, and all 198
+tests passed. Chromium passed 108 combinations on the existing 4321
+server across all nine required widths, themes and JavaScript modes.
+Verification covered aspect ratio, decoded neutral icons, carousel
+navigation, keyboard focus, swipe and no-JavaScript scrolling. Only the
+three media views changed. The other 25 routes and all 101 existing
+assets are byte-identical. HTTP cache and Magicast remain OPEN. No
+staging, commit, push, merge or deployment.
+
+### Owner-selected press thumbnails
+
+Changed the News Monitor cards to use a 960 × 540 WebP made from the
+approved, redacted Hero 4. The unredacted original remains local and
+unchanged. Prepared a separate 960 × 540 QA thumbnail from the supplied
+Purvanchal Surya clipping screenshot. The print card still uses the neutral
+placeholder pending reproduction permission. Only the three media routes
+and one safe Hero 4 thumbnail differ in build output. Astro check, the
+28-route build, all 198 tests and 108 Chromium review cases passed on the
+existing 4321 preview. No staging, commit, push or deployment.
+
+### Authorized Purvanchal Surya thumbnail
+
+Enabled the owner-approved 960 × 540 newspaper thumbnail in the shared
+media registry. Home, Media and the AEGYTHON archive use the same asset.
+The 28-route build changed only those three pages and the new thumbnail
+relative to the previous local review build. Astro check reported zero
+diagnostics. The full PDF and readable clipping remain outside production
+output. No staging, commit, merge or deployment.
+
+### Tracked AEGYTHON archive publication candidate
+
+Integrated the eleven approved judge profiles and optimized portraits
+from the local review into the existing showcase schema and archive
+role order. The archive no longer loads the expiring review packet.
+Only approved public fields and image derivatives are included. The
+certificate roster, review metadata, original portraits, unredacted
+collages, newspaper PDF and readable clipping remain outside Git scope.
+The public newspaper asset is limited to the authorized thumbnail.

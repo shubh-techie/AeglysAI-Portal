@@ -1,22 +1,27 @@
 ---
+import EventMediaThumbnail from "./EventMediaThumbnail.astro";
 import { asset } from "../../data/project";
-import { formatPublicationDate, type MediaArticle } from "../../data/media";
+import { formatPublicationDate, publicMediaThumbnail, type MediaArticle } from "../../data/media";
 interface Props { article: MediaArticle; compact?: boolean; }
 const { article, compact = false } = Astro.props;
 ---
 <article class:list={["info-card", "media-card", { "media-card-compact": compact }]} data-media-id={article.id}>
-  <div class="media-image">
+  {article.eventId ? <EventMediaThumbnail url={article.url} publisher={article.publication} thumbnail={publicMediaThumbnail(article)}/> : <div class="media-image">
     <div class="media-placeholder" aria-hidden="true"><img src={asset("brand/icons/icon-mark.png")} alt="" width="64" height="64"/><span>AeglysAI</span><small>Media Coverage</small></div>
     {article.thumbnail && <img class="media-thumbnail" src={article.thumbnail.path.startsWith("https://") ? article.thumbnail.path : asset(article.thumbnail.path)} alt={article.thumbnail.alt} width="800" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.setAttribute('hidden', '')"/>}
-  </div>
+  </div>}
   <div class="media-body">
   <div class="media-source">
     <div><p class="media-publication">{article.publication}</p>{article.publishedDate ? <time datetime={article.publishedDate}>{formatPublicationDate(article.publishedDate)}</time> : <p class="media-review">Publication date: manual review pending</p>}</div>
   </div>
-  <h3>{article.title}</h3>
-  {!compact && <><p class="media-category">{article.category}</p><p>{article.summary}</p></>}
+  <h3 lang={article.language}>{article.eventId && article.url
+    ? <a href={article.url} target="_blank" rel="noopener noreferrer">{article.title}<span class="sr-only"> (opens in a new tab)</span></a>
+    : article.title}</h3>
+  {article.mediaType === "print" && <p class="media-review">Print edition · Page {article.sourcePage}</p>}
+  {!compact && <p class="media-category">{article.category}</p>}
+  {(!compact || article.eventId) && <p>{article.summary}</p>}
   {!article.titleVerified && <p class="media-review">Headline supplied; source verification pending.</p>}
-  <a class="text-link media-read" href={article.url} target="_blank" rel="noopener noreferrer">Read Article <span aria-hidden="true">→</span><span class="sr-only">: {article.title} ({article.publication}; opens in a new tab)</span></a>
+  {article.url && <a class="text-link media-read" href={article.url} target="_blank" rel="noopener noreferrer">Read Article <span aria-hidden="true">→</span><span class="sr-only">: {article.title} ({article.publication}; opens in a new tab)</span></a>}
 </div>
 </article>
 <style>

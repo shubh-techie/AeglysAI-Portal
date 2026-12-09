@@ -61,7 +61,7 @@ assert.equal(rows.size,1);
     assert.ok(await evalJS("document.querySelector('.home-model-rows').scrollLeft>0"),'touch card scrolling');await evalJS("document.querySelector('.home-model-rows').scrollLeft=0");
    }
    assert.ok(await evalJS("(()=>{const h=document.querySelector('.home-architecture-intro').getBoundingClientRect(),e=document.querySelector('.home-architecture .architecture'),d=e.getBoundingClientRect(),c=document.querySelector('.home-architecture-layout').getBoundingClientRect();return d.top>=h.bottom&&Math.abs(d.width-c.width)<1&&e.scrollWidth<=e.clientWidth+1})()"));
-   assert.equal(await evalJS("document.querySelectorAll('#featured-media [data-media-id]').length"),6);assert.equal(await evalJS("document.querySelectorAll('.ed-collaboration').length"),1);assert.equal(await evalJS("document.querySelectorAll('iframe').length"),0);
+   assert.equal(await evalJS("document.querySelectorAll('#featured-media [data-media-id]').length"),8);assert.equal(await evalJS("document.querySelectorAll('.ed-collaboration').length"),1);assert.equal(await evalJS("document.querySelectorAll('iframe').length"),0);
    assert.ok(await evalJS("document.querySelector('.home-research-note').textContent.includes('enforcement_authority=NONE')"));
    const surfaces=await evalJS("[...document.querySelectorAll('[data-home-surface]')].map(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return{name:e.dataset.homeSurface,background:s.backgroundColor,width:r.width,x:r.x,colorScheme:s.colorScheme}})");
    assert.equal(surfaces.length,8);const availableWidth=await evalJS('document.documentElement.clientWidth');for(const s of surfaces){assert.equal(s.x,0);assert.equal(s.width,availableWidth);}

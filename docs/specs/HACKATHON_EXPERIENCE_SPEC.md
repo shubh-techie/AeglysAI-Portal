@@ -690,3 +690,115 @@ checklist, disabled field preview, dates, judging criteria and fragments remain.
 No remote forms or operation settings were changed. The reviewed archive and
 other routes remain unchanged. See the
 [companion closure review](../qa/HACK-2026-POSTEVENT-004-REVIEW.md).
+
+### 2026-12-09 — POSTEVENT-005A winners showcase
+
+**IMPLEMENTED locally, pending owner review.** The completed introduction is
+followed by ordered results before media. The first-place card is featured
+above two equal-width secondary cards on desktop. All three stack on mobile
+and render without JavaScript. The typed archive configuration remains the
+only source for placement, team, project and optional public fields. Only
+approved records render. Representative names appear only where confirmed for
+display. The third-place name is withheld pending organizer confirmation of
+the spelling. Supplied profile links require destination verification and
+publication approval before they are configured. No private contact records
+or unapproved assets are stored in the portal.
+
+Acceptance requires exact placement, team and project copy, a usable archive
+with no JavaScript, no duplicate recording, and unchanged output elsewhere.
+
+### 2026-12-09 — POSTEVENT-005B configurable photo gallery
+
+**IMPLEMENTED locally; event photos pending approval.** Configure gallery photos
+in `src/data/aegython2026.ts`. Each approved entry has a stable ID, filename
+relative to the event asset directory, category, caption, descriptive alt
+text, optional credit, positive display order and approval flag. Use only
+categories represented by approved images. Keep the approved source image
+intact and place a metadata-stripped publication copy in the asset directory.
+Use one concise sentence for the caption, which the shared viewer displays
+alongside category and optional credit.
+
+The archive renders up to four contained WebP previews after the winners
+and before the recording. Every approved photo is available in the existing
+white viewer. Without JavaScript, previews link to the bundled source images
+and additional images get direct links. No heading, controls or viewer render
+when the collection is empty. A static rebuild and deployment are necessary
+to publish later approved photos. QA fixtures use synthetic geometry only.
+
+The archive collage features the first approved image alongside up to three
+supporting previews on desktop. Tablet uses a compact grid. Below 600px, it
+shows only the first image and View All Photos. Every preview and that action
+open the same viewer. Without JavaScript, the visible previews link directly
+to their source copies and any photos not shown in the preview receive direct
+links. The gallery does not rotate automatically.
+
+The Astro build imports only event files referenced by publication-approved
+configuration records. Merely placing an original in the source directory
+must not emit it into the static output.
+
+The final media set consists of five full-frame Grand Finale collages with
+private meeting panels irreversibly covered in separate publication copies.
+Only those copies enter the photo overlay. The Event Sessions section has
+been removed from the archive. The original posters are retained locally
+and are not emitted into the public build.
+
+### 2026-12-09 — POSTEVENT-005D event recordings
+
+**IMPLEMENTED locally, pending review.** The Watch the Event carousel at the
+existing recordings anchor renders the approved event configuration in display
+order and rejects duplicate YouTube IDs. It uses the Portal's shared video
+cards and carousel and playback controllers. The archive presentation fits
+one, two or three cards by viewport. Native horizontal scrolling and direct
+YouTube links remain available without JavaScript. Thumbnails are local.
+The privacy-enhanced iframe loads only on activation. The Judges' Q&A external
+links open at the verified 3797-second offset. The existing inline player
+uses a bare embed URL and starts from the beginning. The Grand Finale
+completion CTA, display title, thumbnail and existing metadata are unchanged.
+
+### 2026-12-09 — POSTEVENT-005C judges recognition
+
+**IMPLEMENTED locally; no judge profiles are publishable yet.** The archive
+renders Meet the Judges after the highlights only for public registry Judge
+records for AEGYTHON 2026 that also appear in the existing verified event-role
+list. Form submissions and preview records do not prove actual judging or
+publication approval. The primary non-rotating carousel displays four cards
+on desktop, two on tablet and one on mobile. View All Judges uses a native
+disclosure to expand the same cards into a responsive grid. The verified
+role list determines the display order. The existing person card displays
+approved photos or neutral initials. Other event contributors keep their
+existing presentation.
+
+The organizer confirmed the eleven certificate recipients actually judged
+and approved their public names, affiliations and nine matching portraits
+subject to final review. The local review uses the existing registry
+validator with an archive-only snapshot, so People & Partners is unchanged.
+The snapshot, portraits and role entries remain in an ignored review packet
+until the rendered result is approved. The ordinary build does not load that
+private packet. The refreshed review includes all eleven matching portraits,
+including the subsequently supplied portraits for Srikanth Dandyala and
+DevenYadav. Initials remain the fallback when an approved portrait is absent.
+
+### 2026-12-09 — POSTEVENT-005E press and newspaper coverage
+
+**IMPLEMENTED locally, pending review.** The event archive lists the News
+Monitor article and a bibliographic citation for Purvanchal Surya. It uses
+the publication date rather than the modification date for online reporting.
+Publisher-reported participation figures are not independently audited.
+Print records can cite an edition and page without a link. A preview image
+requires both asset publication approval and reproduction permission. No
+newspaper clipping, article image or PDF is authorized in this release.
+
+The press entries are sourced by stable ID from the shared
+[media registry](../../src/data/media.ts). Home, Media and the event archive
+use the same titles, dates and summaries. The event archive excludes
+unrelated coverage.
+
+The AEGYTHON archive reuses the Portal media thumbnail treatment. The
+newspaper crop remains in local QA. No clipping viewer or public clipping
+asset is enabled without documented reproduction rights.
+
+The final archive candidate uses eleven owner-approved public profiles
+and WebP portraits from tracked files. The shared showcase schema validates
+the profiles, and the archive-specific verified role list controls inclusion
+and display order. The separate People & Partners route is unchanged.
+The review packet and source photographs are not production inputs.
