@@ -143,7 +143,7 @@ test("production output contains only scoped inline scripts and approved local P
     const scripts = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)];
     // Count each approved initializer independently: navigation coexists with page enhancements.
     const initializers = ["data-theme-init", "data-research-nav-init", "data-media-carousel-init", "data-event-nav-init", "data-showcase-init"];
-    if (route === "hackathons") initializers.push("data-event-archive-init", "data-event-video-init", "data-event-gallery-init");
+    if (route === "hackathons") initializers.push("data-event-archive-init", "data-event-video-init", "data-event-gallery-init", "data-event-gallery-action-init");
     if (route === "speaking") initializers.push("data-speaking-gallery-init", "data-speaking-video-init", "data-speaking-conference-init");
     if (route === "") initializers.push("data-model-carousel-init");
     const expected = initializers.filter(marker => html.includes(marker));
@@ -151,12 +151,12 @@ test("production output contains only scoped inline scripts and approved local P
     for (const marker of expected)
       assert.equal(scripts.filter(script => script[0].includes(marker)).length, 1, marker);
     for (const script of scripts.slice(1)) {
-      assert.match(script[0], /data-model-carousel-init|data-media-carousel-init|data-event-nav-init|data-research-nav-init|data-showcase-init|data-speaking-gallery-init|data-speaking-video-init|data-speaking-conference-init|data-event-(?:archive|video|gallery)-init/);
+      assert.match(script[0], /data-model-carousel-init|data-media-carousel-init|data-event-nav-init|data-research-nav-init|data-showcase-init|data-speaking-gallery-init|data-speaking-video-init|data-speaking-conference-init|data-event-(?:archive|video|gallery|gallery-action)-init/);
       if (script[0].includes('data-model-carousel-init')) {
         assert.equal(route, "");
         assert.equal(script[0], '<script data-model-carousel-init>'+readFileSync('src/components/research-model-carousel.js','utf8')+'</script>');
       }
-      if (/data-(?:speaking-(?:gallery|video|conference)|event-(?:gallery|video))-init/.test(script[0])) {
+      if (/data-(?:speaking-(?:gallery|video|conference)|event-(?:gallery|gallery-action|video))-init/.test(script[0])) {
         assert.equal(route, /data-speaking-/.test(script[0].match(/^<script[^>]*>/)[0]) ? "speaking" : "hackathons");
         assert.doesNotMatch(script[0].match(/^<script[^>]*>/)[0], /\bsrc=/);
         assert.doesNotMatch(script[0], /fetch\(|XMLHttpRequest|createElement\(["']script/);

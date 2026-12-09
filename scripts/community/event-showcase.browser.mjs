@@ -12,7 +12,7 @@ cpSync('package.json', `${fixture}/package.json`);
 symlinkSync(resolve('node_modules'), `${fixture}/node_modules`, 'dir');
 symlinkSync(resolve('scripts'), `${fixture}/scripts`, 'dir');
 symlinkSync(resolve('public'), `${fixture}/public`, 'dir');
-writeFileSync(`${fixture}/astro.config.mjs`, "import {defineConfig} from 'astro/config';export default defineConfig({site:'https://aeglysai.com',output:'static'});\n");
+cpSync('astro.config.mjs', `${fixture}/astro.config.mjs`);
 const yes = { content: true, organizer: true, publicDisplayConsent: true, branding: true };
 const common = { eventId: 'test-event', status: 'Published', approvedCopy: 'Synthetic approved fixture. <img src=x onerror=alert(1)>', approvals: yes, visibility: { public: true, suppressed: false } };
 const data = { events: [{ id:'test-event', title:'Synthetic test event', timezone:'Asia/Kolkata' }], people:[{ id:'synthetic-person', name:'Synthetic Person', confirmed:true, approvals:yes }], records:[] };

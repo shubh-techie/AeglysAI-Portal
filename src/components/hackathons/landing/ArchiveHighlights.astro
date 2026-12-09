@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import sources from "virtual:aegython-approved-media";
+import type { EventPhoto } from "../../../data/aegython2026";
 import { aegython2026, approvedExternalUrl, eventPhotoAsset } from "../../../data/aegython2026";
 import HackathonPersonCard from "../../HackathonPersonCard.astro";
 import { approvedEventShowcase } from "../../../data/eventRegistryInput";
@@ -25,15 +26,22 @@ const people = publicShowcase(approvedEventShowcase, eventId, buildTime)
       status: "CONFIRMED" as const, publicDisplayApproved: true,
     },
   } }));
-const sources = import.meta.glob<{ default: ImageMetadata }>("/src/assets/hackathons/aegython-2026/*.{png,jpg,jpeg,webp,avif}");
-async function approvedImage(photoInput?: (typeof photos)[number]) {
+async function approvedImage(photoInput?: EventPhoto) {
   const photo = photoInput?.publicationApproved ? photoInput : null;
-  const loader = photo && sources[`/src/assets/${eventPhotoAsset(photo.filename)}`];
+  const loader = photo && sources[eventPhotoAsset(photo.filename)];
   if (photo && !loader) throw new Error("Approved AEGYTHON photo is missing");
   return { photo, image: loader ? (await loader()).default : null };
 }
+const placementLabels = {
+  1: "First Place — Winner",
+  2: "Second Place — Runner-Up",
+  3: "Third Place — Second Runner-Up",
+} as const;
 const resultCards = await Promise.all(results.map(async result => ({
-  ...result, projectUrl: approvedExternalUrl(result.projectUrl), ...await approvedImage(result.photo),
+  ...result,
+  projectUrl: result.projectUrl && approvedExternalUrl(result.projectUrl),
+  linkedinUrl: result.linkedinUrl && approvedExternalUrl(result.linkedinUrl),
+  ...await approvedImage(result.photo),
 })));
 const coverage = await Promise.all([...articles, ...linkedinHighlights]
   .toSorted((a, b) => b.publishedOn.localeCompare(a.publishedOn)).map(async item => {
@@ -46,29 +54,83 @@ const coverage = await Promise.all([...articles, ...linkedinHighlights]
       dateLabel: new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(date),
     };
   }));
-const gallery = photos.map(photo => ({ id: photo.filename, assetPath: eventPhotoAsset(photo.filename), alt: photo.alt, caption: photo.caption, credit: photo.credit, publicationApproved: true as const }));
+const sessionArt = await Promise.all(aegython2026.sessionPosters.map(approvedImage));
+const gallery = photos.map(photo => ({ id: photo.id, category: photo.category, assetPath: eventPhotoAsset(photo.filename), alt: photo.alt, caption: photo.caption, credit: photo.credit, publicationApproved: true as const }));
 ---
 <div class="sp-showcase hx-highlights" data-speaking-showcase>
   {resultCards.length > 0 && <section id="results" class="hx-highlight-section" aria-labelledby="results-heading">
-    <h2 id="results-heading">Winners and finalists</h2>
-    <ul class="hx-result-list">{resultCards.map(result => <li>
-      <p class="hx-eyebrow">{result.placement} · {result.challenge}</p>
-      <h3><a href={result.projectUrl}>{result.project}</a></h3>
-      <p>{result.team}</p><p>{result.summary}</p>
+    <h2 id="results-heading">Winners &amp; Runners-Up</h2>
+    <ol class="hx-placement-list" role="list">{resultCards.map(result => <li data-result-id={result.id} data-placement={result.placement}>
+      <p class="hx-eyebrow">{placementLabels[result.placement]}</p>
+      <h3>{result.team}</h3>
+      <p class="hx-result-project">{result.projectUrl ? <a href={result.projectUrl}>{result.project}</a> : result.project}</p>
+      {result.representative && <p>Representative: {result.representative}</p>}
+      {result.challenge && <p>Challenge: {result.challenge}</p>}
+      {result.linkedinUrl && <a href={result.linkedinUrl}>LinkedIn<span class="sr-only"> for {result.representative ?? result.team}</span></a>}
       {result.photo && result.image && <figure>
         <Image src={result.image} width={Math.min(640, result.image.width)} format="webp" alt={result.photo.alt} loading="lazy"/>
         <figcaption>{result.photo.caption} · {result.photo.credit}</figcaption>
       </figure>}
-    </li>)}</ul>
+    </li>)}</ol>
   </section>}
+  {resultCards.length > 0 && <style is:inline>
+  #results .hx-placement-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+  #results li { display: grid; align-content: start; gap: .4rem; min-width: 0; padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--hackathon-border); border-radius: 5px; background: var(--hackathon-surface); }
+  #results [data-placement="1"] { grid-column: 1 / -1; border-inline-start: 3px solid var(--hackathon-accent); background: var(--hackathon-accent-soft); }
+  #results [data-placement="1"] h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
+  #results :is(p, h3) { margin: 0; }
+  #results .hx-result-project { color: var(--hackathon-text); font-weight: 600; }
+  #results a { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; color: var(--hackathon-accent); text-decoration: underline; }
+  #results figure { margin: .5rem 0 0; }
+  #results img { max-width: 100%; height: auto; }
+  @media (min-width: 768px) { #results .hx-placement-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>}
   {gallery.length > 0 && <section id="event-photos" class="hx-highlight-section" aria-labelledby="event-photos-heading" data-event-content data-viewer-name="AEGYTHON 2026 photo viewer">
-    <h2 id="event-photos-heading">Event photos</h2>
-    <div data-event-media><PhotoGallery photos={gallery} eventName="AEGYTHON 2026"/></div>
+    <h2 id="event-photos-heading">Moments from AEGYTHON 2026</h2>
+    <div data-event-media><PhotoGallery photos={gallery} eventName="AEGYTHON 2026" compact originalLinks sourceImages={sources}/></div>
+    <style is:inline>
+      #event-photos .sp-gallery-stage { max-width: 48rem; height: auto; margin-block: 1rem; gap: .5rem; }
+      #event-photos .sp-photo { border: 1px solid var(--line); border-radius: 5px; }
+      #event-photos .sp-photo img { object-fit: contain; }
+      @media (min-width: 1024px) {
+        #event-photos [data-preview-count]:not([data-preview-count="1"]) .sp-gallery-stage {
+          grid-template-columns: 2.4fr 1fr;
+          grid-template-rows: repeat(3, minmax(0, 1fr));
+        }
+        #event-photos .sp-photo:first-child { grid-row: 1 / -1; }
+        #event-photos [data-preview-count="2"] .sp-photo:nth-child(2) { grid-row: 1 / -1; }
+        #event-photos [data-preview-count="3"] .sp-gallery-stage { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (min-width: 600px) {
+        #event-photos [data-mobile-photo-link] { display: none; }
+      }
+      @media (max-width: 599px) {
+        #event-photos [data-preview-count] .sp-gallery-stage { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+        #event-photos .sp-photo:first-child { grid-row: 1; }
+        #event-photos .sp-photo:nth-child(n+2) { display: none; }
+      }
+      #event-photos [data-event-gallery-action] { justify-content: center; }
+      #event-photos .sp-photo a:focus-visible { outline-offset: -4px; }
+      #aegython-photo-viewer #aegython-photo-heading { color: inherit; }
+    </style>
   </section>}
   {recordings.length > 0 && <section id="recordings" class="hx-highlight-section" aria-labelledby="recordings-heading">
     <h2 id="recordings-heading">Recordings</h2>
     <div class="sp-recording-grid">{recordings.map(recording => <VideoCard recording={recording}/>)}</div>
     <p class="hx-fine">Playing a recording loads YouTube’s privacy-enhanced player. You can also watch directly on YouTube.</p>
+  </section>}
+  {sessionArt.length > 0 && <section id="event-sessions" class="hx-highlight-section" aria-labelledby="event-sessions-heading">
+    <h2 id="event-sessions-heading">Event Sessions</h2>
+    <p class="hx-fine">Historical promotional artwork. The announcement does not verify that the session took place or was recorded.</p>
+    {sessionArt.map(({ photo, image }) => photo && image && <figure class="hx-session-poster">
+      <a href={image.src}><Image src={image} width={Math.min(480, image.width)} format="webp" alt={photo.alt} loading="lazy"/></a>
+      <figcaption>{photo.caption}{photo.credit && ` · ${photo.credit}`}</figcaption>
+    </figure>)}
+    <style is:inline>
+      #event-sessions .hx-session-poster { margin: 1rem 0 0; max-width: 30rem; }
+      #event-sessions .hx-session-poster img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 5px; }
+      #event-sessions figcaption { margin-top: .45rem; }
+    </style>
   </section>}
   {coverage.length > 0 && <section id="event-coverage" class="hx-highlight-section" aria-labelledby="event-coverage-heading">
     <h2 id="event-coverage-heading">Media and community</h2>
@@ -109,3 +171,24 @@ const gallery = photos.map(photo => ({ id: photo.filename, assetPath: eventPhoto
 </style>
 {recordings.length > 0 && <script is:inline data-event-video-init set:html={videoScript}/>}
 {gallery.length > 0 && <script is:inline data-event-gallery-init set:html={galleryScript}/>}
+
+{gallery.length > 0 && <script is:inline data-event-gallery-action-init>
+  (() => {
+    const section = document.querySelector('#event-photos');
+    const action = section.querySelector('[data-event-gallery-action]');
+    const first = section.querySelector('[data-speaking-photo]');
+    const dialog = document.querySelector('#aegython-photo-viewer');
+    if (!first || first.getAttribute('aria-controls') !== dialog.id) return;
+    const links = [...section.querySelectorAll('[data-speaking-photo]')];
+    links.forEach((link, i) => link.setAttribute('aria-label',
+      `Open event photo ${i + 1} of ${links.length}: ${link.dataset.photoAlt}`));
+    action.setAttribute('aria-haspopup', 'dialog');
+    action.setAttribute('aria-controls', dialog.id);
+    action.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      first.click();
+      if (dialog.open) dialog.addEventListener('close', () => action.focus(), { once: true });
+    });
+  })();
+</script>}

@@ -690,3 +690,55 @@ checklist, disabled field preview, dates, judging criteria and fragments remain.
 No remote forms or operation settings were changed. The reviewed archive and
 other routes remain unchanged. See the
 [companion closure review](../qa/HACK-2026-POSTEVENT-004-REVIEW.md).
+
+### 2026-12-09 — POSTEVENT-005A winners showcase
+
+**IMPLEMENTED locally, pending owner review.** The completed introduction is
+followed by ordered results before media. The first-place card is featured
+above two equal-width secondary cards on desktop. All three stack on mobile
+and render without JavaScript. The typed archive configuration remains the
+only source for placement, team, project and optional public fields. Only
+approved records render. Representative names appear only where confirmed for
+display. The third-place name is withheld pending organizer confirmation of
+the spelling. Supplied profile links require destination verification and
+publication approval before they are configured. No private contact records
+or unapproved assets are stored in the portal.
+
+Acceptance requires exact placement, team and project copy, a usable archive
+with no JavaScript, no duplicate recording, and unchanged output elsewhere.
+
+### 2026-12-09 — POSTEVENT-005B configurable photo gallery
+
+**IMPLEMENTED locally; event photos pending approval.** Configure gallery photos
+in `src/data/aegython2026.ts`. Each approved entry has a stable ID, filename
+relative to the event asset directory, category, caption, descriptive alt
+text, optional credit, positive display order and approval flag. Use only
+categories represented by approved images. Keep the approved source image
+intact and place a metadata-stripped publication copy in the asset directory.
+Use one concise sentence for the caption, which the shared viewer displays
+alongside category and optional credit.
+
+The archive renders up to four contained WebP previews after the winners
+and before the recording. Every approved photo is available in the existing
+white viewer. Without JavaScript, previews link to the bundled source images
+and additional images get direct links. No heading, controls or viewer render
+when the collection is empty. A static rebuild and deployment are necessary
+to publish later approved photos. QA fixtures use synthetic geometry only.
+
+The archive collage features the first approved image alongside up to three
+supporting previews on desktop. Tablet uses a compact grid. Below 600px, it
+shows only the first image and View All Photos. Every preview and that action
+open the same viewer. Without JavaScript, the visible previews link directly
+to their source copies and any photos not shown in the preview receive direct
+links. The gallery does not rotate automatically.
+
+The Astro build imports only event files referenced by publication-approved
+configuration records. Merely placing an original in the source directory
+must not emit it into the static output.
+
+The final media set consists of five full-frame Grand Finale collages with
+private meeting panels irreversibly covered in separate publication copies.
+Only those copies enter the photo overlay. The Event Sessions section uses
+the dated Expert Q&A announcement as historical promotional artwork. It
+does not claim the announced session occurred or was recorded, and it
+does not repeat the undated poster for the same session.

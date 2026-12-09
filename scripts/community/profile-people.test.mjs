@@ -25,7 +25,7 @@ test('People source cannot create publication candidates, regardless of source s
 test('actual production build refuses a previewItems caller instead of rendering unapproved cards',()=>{
  const root=mkdtempSync(resolve('.community-drafts/people-production-guard-'));try{
  cpSync('src',join(root,'src'),{recursive:true});symlinkSync(resolve('node_modules'),join(root,'node_modules'),'dir');symlinkSync(resolve('scripts'),join(root,'scripts'),'dir');symlinkSync(resolve('public'),join(root,'public'),'dir');
- writeFileSync(join(root,'astro.config.mjs'),"import {defineConfig} from 'astro/config';export default defineConfig({site:'https://example.org',output:'static'});");
+ cpSync('astro.config.mjs',join(root,'astro.config.mjs'));
  writeFileSync(join(root,'src/pages/preview-guard.astro'),`---\nimport EventShowcase from '../components/showcase/EventShowcase.astro';\n---\n<EventShowcase id="test" eventId="test" title="Test" previewItems={[{id:'test',category:'Judge',name:'Synthetic secret',copy:'Not approved',expertise:[]}]} />`);
  const r=spawnSync(process.execPath,[resolve('node_modules/astro/bin/astro.mjs'),'build','--root',root],{encoding:'utf8',env:{...process.env,ASTRO_TELEMETRY_DISABLED:'1'}});assert.notEqual(r.status,0);assert.match(r.stdout+r.stderr,/Preview records are unavailable in production/);
  }finally{rmSync(root,{recursive:true,force:true});}

@@ -11,16 +11,23 @@ export interface EventPhoto extends ApprovedContent {
   filename: string;
   caption: string;
   alt: string;
-  credit: string;
+  credit?: string;
   order: number;
 }
+interface GalleryPhoto extends EventPhoto {
+  id: string;
+  category: "Grand Finale" | "Project Presentations" | "Judges and Organizers" | "Community Moments" | "Expert Q&A Promotional Artwork";
+}
 interface EventResult extends ApprovedContent {
-  placement: string;
+  id: string;
+  placement: 1 | 2 | 3;
   team: string;
   project: string;
-  challenge: string;
-  summary: string;
-  projectUrl: string;
+  representative?: string;
+  challenge?: string;
+  projectUrl?: string;
+  // Set only after confirming the destination and approval to publish it.
+  linkedinUrl?: string;
   photo?: EventPhoto;
 }
 
@@ -51,13 +58,82 @@ const recordings: SpeakingShowcase["recordings"] = [
     publicationApproved: true,
   }),
 ];
-const results: EventResult[] = [];
-const photos: EventPhoto[] = [];
+const results: EventResult[] = [
+  {
+    id: "team-fiducia",
+    placement: 1,
+    team: "Team Fiducia",
+    project: "Fiduciary WealthTech",
+    representative: "Achyut Pandey",
+    publicationApproved: true,
+  },
+  {
+    id: "krypto-etox",
+    placement: 2,
+    team: "Krypto Etox",
+    project: "LensQL AI — Autonomous Surveillance Intelligence & Natural-Language Video Query Engine",
+    representative: "Prince Kumar Prajapati",
+    publicationApproved: true,
+  },
+  {
+    id: "coding-ninjas",
+    placement: 3,
+    team: "Coding Ninjas",
+    project: "EduNova",
+    publicationApproved: true,
+  },
+];
+const photos: GalleryPhoto[] = [
+  {
+    id: "grand-finale-1", filename: "grand-finale-1-public.webp",
+    category: "Grand Finale", order: 1, publicationApproved: true,
+    caption: "Grand Finale highlights", alt: "Group portraits, a trophy presentation and an attendee at a laptop. Private meeting panel obscured.",
+  },
+  {
+    id: "grand-finale-2", filename: "grand-finale-2-public.webp",
+    category: "Community Moments", order: 2, publicationApproved: true,
+    caption: "Community moments from the Grand Finale", alt: "A group in AEGYTHON hoodies and a trophy presentation. Private meeting panel obscured.",
+  },
+  {
+    id: "grand-finale-3", filename: "grand-finale-3-public.webp",
+    category: "Grand Finale", order: 3, publicationApproved: true,
+    caption: "Grand Finale photo mosaic", alt: "A group in event hoodies surrounded by venue and trophy photos. Private meeting panel obscured.",
+  },
+  {
+    id: "grand-finale-4", filename: "grand-finale-4-public.webp",
+    category: "Grand Finale", order: 4, publicationApproved: true,
+    caption: "Scenes from the Grand Finale", alt: "Two rows of group, venue and trophy photos framing the event title. Private meeting panel obscured.",
+  },
+  {
+    id: "grand-finale-5", filename: "grand-finale-5-public.webp",
+    category: "Grand Finale", order: 5, publicationApproved: true,
+    caption: "Portraits and highlights from the Grand Finale", alt: "An individual portrait, a group in event hoodies and trophy presentations. Private meeting panel obscured.",
+  },
+];
+const sessionPosters: GalleryPhoto[] = [
+  {
+    id: "expert-qa-announcement", filename: "aegython_expert_qa_v3.png",
+    category: "Expert Q&A Promotional Artwork", order: 1, publicationApproved: true,
+    caption: "Expert Q&A promotional announcement — November 17, 2026",
+    alt: "AEGYTHON 2026 Expert Q&A poster with four guest portraits and time-zone listings",
+  },
+];
 const articles: EventCoverage[] = [];
 const linkedinHighlights: EventCoverage[] = [];
 // Add a public registry record ID only when the owner has verified the actual event role.
 // Invited/unconfirmed people do not belong in this list. Keep evidence in the owner review.
 const verifiedEventRoles: VerifiedEventRole[] = [];
+
+const approvedPhotos = photos.filter(item => item.publicationApproved)
+  .toSorted((a, b) => a.order - b.order);
+const photoIds = new Set<string>();
+for (const photo of approvedPhotos) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(photo.id) || photoIds.has(photo.id)
+      || !photo.alt.trim() || !photo.caption.trim() || !Number.isSafeInteger(photo.order) || photo.order < 1) {
+    throw new Error("Invalid approved AEGYTHON gallery record");
+  }
+  photoIds.add(photo.id);
+}
 
 export const aegython2026 = {
   completion: {
@@ -70,8 +146,9 @@ export const aegython2026 = {
   articles: articles.filter(item => item.publicationApproved),
   linkedinHighlights: linkedinHighlights.filter(item => item.publicationApproved),
   verifiedEventRoles,
-  results: results.filter(item => item.publicationApproved),
-  photos: photos.filter(item => item.publicationApproved).toSorted((a, b) => a.order - b.order),
+  results: results.filter(item => item.publicationApproved).toSorted((a, b) => a.placement - b.placement),
+  photos: approvedPhotos,
+  sessionPosters: sessionPosters.filter(item => item.publicationApproved).toSorted((a, b) => a.order - b.order),
 };
 
 const photoDirectory = "hackathons/aegython-2026";
