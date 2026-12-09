@@ -738,10 +738,45 @@ must not emit it into the static output.
 
 The final media set consists of five full-frame Grand Finale collages with
 private meeting panels irreversibly covered in separate publication copies.
-Only those copies enter the photo overlay. The Event Sessions section uses
-the dated Expert Q&A announcement as historical promotional artwork. It
-does not claim the announced session occurred or was recorded, and it
-does not repeat the undated poster for the same session.
+Only those copies enter the photo overlay. The Event Sessions section has
+been removed from the archive. The original posters are retained locally
+and are not emitted into the public build.
+
+### 2026-12-09 — POSTEVENT-005D event recordings
+
+**IMPLEMENTED locally, pending review.** The Watch the Event carousel at the
+existing recordings anchor renders the approved event configuration in display
+order and rejects duplicate YouTube IDs. It uses the Portal's shared video
+cards and carousel and playback controllers. The archive presentation fits
+one, two or three cards by viewport. Native horizontal scrolling and direct
+YouTube links remain available without JavaScript. Thumbnails are local.
+The privacy-enhanced iframe loads only on activation. The Judges' Q&A external
+links open at the verified 3797-second offset. The existing inline player
+uses a bare embed URL and starts from the beginning. The Grand Finale
+completion CTA, display title, thumbnail and existing metadata are unchanged.
+
+### 2026-12-09 — POSTEVENT-005C judges recognition
+
+**IMPLEMENTED locally; no judge profiles are publishable yet.** The archive
+renders Meet the Judges after the highlights only for public registry Judge
+records for AEGYTHON 2026 that also appear in the existing verified event-role
+list. Form submissions and preview records do not prove actual judging or
+publication approval. The primary non-rotating carousel displays four cards
+on desktop, two on tablet and one on mobile. View All Judges uses a native
+disclosure to expand the same cards into a responsive grid. The verified
+role list determines the display order. The existing person card displays
+approved photos or neutral initials. Other event contributors keep their
+existing presentation.
+
+The organizer confirmed the eleven certificate recipients actually judged
+and approved their public names, affiliations and nine matching portraits
+subject to final review. The local review uses the existing registry
+validator with an archive-only snapshot, so People & Partners is unchanged.
+The snapshot, portraits and role entries remain in an ignored review packet
+until the rendered result is approved. The ordinary build does not load that
+private packet. The refreshed review includes all eleven matching portraits,
+including the subsequently supplied portraits for Srikanth Dandyala and
+DevenYadav. Initials remain the fallback when an approved portrait is absent.
 
 ### 2026-12-09 — POSTEVENT-005E press and newspaper coverage
 
@@ -761,3 +796,9 @@ unrelated coverage.
 The AEGYTHON archive reuses the Portal media thumbnail treatment. The
 newspaper crop remains in local QA. No clipping viewer or public clipping
 asset is enabled without documented reproduction rights.
+
+The final archive candidate uses eleven owner-approved public profiles
+and WebP portraits from tracked files. The shared showcase schema validates
+the profiles, and the archive-specific verified role list controls inclusion
+and display order. The separate People & Partners route is unchanged.
+The review packet and source photographs are not production inputs.

@@ -8,7 +8,9 @@ import { aegython2026, approvedExternalUrl, eventPhotoAsset } from "../../../dat
 import HackathonPersonCard from "../../HackathonPersonCard.astro";
 import { approvedEventShowcase } from "../../../data/eventRegistryInput";
 import { publicShowcase } from "../../../data/eventShowcase";
+import { archiveJudgeShowcase } from "../../../data/aegythonArchiveProfiles";
 import VideoCard from "../../speaking/showcase/VideoCard.astro";
+import videoCarouselScript from "../../speaking/showcase/video-carousel.js?raw";
 import PhotoGallery from "../../speaking/showcase/PhotoGallery.astro";
 import videoScript from "../../speaking/showcase/video.js?raw";
 import galleryScript from "../../speaking/showcase/gallery.js?raw";
@@ -18,7 +20,10 @@ const { results, photos, recordings, articles, linkedinHighlights, verifiedEvent
 const eventId = "aegython-2026";
 const buildTime = new Date();
 const roles = new Map(verifiedEventRoles.map(item => [item.recordId, item.role]));
-const people = publicShowcase(approvedEventShowcase, eventId, buildTime)
+const people = [...new Map([
+  ...publicShowcase(approvedEventShowcase, eventId, buildTime),
+  ...publicShowcase(archiveJudgeShowcase, eventId, buildTime, "Judge"),
+].map(item => [item.id, item])).values()]
   .filter(item => roles.get(item.id) === item.category)
   .map(item => ({ role: item.category, entry: {
     id: item.id, label: item.category, person: {
@@ -28,6 +33,10 @@ const people = publicShowcase(approvedEventShowcase, eventId, buildTime)
       status: "CONFIRMED" as const, publicDisplayApproved: true,
     },
   } }));
+const roleOrder = new Map(verifiedEventRoles.map((item, index) => [item.recordId, index]));
+const judges = people.filter(item => item.role === "Judge")
+  .sort((a, b) => roleOrder.get(a.entry.id)! - roleOrder.get(b.entry.id)!);
+const contributors = people.filter(item => item.role !== "Judge");
 async function approvedImage(photoInput?: EventPhoto) {
   const photo = photoInput?.publicationApproved ? photoInput : null;
   const loader = photo && sources[eventPhotoAsset(photo.filename)];
@@ -117,8 +126,19 @@ const gallery = photos.map(photo => ({ id: photo.id, category: photo.category, a
     </style>
   </section>}
   {recordings.length > 0 && <section id="recordings" class="hx-highlight-section" aria-labelledby="recordings-heading">
-    <h2 id="recordings-heading">Recordings</h2>
-    <div class="sp-recording-grid">{recordings.map(recording => <VideoCard recording={recording}/>)}</div>
+    <h2 id="recordings-heading">Watch the Event</h2>
+    <p>Explore AEGYTHON 2026 recordings, including the Grand Finale, expert discussions and community sessions.</p>
+    <div data-video-carousel aria-label="AEGYTHON 2026 recordings" role="region" aria-roledescription="carousel">
+      <p id="aegython-video-help" class="sr-only">Scroll horizontally to browse recordings. Focus the list and use arrow keys for navigation.</p>
+      <div id="aegython-video-track" class="sp-video-track" data-video-track tabindex="0" role="group" aria-label="Video recordings" aria-describedby="aegython-video-help">
+        {recordings.map((recording, index) => <div class="sp-video-slide" data-video-slide role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${recordings.length}`}><VideoCard recording={recording}/></div>)}
+      </div>
+      <div class="sp-video-controls" data-video-controls hidden>
+        <button type="button" data-video-prev aria-label="Previous recordings" aria-controls="aegython-video-track">←</button>
+        <p data-video-position role="status" aria-live="polite" aria-atomic="true"></p>
+        <button type="button" data-video-next aria-label="Next recordings" aria-controls="aegython-video-track">→</button>
+      </div>
+    </div>
     <p class="hx-fine">Playing a recording loads YouTube’s privacy-enhanced player. You can also watch directly on YouTube.</p>
   </section>}
   {coverage.length > 0 && <section id="event-coverage" class="hx-highlight-section" aria-labelledby="event-coverage-heading">
@@ -148,10 +168,93 @@ const gallery = photos.map(photo => ({ id: photo.id, category: photo.category, a
       @media (min-width: 768px) { #event-coverage .hx-press-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     </style>
   </section>}
-  {people.length > 0 && <section id="event-people" class="hx-highlight-section" aria-labelledby="event-people-heading">
-    <h2 id="event-people-heading">Judges and event contributors</h2>
+  {judges.length > 0 && <section id="event-judges" class="hx-highlight-section" aria-labelledby="event-judges-heading">
+    <h2 id="event-judges-heading">Meet the Judges</h2>
     <p class="hx-fine">Affiliations identify individuals and do not imply employer sponsorship.</p>
-    <div class="hx-grid">{people.map(item => <HackathonPersonCard entry={item.entry} eventRole={item.role}/>)}</div>
+    <details class="hx-judge-disclosure">
+      <summary aria-controls="aegython-judge-track">View All Judges <span>({judges.length})</span></summary>
+    </details>
+    <div class="hx-judge-controls" data-judge-controls hidden>
+      <button type="button" data-judge-prev aria-controls="aegython-judge-track">Previous</button>
+      <p data-judge-position role="status" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" data-judge-next aria-controls="aegython-judge-track">Next</button>
+    </div>
+    <p id="aegython-judge-help" class="sr-only">Scroll horizontally to browse the judges, or use View All Judges to show the complete grid.</p>
+    <div id="aegython-judge-track" class="hx-judge-grid" tabindex="0" role="list"
+      aria-label="AEGYTHON 2026 judges" aria-describedby="aegython-judge-help">
+      {judges.map(item => <div role="listitem"><HackathonPersonCard entry={item.entry} eventRole={item.role} compactRecognition/></div>)}
+    </div>
+    <style is:inline>
+      #event-judges .hx-judge-grid { --judge-columns: 1; --judge-card-width: 100%; position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--judge-card-width); gap: .75rem; margin-top: 1rem; padding-block: 4px 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+      #event-judges .hx-judge-grid > div { min-width: 0; display: flex; scroll-snap-align: start; }
+      #event-judges .hx-judge-grid .info-card { flex: 1; }
+      #event-judges .hx-judge-disclosure[open] ~ .hx-judge-grid { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(var(--judge-columns), minmax(0, 1fr)); overflow: visible; scroll-snap-type: none; }
+      #event-judges .hx-judge-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+      #event-judges .hx-judge-controls[hidden], #event-judges .hx-judge-disclosure[open] ~ .hx-judge-controls { display: none; }
+      #event-judges .hx-judge-controls button { min-height: 44px; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--cyan); font: inherit; cursor: pointer; }
+      #event-judges .hx-judge-controls button:disabled { opacity: .45; cursor: default; }
+      #event-judges [data-judge-position] { margin: 0; text-align: center; }
+      #event-judges .hx-judge-grid:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+      #event-judges .info-card { margin: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+      #event-judges :is(.creator-photo, .hx-judge-initials) { display: grid; place-items: center; width: 4rem; height: 4rem; border: 1px solid var(--line); border-radius: 50%; object-fit: cover; margin: 0 0 .75rem; color: var(--cyan); background: var(--hackathon-background); }
+      #event-judges h3 { margin-block: 0 .35rem; }
+      #event-judges .info-card p { margin: .25rem 0; }
+      #event-judges summary { width: fit-content; padding: .8rem .25rem; min-height: 44px; cursor: pointer; color: var(--cyan); }
+      @media (min-width: 600px) { #event-judges .hx-judge-grid { --judge-columns: 2; --judge-card-width: calc((100% - .75rem) / 2); } }
+      @media (min-width: 1024px) { #event-judges .hx-judge-grid { --judge-columns: 4; --judge-card-width: calc((100% - 2.25rem) / 4); } }
+    </style>
+    <script is:inline data-event-judges-init>
+      (() => {
+        const panel = document.querySelector('#event-judges');
+        const track = panel.querySelector('#aegython-judge-track');
+        const details = panel.querySelector('details');
+        const controls = panel.querySelector('[data-judge-controls]');
+        const previous = controls.querySelector('[data-judge-prev]');
+        const next = controls.querySelector('[data-judge-next]');
+        const status = controls.querySelector('[data-judge-position]');
+        const slides = [...track.children];
+        const read = () => {
+          const count = Math.min(slides.length, Number(getComputedStyle(track).getPropertyValue('--judge-columns')));
+          const step = slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+          const limit = slides.length - count;
+          return { count, limit, index: step > 0 ? Math.min(limit, Math.round(track.scrollLeft / step)) : 0 };
+        };
+        const update = () => {
+          if (details.open) return;
+          const { count, limit, index } = read();
+          controls.hidden = limit === 0;
+          previous.disabled = index === 0;
+          next.disabled = index === limit;
+          const value = count === 1 ? `${index + 1} of ${slides.length}` : `${index + 1}–${index + count} of ${slides.length}`;
+          if (status.textContent !== value) status.textContent = value;
+        };
+        const move = offset => {
+          if (details.open) return;
+          const { limit, index } = read();
+          const target = offset === 'first' ? 0 : offset === 'last' ? limit : Math.max(0, Math.min(limit, index + offset));
+          track.scrollTo({ left: slides[target].offsetLeft - slides[0].offsetLeft, behavior: 'instant' });
+          update();
+        };
+        previous.addEventListener('click', () => move(-1));
+        next.addEventListener('click', () => move(1));
+        track.addEventListener('keydown', event => {
+          if (event.target !== track || details.open) return;
+          const keys = { ArrowLeft: -1, ArrowRight: 1, Home: 'first', End: 'last' };
+          if (!Object.hasOwn(keys, event.key)) return;
+          event.preventDefault();
+          move(keys[event.key]);
+        });
+        track.addEventListener('scroll', update, { passive: true });
+        details.addEventListener('toggle', () => { if (!details.open) move('first'); });
+        new ResizeObserver(update).observe(track);
+        update();
+      })();
+    </script>
+  </section>}
+  {contributors.length > 0 && <section id="event-people" class="hx-highlight-section" aria-labelledby="event-people-heading">
+    <h2 id="event-people-heading">Event contributors</h2>
+    <p class="hx-fine">Affiliations identify individuals and do not imply employer sponsorship.</p>
+    <div class="hx-grid">{contributors.map(item => <HackathonPersonCard entry={item.entry} eventRole={item.role}/>)}</div>
   </section>}
   {gallery.length > 0 && <dialog id="aegython-photo-viewer" class="sp-lightbox" data-speaking-lightbox aria-labelledby="aegython-photo-heading" aria-describedby="aegython-photo-description">
     <header class="sp-lightbox-toolbar"><h2 id="aegython-photo-heading" data-viewer-name>AEGYTHON 2026 photo viewer</h2><button type="button" data-photo-close aria-label="Close photo viewer">Close ×</button></header>
@@ -167,13 +270,25 @@ const gallery = photos.map(photo => ({ id: photo.id, category: photo.category, a
 <style is:inline>
   .hx-highlight-section { padding-block: 2rem; border-bottom: 1px solid var(--line); }
   .hx-highlight-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
-  .hx-highlights .sp-recording-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 29rem)); }
+  #recordings .sp-video-track { position: relative; display: flex; align-items: stretch; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 4px 0 14px; }
+  #recordings .sp-video-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; display: flex; }
+  #recordings .sp-recording { width: 100%; }
+  #recordings .sp-video-track img { user-select: none; -webkit-user-drag: none; }
+  #recordings .sp-video-visual:focus-visible { outline-offset: -4px; }
+  #recordings .sp-video-track:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+  #recordings .sp-video-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: .75rem; }
+  #recordings .sp-video-controls[hidden] { display: none; }
+  #recordings .sp-video-controls button { width: 44px; height: 44px; flex: none; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--cyan); font: inherit; cursor: pointer; }
+  #recordings .sp-video-controls button:disabled { opacity: .45; cursor: default; }
+  #recordings .sp-video-controls p { margin: 0; font: .75rem/1.6 var(--mono); color: var(--muted); text-align: center; }
+  @media (min-width: 640px) { #recordings .sp-video-slide { flex-basis: calc((100% - 24px) / 2); } }
+  @media (min-width: 1280px) { #recordings .sp-video-slide { flex-basis: calc((100% - 48px) / 3); } }
   .hx-highlights .sp-detail-gallery .sp-gallery-stage { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 15rem),1fr)); gap: 1rem; }
   .hx-result-list { list-style: none; padding: 0; }
   .hx-result-list li + li { border-top: 1px solid var(--line); padding-block: 1rem; }
   .hx-result-list img { max-width: 100%; height: auto; }
 </style>
-{recordings.length > 0 && <script is:inline data-event-video-init set:html={videoScript}/>}
+{recordings.length > 0 && <script is:inline data-event-video-init set:html={videoCarouselScript + "\n" + videoScript}/>}
 {gallery.length > 0 && <script is:inline data-event-gallery-init set:html={galleryScript}/>}
 
 {gallery.length > 0 && <script is:inline data-event-gallery-action-init>

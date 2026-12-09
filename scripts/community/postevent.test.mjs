@@ -144,7 +144,61 @@ test('POSTEVENT-005B publishes five redacted collages without the removed Event 
   assert.ok(!readdirSync('dist', { recursive: true }).some(file => /AEGYTHON_Hero|QNA talk|aegython_expert_qa_v3/.test(String(file))));
 });
 
-test('POSTEVENT-005E renders two publisher citations without reproducing newspaper assets', () => {
+test('POSTEVENT-005D registers only six unique AEGYTHON recordings with local thumbnails', () => {
+  const section = archive.match(/<section id="recordings"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.match(section, /Watch the Event/);
+  const ids = [...section.matchAll(/data-recording-id="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(ids, ['MSEtaGedtxU', 'VGZLCaIqUSg', 'mXZp_LtcJ0k', 'Uw6hD61RqNM', 'OLASKGI-aFw', 'tn5RhKbzRcw']);
+  assert.equal((section.match(/class="sp-video-slide"/g) ?? []).length, ids.length);
+  assert.equal((section.match(/<div data-video-carousel /g) ?? []).length, 1);
+  assert.equal((section.match(/data-video-thumbnail/g) ?? []).length, ids.length);
+  for (const id of ids) {
+    assert.match(section, new RegExp(`data-video-embed="https://www\\.youtube-nocookie\\.com/embed/${id}"`));
+    const watchUrl = `https://www.youtube.com/watch?v=${id}${id === 'VGZLCaIqUSg' ? '&amp;t=3797s' : ''}`;
+    assert.equal(section.split(`href="${watchUrl}"`).length - 1, 2);
+  }
+  assert.doesNotMatch(section, /<iframe\b|CEEVv2PYkfg|i\.ytimg\.com/);
+});
+
+test('POSTEVENT-005C renders 11 approved judges from tracked public data', () => {
+  const section = archive.match(/<section id="event-judges"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.equal((section.match(/<article\b/g) ?? []).length, 11);
+  assert.equal((section.match(/<img\b/g) ?? []).length, 11);
+  assert.doesNotMatch(section, /class="hx-judge-initials"/);
+  for (const id of ['srikanth-dandyala', 'devenyadav']) {
+    assert.ok(section.includes(`/images/aegython-2026-judges/${id}.webp`));
+  }
+  assert.deepEqual([...section.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map(match => match[1]), [
+    'Rohit Kumar', 'Mahim Hingorani', 'Zarjish Bashar', 'DevenYadav', 'Saiprasad Charudatta Shrikhande',
+    'Praveen Kumar Reddy Kothur', 'Aditya Ranjan', 'Sayak De', 'Sundeep Dayalan', 'Simhadri Podala Narasimha', 'Srikanth Dandyala',
+  ]);
+  assert.doesNotMatch(section, /mailto:|tel:|linkedin\.com|Certificate ID|Date of Issue/);
+});
+
+test('POSTEVENT-005C renders all 11 synthetic confirmed judges and excludes pending, invited and unrelated records', async () => {
+  const work = await buildArchiveFixture({ judges: true, keepWinners: true });
+  try {
+    const html = readFileSync(join(work, path), 'utf8');
+    const judges = html.match(/<section id="event-judges"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(judges);
+    assert.ok(html.indexOf('id="recordings"') < html.indexOf(judges));
+    assert.ok(html.indexOf(judges) < html.indexOf('id="archive-heading"'));
+    assert.equal((judges.match(/<h3\b[^>]*>Fictional Judge /g) ?? []).length, 11);
+    assert.equal((judges.match(/role="listitem"/g) ?? []).length, 11);
+    assert.match(judges, /data-judge-prev[\s\S]*data-judge-next/);
+    assert.match(judges, /View All Judges/);
+    assert.equal((judges.match(/class="hx-judge-initials"/g) ?? []).length, 10);
+    assert.match(judges, /src="\/images\/aeglysai-social.png" alt="Synthetic QA brand artwork"/);
+    assert.match(judges, /https:\/\/www\.linkedin\.com\/in\/example\//);
+    assert.doesNotMatch(html, /PRIVATE_JUDGE_CANARY|Fixture invited listing/);
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+});
+
+test('POSTEVENT-005E renders two publisher citations and only the authorized newspaper thumbnail', () => {
   const section = archive.match(/<section id="event-coverage"[\s\S]*?<\/section>/)?.[0];
   assert.ok(section);
   assert.match(section, /AEGYTHON IN THE NEWS/);
@@ -157,8 +211,9 @@ test('POSTEVENT-005E renders two publisher citations without reproducing newspap
   assert.equal((section.match(/lang="hi"/g) ?? []).length, 2);
   assert.equal((section.match(/data-event-media-thumbnail/g) ?? []).length, 2);
   assert.equal((section.match(/data-editorial-fallback-icon/g) ?? []).length, 2);
-  assert.equal((section.match(/data-approved-editorial-thumbnail/g) ?? []).length, 1);
+  assert.equal((section.match(/data-approved-editorial-thumbnail/g) ?? []).length, 2);
   assert.match(section, /src="\/images\/aegython-news-monitor-hero4.webp"/);
+  assert.match(section, /src="\/images\/aegython-purvanchal-surya.webp"/);
   assert.doesNotMatch(section, /AEGYTHON_Hero4_Banner|purvanchal-supplied-thumbnail-qa/);
   assert.doesNotMatch(section, /View Clipping|<iframe\b|<object\b|href="[^"]*\.pdf/);
 });

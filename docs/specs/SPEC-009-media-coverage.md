@@ -159,3 +159,8 @@ The owner subsequently selected Hero 4 for News Monitor. The card uses a
 960 × 540 derivative of the already redacted Portal artwork, not the
 unredacted collage or publisher imagery. The supplied newspaper clipping
 still remains in ignored QA storage.
+
+The owner subsequently confirmed permission to reproduce the supplied
+Purvanchal Surya thumbnail on the public Portal. The same 960 × 540 WebP
+is used on all three routes. The print record remains a citation without
+a clipping action. The readable crop and full PDF remain non-public.

@@ -102,7 +102,9 @@ export const mediaArticles: MediaArticle[] = [
     title: "नेशनल एआई एवं साइबर सिक्योरिटी हैकाथॉन-2026 का ग्रैंड फिनाले आयोजित",
     summary: "The Ranchi edition reports on the AEGYTHON 2026 Grand Finale and identifies Team Fiducia as the first-place team.",
     language: "hi", publishedDate: "2026-12-04", mediaType: "print", sourcePage: 2,
-    category: "AEGYTHON 2026 Grand Finale", reproductionApproved: false, thumbnail: null,
+    category: "AEGYTHON 2026 Grand Finale", reproductionApproved: true,
+    // Organizer confirmed publisher permission for this thumbnail on the public Portal.
+    thumbnail: { path: "images/aegython-purvanchal-surya.webp", alt: "Purvanchal Surya coverage of the AEGYTHON 2026 Grand Finale, December 4, 2026, page 2", permission: "PERMISSION_CONFIRMED" },
     titleVerified: true, verifiedOn: "2026-12-09",
     dateEvidence: "Owner-supplied newspaper PDF, Ranchi edition masthead and printed page number on page 2.",
   },

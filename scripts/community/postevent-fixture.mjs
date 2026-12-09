@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import sharp from 'sharp';
 import { pathToFileURL } from 'node:url';
 
-export async function buildArchiveFixture({ keepWinners = false, emptyPhotos = false } = {}) {
+export async function buildArchiveFixture({ keepWinners = false, emptyPhotos = false, judges = false } = {}) {
   const work = resolve('.community-drafts/postevent');
   mkdirSync(work, { recursive: true });
   const root = mkdtempSync(join(work, 'fixture-'));
@@ -54,6 +54,7 @@ export async function buildArchiveFixture({ keepWinners = false, emptyPhotos = f
     };
     const source = join(root, 'src/data/aegython2026.ts');
     const declarations = {
+      ...(judges && { verifiedEventRoles: [...Array.from({length: 11}, (_, i) => ({ recordId: `qa-judge-${i+1}`, role: "Judge" })), {recordId:"qa-pending",role:"Judge"}, {recordId:"qa-other-event",role:"Judge"}] }),
       photos: emptyPhotos ? [pending] : [pending, ...approved.toReversed()],
       ...(!keepWinners && { results: [result, { ...result, project: 'PRIVATE_RESULT_CANARY', publicationApproved: false }] }),
       articles: [article],
@@ -66,6 +67,31 @@ export async function buildArchiveFixture({ keepWinners = false, emptyPhotos = f
       content = content.replace(declaration, (_, prefix) => prefix + JSON.stringify(values) + ';');
     }
     writeFileSync(source, content);
+    if (judges) {
+      // Test-only data enters the normal existing publicShowcase projection. No real people data.
+      const source = join(root, 'src/data/eventShowcase.ts');
+      const text = readFileSync(source, 'utf8');
+      const approvals = { content: true, organizer: true, publicDisplayConsent: true, branding: true };
+      const judgeFixture = {
+        events: [{id:"aegython-2026",title:"AEGYTHON 2026",timezone:null}, {id:"other-event",title:"Fixture other event",timezone:null}],
+        people: [], records: [],
+      };
+      for (const [i,key] of [...Array.from({length:11},(_,i)=>[i+1,`judge-${i+1}`]), [12,"pending"], [13,"invited"], [14,"other-event"]]) {
+        judgeFixture.people.push({
+          id:`qa-person-${i}`, name:i<=11?`Fictional Judge ${i}`:i===13?"Fixture invited listing":`PRIVATE_JUDGE_CANARY_${i}`,
+          designation:"Fixture reviewer", organization:"Synthetic Institute", affiliationVerified:true,
+          confirmed:i!==12, approvals,
+          ...(i===1 ? { image:{path:"/images/aeglysai-social.png",alt:"Synthetic QA brand artwork"},linkedin:"https://www.linkedin.com/in/example/" } : {}),
+        });
+        judgeFixture.records.push({id:`qa-${key}`, personId:`qa-person-${i}`, category:"Judge",
+          eventId:i===14?"other-event":"aegython-2026", approvedCopy:"Fixture role", approvals,
+          status:i===12?"Draft":"Published", visibility:{public:i!==12,suppressed:false} });
+      }
+      const start = text.indexOf('export const eventShowcase = showcaseSchema.parse(');
+      const end = text.indexOf('\nfunction approvedPerson',start);
+      if (start < 0 || end < 0) throw Error('Missing synthetic judges fixture insertion point');
+      writeFileSync(source,text.slice(0,start)+`export const eventShowcase = showcaseSchema.parse(${JSON.stringify(judgeFixture)});\n`+text.slice(end));
+    }
     const build = spawnSync(process.execPath, [resolve('node_modules/astro/bin/astro.mjs'), 'build'], {
       cwd: root, encoding: 'utf8', timeout: 30_000, env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },
     });
@@ -78,5 +104,5 @@ export async function buildArchiveFixture({ keepWinners = false, emptyPhotos = f
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  console.log(join(await buildArchiveFixture({ keepWinners: true }), 'dist'));
+  console.log(join(await buildArchiveFixture({ keepWinners: true, judges: process.argv.includes("--judges") }), 'dist'));
 }
